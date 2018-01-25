@@ -1,4 +1,4 @@
-# RTLSDR-Airband documentation
+**NOTE: this documentation is under construction. Please use instructions provided in [README.md](https://github.com/szpajder/RTLSDR-Airband/blob/master/README.md) file.**
 1. [[Overview]]
 2. [[Installation]]
 3. [[Configuration]]
