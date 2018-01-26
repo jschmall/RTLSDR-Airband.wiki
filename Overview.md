@@ -58,3 +58,8 @@ However there are no miracles - this method has several drawbacks:
 
 * It is not possible to adjust the bandwidth of individual channels separately.
 * Channel selectivity is rather coarse - do not expect to be able to receive two channels spaced closer than about 40-50 kHz. They will interfere with each other. This can be mitigated to some extent by configuring a larger FFT size at the cost of increased CPU/GPU usage.
+
+## Minimalistic user interface
+RTLSDR-Airband is not meant to be a replacement to graphical SDR consoles. It is designed to run unattended as a background daemon, possibly on a headless machine. It can also be run in the foreground. Simple textual waterfalls are then displayed to aid in troubleshooting or tuning the configuration.
+
+![User interface screenshot](https://github.com/szpajder/RTLSDR-Airband/blob/master/demo.png)
