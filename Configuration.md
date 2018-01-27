@@ -2,6 +2,8 @@ RTLSDR-Airband requires a configuration file to run. By default it reads `/usr/l
 
 This chapter covers essential settings to quickly get you to a working config. For a complete list of all knobs and their meaning, go to [[Complete list of configuration options]].
 
+As a starting point, you may use any example config files stored in the `config` subdirectory of RTLSDR-Airband's source tree or [here](https://github.com/szpajder/RTLSDR-Airband/tree/master/config).
+
 1. [[General configuration file structure]]
 2. [[Configuring SDR devices]]
 3. [[Configuring channels]]
