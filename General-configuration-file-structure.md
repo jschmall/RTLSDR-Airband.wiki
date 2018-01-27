@@ -47,11 +47,11 @@ devices: (
 );
 ```
 A few things to note:
-* There are a few global settings, which are outside of all groups and lists (`syslog` in this case).
+* First, there are global settings, which are outside of all groups and lists (`syslog` in this case).
 * The remaining part of the file is a list named `devices`. Every element of this list is a group of settings related to a particular SDR receiver. So if you are running RTLSDR-Airband with, say, two RTLSDR dongles and an Airspy, you will have three groups here. The above example contains a single device for simplicity's sake.
-* Each device has a few basic scalar settings describing basic hardware settings like receiver type, center frequency, gain, maybe others. Then comes a list named `channels`.
-* Every element of the `channels` list is a group of settings related to a particular channel which is to be received and demodulated on this device. First there are a few basic scalar settings of the channel - in this case, its frequency. Then comes the `outputs` list.
-* Every element of the `outputs` list is a group of settings related to a particular destination where the audio from this channel is to be sent. The most important parameter is `type` - in this case, `icecast`. The remaining settings depend on the type. For a file output you need to indicate eg. the directory where the files are to be stored or the file name prefix. For icecast output, you need to put server settings here, like host name, port, user name and password".
+* Each device has a few scalar options required to configure the hardware - receiver type, center frequency, gain, maybe others. Then comes a list named `channels`.
+* Every element of the `channels` list is a group of settings related to a particular channel which is to be received and demodulated on this device. First there are scalar settings of the channel - in this case, its frequency. Then comes the `outputs` list.
+* Every element of the `outputs` list is a group of settings related to a particular destination where the audio from this channel is to be sent. The most important parameter is `type` - in this case, `icecast`. The remaining settings depend on the type. For a file output you need to set the directory where the files are to be stored and the file name prefix. For icecast output, you need to put server settings here, like host name, port, user name and password.
 
 Putting it all together in a more general form:
 
