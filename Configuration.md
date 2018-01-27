@@ -1,0 +1,8 @@
+RTLSDR-Airband requires a configuration file to run. By default it reads `/usr/local/etc/rtl_airband.conf`, however you may have you config anywhere you want - just use `-c <config_path>` command line option to point at it.
+
+This chapter covers essential settings to quickly get you to a working config. For a complete list of all knobs and their meaning, go to [[Complete list of configuration options]].
+
+1. [[General configuration file structure]]
+2. [[Configuring SDR devices]]
+3. [[Configuring channels]]
+4. [[Configuring outputs]]
