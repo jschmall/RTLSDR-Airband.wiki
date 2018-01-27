@@ -12,7 +12,7 @@ That's all about scalar variables. But there are also compound variables - lists
 my_list = ( 5, 10, 15, "text" );
 ```
 
-A group is an unordered set of named variables and their values
+A group is an unordered set of named variables and their values:
 
 ```
 my_group: {
@@ -28,7 +28,8 @@ another_group: {
 Lists can contain groups as their elements:
 
 ```
-a_list_of_groups = (
+a_list_of_groups_and_scalars = (
+  a_scalar = -1;
   group1: {
     some_var = 3;
   },
@@ -43,12 +44,15 @@ Groups inside lists can be anonymous, ie. their names might be ommitted:
 
 ```
 a_list_of_groups = (
+# no group name before opening brace
   {
     some_var = 3;
   },
+# no group name here as well
   {
-    another_var = "hello";
+    another_var = "hello"; /* some comment here */
     one_more = 10;
+//  this_var_is_commented_out = 0;
   }
 );
 ```
@@ -60,5 +64,9 @@ This is how hierarchical configuration structure is built. A few things to note:
 * List elements must be separated with commas,
 * There must be no comma after the last element of the list (ie. before the closing parenthesis),
 * The amount of white spaces and newlines is unimportant.
+* Three types of comments are allowed:
+  * Script-style comments. All text beginning with a ‘#’ character to the end of the line is ignored.
+  * C-style comments. All text, including line breaks, between a starting `/*` sequence and an ending `*/` sequence is ignored.
+  * C++-style comments. All text beginning with a `//` sequence to the end of the line is ignored. 
 
 Now let's head on to [[General configuration file structure]].
