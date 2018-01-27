@@ -4,7 +4,8 @@ This chapter covers essential settings to quickly get you to a working config. F
 
 As a starting point, you may use any example config files stored in the `config` subdirectory of RTLSDR-Airband's source tree or [here](https://github.com/szpajder/RTLSDR-Airband/tree/master/config).
 
-1. [[General configuration file structure]]
-2. [[Configuring SDR devices]]
-3. [[Configuring channels]]
-4. [[Configuring outputs]]
+1. [[Grammar basics]]
+2. [[General configuration file structure]]
+3. [[Configuring SDR devices]]
+4. [[Configuring channels]]
+5. [[Configuring outputs]]
