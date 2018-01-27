@@ -39,7 +39,7 @@ options which you might want to enable, so read on). `PLATFORM` setting enables
 hardware-specific code optimizations (like offloading FFT calculation to the Broadcom
 VideoCore GPU on a Raspberry Pi).
 
-Example: compile RTLSDR-Airband for Raspberry Pi version 1, type:
+Example: to compile RTLSDR-Airband for Raspberry Pi version 1, type:
 
 ```
 make PLATFORM=rpiv1
