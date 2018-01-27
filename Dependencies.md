@@ -1,41 +1,79 @@
 # Mandatory dependencies
-The following third-party software is required to compile RTLSDR-Airband. Raspbian package names are given in parentheses:
- * GNU C++ compiler (build-essential)
- * GNU make (build-essential)
- * LAME (libmp3lame-dev)
- * libshout (libshout3-dev)
- * libconfig (libconfig++-dev)
+The following third-party software is required to compile RTLSDR-Airband:
 
-If building on a Raspberry Pi:
+ * GNU C++ compiler
+ * GNU make
+ * LAME mp3 encoder
+ * libshout library
+ * libconfig library
 
- * Broadcom VideoCore GPU development headers and libraries (libraspberrypi-dev)
+On a Raspberry Pi:
 
-otherwise:
+ * Broadcom VideoCore GPU development headers and libraries
 
- * FFTW library (libfftw3-dev)
+On platforms other than Raspberry Pi:
 
-All of these are packaged in most Linux distributions.
+ * FFTW library
+
+To install mandatory dependencies under Raspbian, use this command:
+
+```
+sudo apt-get install build-essential libmp3lame-dev libshout3-dev libconfig++-dev libraspberrypi-dev
+```
+
+Same thing, but on a x86/x86_64 machine with Debian or Ubuntu:
+
+```
+sudo apt-get install build-essential libmp3lame-dev libshout3-dev libconfig++-dev libfftw3-dev
+```
 
 # Optional dependencies
-You don't need all of these. Install only what's needed for features which you want to use.
+You don't need all of these. Install only what's needed for the hardware you have and features you want to use.
 
-## SDR drivers
+## SDR hardware drivers
 
-For RTLSDR dongles:
+### RTLSDR dongles
 
- * rtl-sdr library (librtlsdr-dev)
+These are handled by rtl-sdr library, which is packaged in most Linux distributions. On a Raspbian/Debian/Ubuntu install it with:
 
-For Mirics DVB-T dongles:
+```
+apt-get install librtlsdr-dev
+```
 
- * [libmirisdr-4](https://github.com/f4exb/libmirisdr-4)
+### Mirics DVB-T dongles
 
-For other SDRs:
+These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If you have this type of hardware, you need to build it from source. First, you need Git client and cmake:
 
- * [SoapySDR](https://github.com/pothosware/SoapySDR)
- * Soapy plugin for your SDR. Check out [SoapySDR wiki](https://github.com/pothosware/SoapySDR/wiki) for a list of supported devices and links to plugin download pages ("Modules" section in the sidebar).
+```
+sudo apt-get install git cmake
+```
+
+Then proceed as follows:
+
+```
+cd
+git clone https://github.com/f4exb/libmirisdr-4
+cd libmirisdr-4
+./build.sh
+cd build
+sudo make install
+sudo ldconfig
+```
+
+### Other SDRs
+
+You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin (driver) for your SDR. To install these, follow the instructions in [SoapySDR wiki](https://github.com/pothosware/SoapySDR/wiki). 
 
 ## Other optional features
 
-For PulseAudio output support:
+### PulseAudio output support
 
- * PulseAudio (libpulse-dev)
+You need PulseAudio (of course):
+
+```
+sudo apt-get install libpulse-dev
+```
+
+***
+
+When all dependencies are in place, proceed to [[compilation instructions|Compilation]].
