@@ -11,6 +11,8 @@
      * [[MiriSDR|Configuring MiriSDR devices]]
      * [[SoapySDR|Configuring SoapySDR devices]]
    * Configuring channels
+     * [[Multichannel mode|Configuring channels for multichannel mode]]
+     * [[Scan mode|Configuring channels for scan mode]]
    * Configuring outputs
 4. [[Running]]
 5. [[Troubleshooting]]
