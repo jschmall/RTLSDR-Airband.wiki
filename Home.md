@@ -14,6 +14,10 @@
      * [[Multichannel mode|Configuring channels for multichannel mode]]
      * [[Scan mode|Configuring channels for scan mode]]
    * Configuring outputs
+     * [[Icecast|Configuring Icecast outputs]]
+     * [[PulseAudio|Configuring PulseAudio outputs]]
+     * [[Audio file|Configuring file outputs]]
+     * [[Raw I/Q file|Configuring rawfile outputs]]
 4. [[Running]]
 5. [[Troubleshooting]]
 6. [[Frequently Asked Questions|FAQ]]
