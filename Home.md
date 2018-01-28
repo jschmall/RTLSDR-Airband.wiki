@@ -4,6 +4,14 @@
    * [[Dependencies]]
    * [[Compilation]]
 3. [[Configuration]]
+   * [[Grammar basics]]
+   * [[General configuration file structure]]
+   * Configuring devices
+     * [[RTLSDR|Configuring RTLSDR devices]]
+     * [[MiriSDR|Configuring MiriSDR devices]]
+     * [[SoapySDR|Configuring SoapySDR devices]]
+   * Configuring channels
+   * Configuring outputs
 4. [[Running]]
 5. [[Troubleshooting]]
 6. [[Frequently Asked Questions|FAQ]]
