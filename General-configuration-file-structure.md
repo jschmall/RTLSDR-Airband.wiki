@@ -100,5 +100,7 @@ Now head on to the details:
   * [[RTLSDR|Configuring RTLSDR devices]]
   * [[MiriSDR|Configuring MiriSDR devices]]
   * [[SoapySDR|Configuring SoapySDR devices]]
-* [[Configuring channels]]
+* Configuring channels
+  * [[Configuring channels for multichannel mode]]
+  * [[Configuring channels for scan mode]]
 * [[Configuring outputs]]
