@@ -5,6 +5,8 @@ work too well, so the better option is to use SoapySDR with SoapySDRPlay plugin 
 SDRPlay native closed source driver. libmirisdr-4 should work fine for RSP1 and
 various Mirics-based DVB-T dongles which are detected as RSP1 device.
 
+## Syntax
+
 Configuration of MiriSDR device looks as follows. Settings which are commented out
 with `#` are optional and their default values are shown.
 
@@ -22,7 +24,8 @@ devices:
 });
 ```
 
-Explanation:
+## Settings description
+
 * `type` (string, required) - indicates the receiver type
 * `index` (integer) - indicates which MiriSDR device this section applies to. This is important when you have more than one MiriSDR device connected at the same time.
 * `gain` (floating point number, required) - the gain value to be set on the device. Use `miri_sdr` tool supplied with libmirisdr-4 to find out the range for your device.
