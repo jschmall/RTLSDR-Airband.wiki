@@ -5,7 +5,7 @@ If you have ever used any graphical SDR console (like SDRSharp or GQRX) you alre
 
 `channels` is a list of channels to be received. Each channel is a separate group of settings enclosed in braces `{ }`. As we are working in multichannel mode, you may define any number of channels you want.
 
-Example: one channel:
+## Syntax
 
 ```
 channels: (
@@ -44,7 +44,7 @@ channels: (
 
 Remember, **do not** put a comma after the closing brace of the last channel. This is a syntax error.
 
-Explanation of settings:
+## Settings description
 
 * `freq` (integer, required) - this is the frequency of your channel of interest, in Hertz.
 * `modulation` (string, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start.
@@ -54,7 +54,7 @@ Explanation of settings:
 
 Now you may want to read about:
 
-* [[Configuring channels in scan mode]]
+* [[Configuring channels for scan mode]]
 
 Or if you don't need this, jump straight to:
 
