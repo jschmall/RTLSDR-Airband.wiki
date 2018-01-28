@@ -6,6 +6,8 @@ In order to be usable in RTLSDR-Airband, the SoapySDR device must support at lea
 
 RTLSDR-Airband chooses the appropriate format automatically, preferring the native format (to avoid costly reconversion) and then 8-bit formats (for lower CPU usage).
 
+## Syntax
+
 Configuration of any device supported by SoapySDR looks as follows. Settings which are commented out with `#` are optional and their default values are shown.
 
 ```
@@ -25,7 +27,8 @@ devices:
 });
 ```
 
-Explanation:
+## Settings description
+
 * `type` (string, required) - indicates the device type (**Note:** this should always be equal to "soapysdr", regardless of the actual type and model of the hardware).
 * `device_string` (string) - a string consisting of comma-separated `variable=value` stanzas. It sets the driver to be used and all necessary parameters required to identify and use the device. RTLSDR-Airband does not care what you put in here - if SoapySDR library is able to make any sense out of it, then it should work. Use the SoapySDRUtil program to find out your devices and all parameters which can be put into device_string. Or scroll down below for some examples.
 * `channel` (integer, optional) - identifies the physical channel on the device which is to be used for reception. Most devices only support channel number 0, which is the default.
@@ -42,7 +45,7 @@ Explanation:
 
 The correct way is to probe the device using SoapySDRUtil and pick correct values from its output.
 
-# Device string examples
+## Device string examples
 
 Here is how to use RTLSDR dongle via SoapySDR library with SoapyRTLSDR plugin:
 
