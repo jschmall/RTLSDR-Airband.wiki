@@ -62,7 +62,7 @@ Now you may want to read about configuring other output types for your channels:
 
 * [[Icecast|Configuring Icecast outputs]]
 * [[PulseAudio|Configuring PulseAudio outputs]]
-* [[Raw IQ file|Configuring rawfile outputs]]
+* [[Audio file|Configuring file outputs]]
 
 or jump straight to:
 
