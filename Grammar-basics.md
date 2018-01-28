@@ -4,6 +4,7 @@ RTLSDR-Airband's configuration is a bunch of variables and values assigned to th
 some_integer_variable = 5;
 floating_point_variable = -3.5;
 string_variable = "this is text";
+boolean_variable = true;
 ```
 
 That's all about scalar variables. But there are also compound variables - lists and groups. List is an ordered sequence of values of any scalar type, enclosed in parentheses:
@@ -18,6 +19,7 @@ A group is an unordered set of named variables and their values:
 my_group: {
   integer_variable = 0;
   text_variable = "some text";
+  boolean_variable = false;
 };
 another_group: {
   integer_variable = -5;
@@ -47,6 +49,7 @@ a_list_of_groups = (
 # no group name before opening brace
   {
     some_var = 3;
+    some_bool = true;
   },
 # no group name here as well
   {
