@@ -1,3 +1,5 @@
+## Syntax
+
 Configuration of RTLSDR dongle looks as follows. Settings which are commented out with `#` are optional and their default values are shown.
 
 ```
@@ -15,7 +17,8 @@ devices:
 });
 ```
 
-Explanation:
+## Settings description
+
 * `type` (string, required) - indicates the receiver type
 * `index` (integer) - indicates which RTL device this section applies to. This is important when you have more than one RTL device connected at the same time. Alternatively you may provide serial number of the device using `serial` option.
 * `serial` (string) - another way to indicate which RTL device shall be used. The advantage over `index` is that this number does not change across reboots or when reconnecting dongles in different order. If both `serial` and `index` options are given, `serial` takes priority. To find out serial numbers of your dongles, launch `rtl_test` utility - it discovers all connected devices and prints their details.
