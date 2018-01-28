@@ -96,9 +96,9 @@ devices: (
 
 Now head on to the details:
 
-* [[Configuring devices]]
-  * [[Configuring RTLSDR devices|RTLSDR]]
-  * [[Configuring MiriSDR devices|MiriSDR]]
-  * [[Configuring SoapySDR devices|SoapySDR]]
+* Configuring devices
+  * [[RTLSDR|Configuring RTLSDR devices]]
+  * [[MiriSDR|Configuring MiriSDR devices]]
+  * [[SoapySDR|Configuring SoapySDR devices]]
 * [[Configuring channels]]
 * [[Configuring outputs]]
