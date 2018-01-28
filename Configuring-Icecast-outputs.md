@@ -35,7 +35,7 @@ outputs: (
     # ... settings for output 1
   },
   {
-    # ... settings for output 1
+    # ... settings for output 2
   }
 # , ... more outputs here
 );
