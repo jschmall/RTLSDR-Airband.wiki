@@ -12,6 +12,7 @@ devices:
 # correction = 0;
 # mode = "multichannel";
 # sample_rate = 2560000;
+# buffers = 10;
   centerfreq = 120000000;
   channels: ( ... );
 });
@@ -26,4 +27,5 @@ devices:
 * `correction` (integer, optional) - use this if your dongle has a non-zero frequency tuning error, which requires correcting. Put correction value in ppm here. If the dongle tunes too high, this value shall be positive, negative otherwise. Default is 0.
 * `mode` (string, optional) - takes one of two values: "multichannel" or "scan". The default is "multichannel".
 * `sample_rate` (integer, optional) - the sampling rate to be configured on the device. This is equal to the bandwidth in Hz which the device working in multichannel mode will cover. The default for RTLSDR is 2560000 sps. In theory it can be raised up to 3200000, however it pretty often causes sample loss. 2560000 is a reasonably safe value, which gives about 2.56 MHz of bandwidth (ie. plus and minus 1.28 MHz from the center frequency). This is the frequency range in which your channels of interest must fit in order to be received in multichannel mode.
+* `buffers` (integer, optional) - number of memory buffers to allocate for USB transfers. The default is 10. If you use more than three dongles simultaneously or you get error messages like "Failed to submit transfer 12!" you may need to lower this value.
 * `centerfreq` (integer, required in multichannel mode) - the center frequency which the dongle shall be tuned to. Required in multichannel mode, ignored in scan mode.
