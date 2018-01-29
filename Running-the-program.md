@@ -116,3 +116,5 @@ syslog = 0;
 ```
 
 This will cause the logs to be sent to standard error. When running in foreground, they will be printed to the terminal screen. In background mode there is no terminal available, so the logs will be lost and in case of any problem you will have no way of figuring out what's wrong.
+
+## Starting RTLSDR-Airband on system boot
