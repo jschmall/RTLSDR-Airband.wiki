@@ -69,7 +69,7 @@ killall rtl_airband
 (remember to add "sudo" on a Raspberry Pi).
 
 ***
-**Note:** Avoid killing the program with SIGKILL (`kill -9`), especially on a Raspberry Pi. The program would not properly free the GPU memory then, leading to memory exhaustion after a few subsequent runs. Eventually RTLSDR-Airband will not be able to start due to insufficient GPU memory available and you will have to reboot the Pi to cure this.
+**Note:** Avoid killing RTLSDR-Airband with SIGKILL (`kill -9`), especially on a Raspberry Pi. The program would not properly free the GPU memory then, leading to memory exhaustion after a few subsequent runs. Eventually RTLSDR-Airband will not be able to start due to insufficient GPU memory available and you will have to reboot the Pi to cure this.
 ***
 **Note:** The PID file path can be modified by `pidfile` global config option. Example:
 ```
@@ -79,10 +79,10 @@ pidfile = "/tmp/rtl_airband.pid";
 
 ## Logging
 
-Any errors related to configuration parsing are printed to standard error (ie. to the terminal). After the configuration file has been parsed successfully, all subsequent diagnostic messages are logged to system logger (syslog) by default - both in foreground and in background mode. Location of the log files depends on the syslog configuration - RTLSDR-Airband uses log facility "daemon", which most often lands in `/var/log/messages` or `/var/log/syslog` or `/var/log/daemon.log` file. After starting RTLSDR-Airband, check out the contents of `/var/log` directory for recently modified files. Once you find the correct file, you can, for example, follow it for any new messages with this command:
+Any errors related to configuration parsing are printed to standard error (ie. to the terminal). After the configuration file has been parsed successfully, all subsequent diagnostic messages are logged to system logger (syslog) by default - both in foreground and in background mode. Location of the log files depends on the syslog configuration - RTLSDR-Airband uses log facility "daemon", which most often lands in `/var/log/daemon.log`, `/var/log/messages` or `/var/log/syslog` file. After starting RTLSDR-Airband, check out the contents of `/var/log` directory for recently modified files. Once you find the correct file, you can, for example, follow it for any new messages with this command:
 
 ```
-tail -f /var/log/messages
+tail -f /var/log/daemon.log
 ```
 
 If you are a Linux beginner, take your time to explore your log files and find out what is logged and where. In case of any problems with RTLSDR-Airband, this is your primary source of information during troubleshooting.
@@ -118,3 +118,42 @@ syslog = 0;
 This will cause the logs to be sent to standard error. When running in foreground, they will be printed to the terminal screen. In background mode there is no terminal available, so the logs will be lost and in case of any problem you will have no way of figuring out what's wrong.
 
 ## Starting RTLSDR-Airband on system boot
+
+If you wish to start the program automatically at boot, you can use example startup
+scripts from `init.d` subdirectory in the source tree. These scripts assume default installation
+paths (ie. the program in `/usr/local/bin/rtl_airband` and the config in `/usr/local/etc/rtl_airband.conf`).
+
+### Debian / Raspbian Jessie or newer
+
+**(or any other distribution based on systemd):**
+
+```
+sudo cp init.d/rtl_airband.service /etc/systemd/system
+sudo chown root.root /etc/systemd/system/rtl_airband.service
+sudo systemctl daemon-reload
+sudo systemctl enable rtl_airband
+```
+
+You can then start, stop and restart RTLSDR-Airband manually, using systemctl command:
+
+```
+sudo systemctl start rtl_airband      # or "stop" or "restart"
+```
+
+### Debian / Raspbian Wheezy or older (sysvinit-based)
+
+```
+sudo cp init.d/rtl_airband-debian.sh /etc/init.d/rtl_airband
+sudo chown root.root /etc/init.d/rtl_airband
+sudo chmod 755 /etc/init.d/rtl_airband
+sudo update-rc.d rtl_airband defaults
+```
+
+You can then start RTLSDR-Airband manually, using the startup script:
+
+```
+/etc/init.d/rtl_airband start       # or "stop" or "restart"
+```
+
+There are example startup scripts for Gentoo Linux and FreeBSD as well. If you are using one of these,
+I'm sure you know what to do :-)
