@@ -18,7 +18,7 @@
      * [[PulseAudio|Configuring PulseAudio outputs]]
      * [[Audio file|Configuring file outputs]]
      * [[Raw I/Q file|Configuring rawfile outputs]]
-4. [[Running]]
+4. [[Running|Running the program]]
 5. [[Troubleshooting]]
 6. [[Frequently Asked Questions|FAQ]]
 7. [[Complete list of configuration options]]
