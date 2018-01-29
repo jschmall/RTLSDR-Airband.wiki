@@ -1,0 +1,118 @@
+## Privileges
+
+On a Raspberry Pi you need to run RTLSDR-Airband as root, otherwise it won't be able
+to access the GPU hardware.
+
+On other platforms you can run the program with user privileges. The only prerequisite is
+to have access rights to USB devices. Check `/dev/bus/usb` directory for permissions of
+device nodes - most probably they are writable by a group `usb` or `plugdev` or similar.
+Just add yourself to that group and RTLSDR-Airband should run fine.
+
+## Running in foreground
+
+By default RTLSDR-Airband runs as a daemon (background process). If you have just
+finished preparing a new config file, it is a good idea to launch it in foreground
+first, to find out if all the configured items have been properly recognized and
+the noise levels and signal levels are good. To do this, use the `-f` command line option:
+
+```
+/usr/local/bin/rtl_airband -f
+```
+
+As mentioned above, on a Raspberry Pi this command needs to be run as root or via sudo:
+
+```
+sudo /usr/local/bin/rtl_airband -f
+```
+
+RTLSDR-Airband attempts to read the configuration from the default path, which is `/usr/local/etc/rtl_airband.conf`.
+If your configuration file is located elsewhere, add the `-c` option and its path:
+
+```
+/usr/local/bin/rtl_airband -f -c /home/pi/new_config.conf
+```
+
+First, the configuration will be checked for correctness. Syntax errors or invalid settings will cause
+the program to exit with an error message describing the problem. Read it, fix the config and try again.
+
+RTLSDR-Airband will then attempt to open and configure all devices specified in the configuration.
+If it succeeds, you should see something like this:
+
+![A screenshot of RTLSDR-Airband running in foreground](https://github.com/szpajder/RTLSDR-Airband/blob/master/demo.png)
+
+These are simple text waterfalls, one per each configured channel. This is an example for three devices running in multichannel mode. The meaning of the fields is as follows:
+
+* The number at the top of each waterfall is the channel frequency. When running in scan mode, this will be the first one from the list of frequencies to scan.
+* The number before the forward slash is the current signal level
+* The number after the forward slash is the current noise level estimate.
+* If there is an asterisk `*` after the second number, it means the squelch is currently open.
+* If there is a `>` or `<` character after the second number, it means AFC has been configured and is currently
+correcting the frequency in the respective direction.
+
+If the device is running in scan mode, only one waterfall is displayed for it. Additionally, current scan frequency is then printed in each row.
+
+
+***
+**Note:** the fact that your devices are running and the squelch opens from time to time does not mean you will hear a sound from locally connected speakers or headphones! RTLSDR-Airband does not play any audio via local soundcard by default. You have to configure PulseAudio outputs for your channels if you want local playback.
+***
+
+To stop the program, just press Ctrl+c.
+
+## Running in background
+
+If you omit the `-f` option, RTLSDR-Airband will put itself into background after the configuration file has been successfully read. It will write its process ID into `/run/rtl_airband.pid` file (provided that it has write privileges to this directory). To stop the program when running in background, do:
+
+```
+killall rtl_airband
+```
+
+(remember to add "sudo" on a Raspberry Pi).
+
+***
+**Note:** Avoid killing the program with SIGKILL (`kill -9`), especially on a Raspberry Pi. The program would not properly free the GPU memory then, leading to memory exhaustion after a few subsequent runs. Eventually RTLSDR-Airband will not be able to start due to insufficient GPU memory available and you will have to reboot the Pi to cure this.
+***
+**Note:** The PID file path can be modified by `pidfile` global config option. Example:
+```
+pidfile = "/tmp/rtl_airband.pid";
+```
+***
+
+## Logging
+
+Any errors related to configuration parsing are printed to standard error (ie. to the terminal). After the configuration file has been parsed successfully, all subsequent diagnostic messages are logged to system logger (syslog) by default - both in foreground and in background mode. Location of the log files depends on the syslog configuration - RTLSDR-Airband uses log facility "daemon", which most often lands in `/var/log/messages` or `/var/log/syslog` or `/var/log/daemon.log` file. After starting RTLSDR-Airband, check out the contents of `/var/log` directory for recently modified files. Once you find the correct file, you can, for example, follow it for any new messages with this command:
+
+```
+tail -f /var/log/messages
+```
+
+If you are a Linux beginner, take your time to explore your log files and find out what is logged and where. In case of any problems with RTLSDR-Airband, this is your primary source of information during troubleshooting.
+
+Here is an example of how a successful run of RTLSDR-Airband might look like in the logfile:
+
+```
+Jan 18 17:48:41 mypi rtl_airband[12407]: RTLSDR-Airband version v2.4.0-58-g3b716b0-dirty starting
+Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: connecting...
+Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: connecting...
+Jan 18 17:48:41 mypi rtl_airband[12407]: SoapySDR: device 'driver=airspy,device_id=0': sample rate set to 3000000 sps
+Jan 18 17:48:41 mypi rtl_airband[12407]: SoapySDR: device 'driver=airspy,device_id=0': gain set to 15.0 dB
+Jan 18 17:48:41 mypi rtl_airband[12407]: SoapySDR: device 'driver=airspy,device_id=0' initialized
+Jan 18 17:48:41 mypi rtl_airband[12407]: SoapySDR: device 'driver=airspy,device_id=0' started
+Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: connected
+Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: stream "VOLMET" connected
+Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: connected
+Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: stream "APP" connected
+Jan 18 17:48:45 mypi rtl_airband[12407]: Appending from pos 680000 to /home/pi/recordings/APP_20180118_17.mp3
+Jan 18 17:48:53 mypi rtl_airband[12407]: Got signal 2, exiting
+Jan 18 17:48:53 mypi rtl_airband[12407]: Cleaning up
+Jan 18 17:48:53 mypi rtl_airband[12407]: Input threads closed
+```
+
+There is an information about the SDR device (Airspy) and how it has been configured by RTLSDR-Airband. There are two pulse outputs configured and both have been connected successfully. Then there is a file output defined and RTLSDR-Airband continues to write to a file created during previous run. Then the program has been interrupted with ctrl+c and exited cleanly.
+
+If you wish, you can disable syslog logging. Add this line at the top of your configuration file (outside of `devices` section):
+
+```
+syslog = 0;
+```
+
+This will cause the logs to be sent to standard error. When running in foreground, they will be printed to the terminal screen. In background mode there is no terminal available, so the logs will be lost and in case of any problem you will have no way of figuring out what's wrong.
