@@ -128,10 +128,18 @@ sudo systemctl daemon-reload
 sudo systemctl enable rtl_airband
 ```
 
-You can then start, stop and restart RTLSDR-Airband manually, using systemctl command:
+You can then start, stop and restart RTLSDR-Airband manually, using systemctl commands:
 
 ```
-sudo systemctl start rtl_airband      # or "stop" or "restart"
+sudo systemctl start rtl_airband
+sudo systemctl stop rtl_airband
+sudo systemctl restart rtl_airband
+```
+
+Logs are written to the system journal then, meaning you can browse them using `journalctl` command:
+
+```
+journalctl -u rtl_airband
 ```
 
 ***
