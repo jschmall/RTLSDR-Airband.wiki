@@ -109,13 +109,7 @@ Jan 18 17:48:53 mypi rtl_airband[12407]: Input threads closed
 
 There is an information about the SDR device (Airspy) and how it has been configured by RTLSDR-Airband. There are two pulse outputs configured and both have been connected successfully. Then there is a file output defined and RTLSDR-Airband continues to write to a file created during previous run. Then the program has been interrupted with ctrl+c and exited cleanly.
 
-If you wish, you can disable syslog logging. Add this line at the top of your configuration file (outside of `devices` section):
-
-```
-syslog = 0;
-```
-
-This will cause the logs to be sent to standard error. When running in foreground, they will be printed to the terminal screen. In background mode there is no terminal available, so the logs will be lost and in case of any problem you will have no way of figuring out what's wrong.
+If you wish, you can disable syslog logging. To do this, add the `-e` command line option. This will cause the logs to be sent to standard error. When running in foreground, they will be printed to the terminal screen. In background mode there is no terminal available, so the logs will be lost and in case of any problem you will have no way of figuring out what's wrong.
 
 ## Starting RTLSDR-Airband on system boot
 
@@ -139,6 +133,10 @@ You can then start, stop and restart RTLSDR-Airband manually, using systemctl co
 ```
 sudo systemctl start rtl_airband      # or "stop" or "restart"
 ```
+
+***
+**Expert note:** When running rtl_airband under systemd, it's best to use a service type "simple" and start the program with `-F -e` options. The first one causes it to run in foreground, but disables textual waterfalls. The second one causes logs to be written to standard error instead of syslog. systemd is then responsible for keeping the program in the background and for redirecting its logs to the system journal. This is how the example unit file is set up.
+***
 
 ### Debian / Raspbian Wheezy or older (sysvinit-based)
 
