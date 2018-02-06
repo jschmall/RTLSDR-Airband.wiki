@@ -12,7 +12,7 @@ devices: (
     channels:
     (
       {
-        freq = 119500000;
+        freq = 119.5;
         outputs: (
           {
             type = "icecast";
@@ -27,7 +27,7 @@ devices: (
         );
       },
       {
-        freq = 120225000;
+        freq = "120.225M";
         outputs: (
           {
             type = "icecast";
@@ -93,6 +93,31 @@ devices: (
   }                              # end of device N
 );                               # end of device list
 ```
+
+## Specifying frequency values
+
+Several configuration parameters specify a frequency (ie. number of cycles per second). There are two such parameters in the above example - `centerfreq` and `freq`. Their values can be given in three formats:
+
+* As an integer number, which assumes the value is in Hertz:
+
+```
+freq = 121500000;
+```
+
+* As a floating point number, which means the value is in Megahertz:
+
+```
+freq = 121.5;
+```
+
+* As a string containing a floating point number and a multiplier-denoting letter (case insensitive). Supported multipliers: k/K = 1000, m/M = 1000000, g/G = 1000000000.
+
+```
+freq = "121.5M";
+freq = "121500k";
+freq = "0.1215G";
+```
+All of the above examples specify the same frequency - 121500000 Hz. You can choose whichever format you find the most convenient.
 
 Now head on to the details:
 
