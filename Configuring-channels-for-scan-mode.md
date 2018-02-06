@@ -12,7 +12,7 @@ Scanning speed in RTLSDR-Airband is currently hardcoded to 5 frequencies per sec
 ```
 channels: (
   {
-    freqs = ( 126300000, 121500000, 128225000, 131375000 );
+    freqs = ( 126.3, 121.5, 128.225, 131.375 );
 #   modulation = "am";
 #   squelch = ...;  /* auto squelch */
 # or
@@ -26,7 +26,7 @@ channels: (
 
 ## Settings description
 
-* `freqs` (list of integers, required) - this is the list of frequencies to be scanned, in Hertz.
+* `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]], required) - this is the list of frequencies to be scanned.
 * `modulation` (string, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start. Currently all scanned frequencies on a particular device must have the same modulation.
 * `squelch` (integer or list of integers, optional) - this sets the squelch level. This is the same feature that you have in every analog scanner. When the signal level drops below this value, the squelch closes, ie. the signal gets muted. The default is auto, which works fine in most cases. See below for more details.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0 (off). When turned on (by putting a positive number here) it will attempt to switch to adjacent FFT bin in case when the signal power there is higher than in the FFT bin chosen for the configured channel frequency. Most probably you won't need this in practice.
