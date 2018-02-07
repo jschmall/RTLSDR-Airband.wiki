@@ -65,13 +65,13 @@ When the gain is set too high, a wideband receiver can easily get saturated by u
 
 Cheap SDRs (read: RTL dongles) do not perform well when working at the extremes of their supported sampling rate ranges. RTLSDR-Airband uses 2.56 Msps as the default sampling rate on RTL devices, which usually works fine in most cases. However, if there are strong signals present in the dongle bandwidth, you may see things like this:
 
-(TODO: screenshot 1)
+![RTL dongle with 2.56 Msps sampling rate - screenshot with artifacts](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/rtl_256M_artifacts.png)
 
 Here there are two strong digital transmissions just above 170.2 MHz and a couple of their copies on both sides. These are unfiltered aliasing products. If any of these coincides with frequency of your channel of interest, you will hear it in the audio produced by RTLSDR-Airband.
 
 If you don't need full 2.5 MHz of bandwidth, try reducing sample rate a bit. Here is the same chunk of spectrum, but with a rate reduced to 2.4 Msps. No more artifacts!
 
-(TODO: screenshot 2)
+![RTL dongle with 2.4 Msps sampling rate - screenshot with no artifacts](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/rtl_24M.png)
 
 ### Crosstalk between two very close channels
 
