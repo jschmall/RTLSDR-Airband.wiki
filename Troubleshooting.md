@@ -2,7 +2,7 @@
 
 ## Program terminates without printing any errors
 
-Errors related to configuration parsing are printed to standard error (so they appear on the terminal when you run the program by hand). After the configuration file has been parsed successfully, all subsequent diagnostic messages are logged to system logger (syslog) by default - both in foreground mode (in order not to clutter the textual waterfalls) and in background mode (because there is no longer a terminal to be written to). So if the program ends, but no error message appears on the screen, it means that your config has been parsed successfully but there was an error at a later stage (like when the SDR device was about to be initialized). So to put it short: **read the logs** (see [[here|Running the program#logging]] for more info on where they go). Or rerun the program by hand with `-e` option to force logging to standard error.
+Errors related to configuration parsing are printed to standard error (so they appear on the terminal when you run the program by hand). After the configuration file has been parsed successfully, all subsequent diagnostic messages are logged to system logger (syslog) by default - both in foreground mode (in order not to clutter the textual waterfalls) and in background mode (because there is no longer a terminal to be written to). So if the program terminates, but no error message appears on the screen, it means that your config has been parsed successfully but there was an error at a later stage (like when the SDR device was about to be initialized). So to put it short: **read the logs** (see [[here|Running the program#logging]] for more info on where they go). Or rerun the program by hand with `-e` option to force logging to standard error.
 
 ## "Can't open device file /dev/vcio: No such file or directory"
 
@@ -55,15 +55,15 @@ This is a bug in libusb versions older than 1.0.17. Upgrade to a newer version.
 
 ## Audio bleeding between channels
 
-Sometimes you may experience channel crosstalk, ie. a situation where your channel of interest is disturbed by another channel. There may be several causes of this problem.
+Sometimes you may experience channel crosstalk, ie. a situation where an unwanted signal interferes with your channel of interest. There may be several causes of this problem.
 
 ### Strong signals present nearby or gain set too high
 
-When the gain is set too high, a wideband receiver can easily get saturated by unwanted strong signals. You can easily observe this with any SDR console (like SDRSharp, GQRX, etc), and a RTL dongle tuned to VHF airband. When the gain is cranked up too much, you will most probably see ghosts of broadcast FM stations in the spectrum. If any of these artifacts coincides with a frequency of your channel of interest, RTLSDR-Airband will pick it up. Try reducing the receiver gain to a level where artifacts disappear and check out if it helps. If the interfering signals are really strong, you may find out that it's not possible to eliminate them this way, or the gain has to be set so low, that it's no longer possible to receive your desired channel. In this case it might be necessary to use an appropriate notch or band-pass filter to get rid of the interference before it reaches the receiver.
+When the gain is set too high, a wideband receiver can get saturated by unwanted strong signals. You can observe this with any SDR console (like SDRSharp, GQRX, etc), and a RTL dongle tuned to VHF airband. When the gain is cranked up too much, you will most probably see ghosts of broadcast FM stations in the spectrum. If any of these artifacts coincides with a frequency of your channel of interest, RTLSDR-Airband will pick it up (this holds true for any strong signal, not only FM stations). Try reducing the receiver gain to a level where artifacts disappear and check out if it helps. If the interfering signals are really strong, you may find out that it's not possible to eliminate them this way, bacause the gain has to be lowered so much, that it's no longer possible to receive your desired channel. In this case it might be necessary to add an appropriate notch or band-pass filter to get rid of the interference before it reaches the receiver.
 
 ### Aliasing artifacts at high sampling rates
 
-Cheap SDRs (read: RTL dongles) do not perform well when working at the extremes of their supported sampling rate ranges. RTLSDR-Airband uses 2.56 Msps as the default sampling rate on RTL devices, which usually works fine in most cases. However, if there are strong signals present in the dongle bandwidth, you may see things like this:
+Some SDRs do not perform well when working at the extremes of their supported sampling rate ranges. RTLSDR-Airband uses 2.56 Msps as the default sampling rate on RTL devices, which usually works fine in most cases. However, if there are strong signals present in the dongle bandwidth, you may see things like this:
 
 ![RTL dongle with 2.56 Msps sampling rate - screenshot with artifacts](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/rtl_256M_artifacts.png)
 
@@ -85,7 +85,7 @@ To fix the problem, try the following:
 
 ## Audio speed is wrong
 
-Most probably the sampling rate configured on the SDR device is different than the program thinks it is. It may happen with devices which do not support arbitrary sampling rates, like Airspy. The problem is that the Airspy library does not return an error on an attempt to set the device to a non-supported sampling rate, so the application using it thinks that everything went fine, while it didn't. Comment out or remove `sample_rate` setting from the device section - RTLSDR-Airband will automatically pick a sampling rate out of the list of rates supported by the device, which should make the problem go away. If you need a non-default sampling rate, just be sure it's actually supported by the device (RTLSDR-Airband does not verify this).
+Most probably the sampling rate configured on the SDR device is different than the program thinks it is. It may happen with devices which do not support arbitrary sampling rates, like Airspy. The problem is that the Airspy library does not return an error on an attempt to set the device to a non-supported sampling rate, so the application thinks that everything went fine, while it didn't. Comment out or remove `sample_rate` setting from the device section - RTLSDR-Airband will automatically pick a sampling rate out of the list of rates supported by the device, which should make the problem go away. If you want to run the device at a non-default sampling rate, make sure it's actually supported by the hardware (RTLSDR-Airband does not verify this).
 
 ## Can't use four RTL dongles simultaneously (aka "Failed to submit transfer 12!")
 
@@ -93,3 +93,4 @@ When running four or more RTL dongles, it may happen that three dongles work fin
 
 The solution which most often helps is to reduce the number of USB data buffers allocated for each dongle. There is a `buffers` option for that, which sets the number of buffers for respective device. See [[Configuring RTLSDR devices]] for description and syntax.
 
+Note that running four RTL dongles on a Raspberry Pi puts it close to its performance limits. This platform has only one USB controller to handle all USB ports and its bandwidth is shared with Ethernet controller. If you don't need full 2.5 MHz of bandwidth on all dongles, try reducing their sampling rates.
