@@ -58,6 +58,30 @@ Sampling rate of the recording is:
 * 8000 samples (I/Q pairs) per second when RTLSDR-Airband has been built with NFM support disabled
 * 16000 samples (I/Q pairs) per second when RTLSDR-Airband has been built with NFM support enabled
 
+## Postprocessing examples
+
+### csdr
+
+Demodulating AM from I/Q file using [csdr](https://github.com/simonyiszk/csdr) and playing it with mplayer:
+
+```
+cat filename.cs16 | csdr convert_s16_f | csdr amdemod_cf | csdr fastdcblock_ff  | csdr agc_ff 200 0.2 0.05 0.000001 | csdr limit_ff | csdr convert_f_s16 | mplayer -cache 1024 -quiet -rawaudio samplesize=2:channels=1:rate=16000 -demuxer rawaudio -
+```
+
+**Note:** substitute `rate=16000` with `rate=8000` if you have built RTLSDR-Airband with NFM disabled.
+
+Demodulating NFM from I/Q file:
+
+```
+cat filename.cs16 | csdr convert_s16_f | csdr fmdemod_quadri_cf | csdr limit_ff | csdr deemphasis_wfm_ff 16000 100e-6 | csdr convert_f_s16 | mplayer -cache 1024 -quiet -rawaudio samplesize=2:channels=1:rate=16000 -demuxer rawaudio -
+```
+
+### GNUradio
+
+You can use the recorded file as an input to your GNUradio flowgraph. Just use File Source block, set the correct file path, set the "Output type" property to "Short" and "Vec length" to 1.
+
+***
+
 Now you may want to read about configuring other output types for your channels:
 
 * [[Icecast|Configuring Icecast outputs]]
