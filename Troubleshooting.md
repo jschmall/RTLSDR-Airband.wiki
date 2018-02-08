@@ -1,3 +1,15 @@
+- [[Problems on startup|Troubleshooting#problems-on-startup]]
+  - [[Program terminates without printing any errors|Troubleshooting#program-terminates-without-printing-any-errors]]
+  - [["Can't open device file /dev/vcio: No such file or directory"|Troubleshooting#cant-open-device-file-devvcio-no-such-file-or-directory]]
+  - [["Can't open device file /dev/vcio: No such device or address" or "mbox_property(): ioctl_set_msg failed: Inappropriate ioctl for device"|Troubleshooting#cant-open-device-file-devvcio-no-such-device-or-address-or-mbox_property-ioctl_set_msg-failed-inappropriate-ioctl-for-device]]
+  - [["Unable to enable V3D. Please check your firmware is up to date."|Troubleshooting#unable-to-enable-v3d-please-check-your-firmware-is-up-to-date]]
+- [[Problems on exit|Troubleshooting#problems-on-exit]]
+  - [["rtlsdr_demod_write_reg failed with -1"|Troubleshooting#rtlsdr_demod_write_reg-failed-with--1]]
+- [[Problems during program run|Troubleshooting#problems-during-program-run]]
+  - [[Audio bleeding between channels|Troubleshooting#audio-bleeding-between-channels]]
+  - [[Audio speed is wrong|Troubleshooting#audio-speed-is-wrong]]
+  - [[Can't use four RTL dongles simultaneously (aka "Failed to submit transfer 12!")|Troubleshooting#cant-use-four-rtl-dongles-simultaneously-aka-failed-to-submit-transfer-12]]
+
 # Problems on startup
 
 ## Program terminates without printing any errors
