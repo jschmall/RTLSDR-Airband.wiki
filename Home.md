@@ -1,9 +1,9 @@
 **NOTE: this documentation is under construction. Please use instructions provided in [README.md](https://github.com/szpajder/RTLSDR-Airband/blob/master/README.md) file.**
-1. [[Overview]]
-2. Installation
+*  [[Overview]]
+*  Installation
    * [[Dependencies]]
    * [[Compilation]]
-3. [[Configuration]]
+*  [[Configuration essentials]]
    * [[Grammar basics]]
    * [[General configuration file structure]]
    * Configuring devices
@@ -18,7 +18,13 @@
      * [[PulseAudio|Configuring PulseAudio outputs]]
      * [[Audio file|Configuring file outputs]]
      * [[Raw I/Q file|Configuring rawfile outputs]]
-4. [[Running|Running the program]]
-5. [[Troubleshooting]]
-6. [[Frequently Asked Questions|FAQ]]
-7. [[Complete list of configuration options]]
+*  [[Configuring optional features]]
+   * [[Disabling configuration sections]]
+   * [[Changing PID file location]]
+   * [[Manual squelch setting]]
+   * [[NFM deemphasis]]
+   * [[Icecast metadata updates in scan mode]]
+   * [[Tweaking sampling rate and FFT size]]
+   * [[Mixers|Configuring mixers]]
+*  [[Running|Running the program]]
+*  [[Troubleshooting]]
