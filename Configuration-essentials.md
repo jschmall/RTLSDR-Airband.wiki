@@ -2,8 +2,17 @@ RTLSDR-Airband requires a configuration file to run. By default it reads `/usr/l
 
 This chapter covers only essential settings to quickly get you to a working config. As a starting point, you may use any example config files stored in the `config` subdirectory of RTLSDR-Airband's source tree or [here](https://github.com/szpajder/RTLSDR-Airband/tree/master/config).
 
-1. [[Grammar basics]]
-2. [[General configuration file structure]]
-3. [[Configuring SDR devices]]
-4. [[Configuring channels]]
-5. [[Configuring outputs]]
+*  [[Grammar basics]]
+*  [[General configuration file structure]]
+* Configuring devices
+  * [[RTLSDR|Configuring RTLSDR devices]]
+  * [[MiriSDR|Configuring MiriSDR devices]]
+  * [[SoapySDR|Configuring SoapySDR devices]]
+* Configuring channels
+  * [[Multichannel mode|Configuring channels for multichannel mode]]
+  * [[Scan mode|Configuring channels for scan mode]]
+* Configuring outputs
+  * [[Icecast|Configuring Icecast outputs]]
+  * [[PulseAudio|Configuring PulseAudio outputs]]
+  * [[Audio file|Configuring file outputs]]
+  * [[Raw I/Q file|Configuring rawfile outputs]]
