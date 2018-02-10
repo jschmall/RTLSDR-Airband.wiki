@@ -24,7 +24,7 @@ devices:
 });
 ```
 
-## Settings description
+## Explanation of keywords
 
 * `type` (string, required) - indicates the receiver type
 * `index` (integer) - indicates which MiriSDR device this section applies to. This is important when you have more than one MiriSDR device connected at the same time.
