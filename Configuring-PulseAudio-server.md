@@ -27,7 +27,7 @@ Search for lines containing `load-module module-native-protocol-tcp`. Most proba
 load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1;10.1.1.0/24
 ```
 
-The last part (`auth-ip-acl=127.0.0.1;10.1.1.0/24`) is an access control list specifying a list of hosts and networks which should be allowed to connect to this PA server and play audio through it. In the above example it says that localhost should be allowed (127.0.0.1) and any host with an IP address in the range 10.1.1.0-10.1.1.255 is allowed as well. Replace the 10.1.1.0/24 with a real IP address of the machine where RTLSDR-Airband will run on. Save the file, exit the editor and kill the PA server:
+The last part (`auth-ip-acl=127.0.0.1;10.1.1.0/24`) is an access control list specifying a list of hosts and networks which should be allowed to connect to this PA server and play audio through it. In the above example it says that localhost is allowed (127.0.0.1) and any host with an IP address in the range 10.1.1.0-10.1.1.255 is allowed as well. Replace the 10.1.1.0/24 with the IP address of the machine where RTLSDR-Airband will be running (you may specify individual hosts and network prefixes here). Save the file, exit the editor and kill the PA server:
 
 ```
 pulseaudio -k
@@ -59,4 +59,4 @@ tcp6       0      0 :::4713                 :::*                    LISTEN      
 
 You should see `0.0.0.0:4713` and/or `:::4713` in the fourth column, meaning that PA is indeed listening on an outside interface and connections can be made from other machines to this port.
 
-Right now your PA server should be ready to accept audio streams from RTLSDR-Airband. Run the program and it should start playing right away (at least you should get per-stream sliders in your desktop mixer app).
+Right now your PA server should be ready to accept audio streams from RTLSDR-Airband. Run the program and it should start playing right away (at least you should get per-stream sliders in your desktop mixer app). If it doesn't, check out the log files for possible clues - see [[Logging|Running the program#logging]] section to find out where they are.
