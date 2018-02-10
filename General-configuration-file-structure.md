@@ -110,12 +110,13 @@ freq = 121500000;
 freq = 121.5;
 ```
 
-* As a string containing a floating point number and a multiplier-denoting letter (case insensitive). Supported multipliers: k/K = 1000, m/M = 1000000, g/G = 1000000000.
+* As a string containing a floating point number and a multiplier-denoting letter (case insensitive). Supported multipliers: k/K = 1000, m/M = 1000000, g/G = 1000000000. If the letter is ommitted, the multiplier is 0, ie. the value is assumed to be in Hertz:
 
 ```
 freq = "121.5M";
 freq = "121500k";
 freq = "0.1215G";
+freq = "121500000";
 ```
 All of the above examples specify the same frequency - 121500000 Hz. You can choose whichever format you find the most convenient.
 
