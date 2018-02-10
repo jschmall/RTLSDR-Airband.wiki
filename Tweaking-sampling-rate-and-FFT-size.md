@@ -6,7 +6,7 @@ RTLSDR-Airband picks a suitable sampling rate automatically for each device. The
 
 * If your device supports sample rates higher than 2.56 Msps, you may want to utilize them to get a higher bandwidth in multichannel mode to cover a wider spectrum span. On the other hand, if you do not need the full 2.5 MHz bandwidth, you may reduce the sampling rate and save some CPU power and USB bandwidth.
 * Sometimes it might be beneficial to reduce sampling rate to get a cleaner spectrum without aliasing and spurs. See [[here|Troubleshooting#aliasing-artifacts-at-high-sampling-rates]] for an example.
-* In scan mode the program sets the center frequency close to the currently scanned frequency. Having a wide bandwidth in this mode is not therefore not necessary. You may reduce the sampling rate for scanning devices and save some CPU power and USB bandwidth.
+* In scan mode the program sets the center frequency close to the currently scanned frequency. Having a wide bandwidth in this mode is therefore not necessary. You may reduce the sampling rate for scanning devices and save some CPU power and USB bandwidth.
 
 To set the sampling rate, add `sample_rate` option to the relevant device section:
 
