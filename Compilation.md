@@ -30,7 +30,7 @@ The build process is controlled with environment variables passed to the `make` 
 Build options are specified before or after `make` command. Just type:
 
 ```
-make
+make help
 ```
 
 to list all available build options. Currently the only mandatory option is `PLATFORM`,
