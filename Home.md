@@ -28,3 +28,6 @@
    * [[Mixers|Configuring mixers]]
 *  [[Running|Running the program]]
 *  [[Troubleshooting]]
+*  Configuring auxiliary software to work with RTLSDR-Airband
+   * [[Setting up your own Icecast server]]
+   * [[Configuring PulseAudio server]]
