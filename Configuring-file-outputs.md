@@ -32,7 +32,7 @@ outputs: (
 
 Remember, do not put a comma after the closing brace of the last output. This is a syntax error.
 
-## Settings description
+## Explanation of keywords
 
 * `type` (string, required) - type of this output. Put "file" here.
 * `directory` (string, required) - the directory path where audio files will be stored. It must be created beforehand.

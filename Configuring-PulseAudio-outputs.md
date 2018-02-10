@@ -53,7 +53,7 @@ outputs: (
 
 Remember, do not put a comma after the closing brace of the last output. This is a syntax error.
 
-## Settings description
+## Explanation of keywords
 
 * `type` (string, required) - type of this output. Put "pulse" here.
 * `server` (string, optional) - the host name or IP address (with an optional port number) of the server where RTLSDR-Airband will connect to feed the stream. If this setting is omitted, RTLSDR-Airband will attempt to connect to a default server, which is most often, localhost (it depends on the PulseAudio library configuration).

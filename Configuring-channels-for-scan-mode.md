@@ -21,7 +21,7 @@ channels: (
 
 ```
 
-## Settings description
+## Explanation of keywords
 
 * `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]], required) - this is the list of frequencies to be scanned.
 * `modulation` (string, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start. Currently all scanned frequencies on a particular device must have the same modulation.

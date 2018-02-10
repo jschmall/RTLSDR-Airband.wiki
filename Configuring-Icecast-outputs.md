@@ -43,7 +43,7 @@ outputs: (
 
 Remember, do not put a comma after the closing brace of the last output. This is a syntax error.
 
-## Settings description
+## Explanation of keywords
 
 * `type` (string, required) - type of this output. Put "icecast" here.
 * `server` (string, required) - the host name or IP address of the server where RTLSDR-Airband will connect to feed the stream.

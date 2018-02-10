@@ -71,7 +71,7 @@ devices: ({
 });
 ```
 
-## Description of settings
+## Explanation of keywords
 
 * `name` (string, mandatory) - the name of the mixer to attach the stream to.
 * `balance` (float, optional) - the number in the range between -1.0 and 1.0 indicating where the stream is to be put on a stereo plane. -1.0 means full left, 0.0 means centered, 1.0 means full right, 0.5 means halfway between the center and full right.
