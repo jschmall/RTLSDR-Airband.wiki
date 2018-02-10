@@ -18,7 +18,7 @@ devices:
 });
 ```
 
-## Settings description
+## Explanation of keywords
 
 * `type` (string, required) - indicates the receiver type
 * `index` (integer) - indicates which RTL device this section applies to. This is important when you have more than one RTL device connected at the same time. Alternatively you may provide serial number of the device using `serial` option.
