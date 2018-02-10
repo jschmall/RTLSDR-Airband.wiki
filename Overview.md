@@ -63,4 +63,4 @@ However there are no miracles - this method has several drawbacks:
 ## Minimalistic user interface
 RTLSDR-Airband is not meant to be a replacement to graphical SDR consoles. It is designed to run unattended as a background daemon, possibly on a headless machine. It can also run in foreground displaying simple textual waterfalls to aid in troubleshooting or tuning the configuration.
 
-![User interface screenshot](https://github.com/szpajder/RTLSDR-Airband/blob/master/demo.png)
+![User interface screenshot](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/tui_screenshot.png)

@@ -38,7 +38,7 @@ the program to exit with an error message describing the problem. Read it, fix t
 RTLSDR-Airband will then attempt to open and configure all devices specified in the configuration.
 If it succeeds, you should see something like this:
 
-![A screenshot of RTLSDR-Airband running in foreground](https://github.com/szpajder/RTLSDR-Airband/blob/master/demo.png)
+![User interface screenshot](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/tui_screenshot.png)
 
 These are simple text waterfalls, one per each configured channel. This is an example for three devices running in multichannel mode. The meaning of the fields is as follows:
 
