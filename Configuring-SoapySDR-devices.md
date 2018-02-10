@@ -27,7 +27,7 @@ devices:
 });
 ```
 
-## Settings description
+## Explanation of keywords
 
 * `type` (string, required) - indicates the device type (**Note:** this should always be equal to "soapysdr", regardless of the actual type and model of the hardware).
 * `device_string` (string) - a string consisting of comma-separated `variable=value` stanzas. It sets the driver to be used and all necessary parameters required to identify and use the device. RTLSDR-Airband does not care what you put in here - if SoapySDR library is able to make any sense out of it, then it should work. Use the SoapySDRUtil program to find out your devices and all parameters which can be put into device_string. Or scroll down below for some examples.
