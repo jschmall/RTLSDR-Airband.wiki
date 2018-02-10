@@ -107,4 +107,4 @@ On FreeBSD it's a little different:
 PLATFORM=x86-freebsd gmake install
 ```
 
-The binary will be installed to `/usr/local/bin/rtl_airband`. The default configuration file will be installed to `/usr/local/etc/rtl_airband.conf` (but don't worry, if you already have your customized config there, it won't get overwritten). As there is no default configuration which works for everyone, you have to customize it first, so head on to [[Configuration]] page.
+The binary will be installed to `/usr/local/bin/rtl_airband`. The default configuration file will be installed to `/usr/local/etc/rtl_airband.conf` (but don't worry, if you already have your customized config there, it won't get overwritten). As there is no default configuration which works for everyone, you have to customize it first, so head on to [[Configuration essentials]].
