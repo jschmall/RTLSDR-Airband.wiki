@@ -5,7 +5,7 @@ Icecast is a HTTP-based protocol used to set up Internet radio services. RTLSDR-
 Obviously you need an Icecast server to stream to. Usually you can't feed your streams into someone else's server without permission. So first of all, you need either:
 
 * to arrange a feed with the server's owner and obtain connection data from him (ie. the server name, port, login, password and Icecast mount point name),
-* to set up your own Icecast server somewhere (might be even on the same Raspberry Pi where you run RTLSDR-Airband).
+* to set up your own Icecast server somewhere (might be even on the same Raspberry Pi where you run RTLSDR-Airband). see [[Setting up your own Icecast server]] for brief instructions.
 
 ## Syntax
 
