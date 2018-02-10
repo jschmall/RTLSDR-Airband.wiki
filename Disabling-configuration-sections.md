@@ -24,7 +24,7 @@ devices:
 }
 );
 ```
-Now let's assume you want to run the program with this configuration, but you have the second dongle currently connected to another computer and being used for another purpose, so you want RTLSDR-Airband to use the first device only. But if you just start it with the above config file, it will bail out, because it won't find the second device.
+Now let's assume you want to run the program with this configuration, but you have the second dongle currently connected to another computer and being used for another purpose, so you want RTLSDR-Airband to use the first device only. But if you just start it with the above config file, it will exit with a fatal error, because it won't find the second device.
 
 So you have to get rid of the missing device configuration section - either delete it or comment it out. This is tedious and unnecessary, especially if the modification is temporary. Fortunately there is simpler way - put `disable = true` option inside the second device section:
 
