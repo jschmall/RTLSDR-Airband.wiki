@@ -41,7 +41,7 @@ channels: (
 
 Remember, **do not** put a comma after the closing brace of the last channel. This is a syntax error.
 
-## Settings description
+## Explanation of keywords
 
 * `freq` ([[frequency|General configuration file structure#specifying-frequency-values]], required) - this is the frequency of your channel of interest.
 * `modulation` (string, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start.
