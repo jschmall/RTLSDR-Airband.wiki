@@ -8,35 +8,42 @@ If you have ever used any graphical SDR console (like SDRSharp or GQRX) you alre
 ## Syntax
 
 ```
-channels: (
-  {
-    freq = 123.45;
-#   modulation = "am";
-#   afc = 0;
-    outputs: ( ... );
-  }
-);
-
+devices: ({
+  mode = "multichannel";    # this can be omitted as it's the default setting
+  ...                       # other device settings
+  channels: (
+    {
+      freq = 123.45;
+#     modulation = "am";
+#     afc = 0;
+      outputs: ( ... );
+    }
+  );
+});
 ```
 
 Want more channels? Just repeat the braced section several times and separate individual sections with a comma, like this:
 
 ```
-channels: (
-  {
-    freq = 123.45;
-#   modulation = "am";
-#   afc = 0;
-    outputs: ( ... );
-  },
-  {
-    freq = 123.6;
-#   modulation = "am";
-#   afc = 0;
-    outputs: ( ... );
-  }
-# , .... more channels here
-);
+devices: ({
+  mode = "multichannel";    # this can be omitted as it's the default setting
+  ...                       # other device settings
+  channels: (
+    {
+      freq = 123.45;
+#     modulation = "am";
+#     afc = 0;
+      outputs: ( ... );
+    },
+    {
+      freq = 123.6;
+#     modulation = "am";
+#     afc = 0;
+      outputs: ( ... );
+    }
+#   , .... more channels here
+  );
+});
 ```
 
 Remember, **do not** put a comma after the closing brace of the last channel. This is a syntax error.
