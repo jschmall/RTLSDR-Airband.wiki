@@ -5,20 +5,25 @@ Scanning speed in RTLSDR-Airband is currently hardcoded to 5 frequencies per sec
 
 # Channel configuration
 
+First you have to set the device mode to `"scan"`, as shown below.
+
 `channels` is a list of channels to be received. A channel is a group of settings enclosed in braces `{ }`. When the device is working in scan mode, only one channel section is allowed in its config. If you configure more, you will get an error on startup.
 
 ## Syntax
 
 ```
-channels: (
-  {
-    freqs = ( 126.3, 121.5, 128.225, 131.375 );
-#   modulation = "am";
-#   afc = 0;
-    outputs: ( ... );
-  }
-);
-
+devices: ({
+  mode = "scan";            # switches the device into scanning mode
+  ...                       # other device settings
+  channels: (
+    {
+      freqs = ( 126.3, 121.5, 128.225, 131.375 );
+#     modulation = "am";
+#     afc = 0;
+      outputs: ( ... );
+    }
+  );
+});
 ```
 
 ## Explanation of keywords
