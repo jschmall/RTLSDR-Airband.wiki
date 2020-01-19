@@ -24,6 +24,7 @@
    * [[Changing PID file location]]
    * [[Manual squelch setting]]
    * [[NFM deemphasis]]
+   * [[Audio filters in MP3 outputs]]
    * [[Icecast metadata updates in scan mode]]
    * [[Tweaking sampling rate and FFT size]]
    * [[Mixers|Configuring mixers]]
