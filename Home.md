@@ -26,6 +26,7 @@
    * [[NFM deemphasis]]
    * [[Audio filters in MP3 outputs]]
    * [[Icecast metadata updates in scan mode]]
+   * [[Logging activity of scanned frequencies]]
    * [[Tweaking sampling rate and FFT size]]
    * [[Mixers|Configuring mixers]]
 *  [[Running|Running the program]]
