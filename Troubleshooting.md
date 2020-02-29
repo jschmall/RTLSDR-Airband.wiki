@@ -1,8 +1,8 @@
 - [[Problems on startup|Troubleshooting#problems-on-startup]]
   - [[Program terminates without printing any errors|Troubleshooting#program-terminates-without-printing-any-errors]]
+  - [["Unable to enable V3D. Please check your firmware is up to date."|Troubleshooting#unable-to-enable-v3d-please-check-your-firmware-is-up-to-date]]
   - [["Can't open device file /dev/vcio: No such file or directory"|Troubleshooting#cant-open-device-file-devvcio-no-such-file-or-directory]]
   - [["Can't open device file /dev/vcio: No such device or address" or "mbox_property(): ioctl_set_msg failed: Inappropriate ioctl for device"|Troubleshooting#cant-open-device-file-devvcio-no-such-device-or-address-or-mbox_property-ioctl_set_msg-failed-inappropriate-ioctl-for-device]]
-  - [["Unable to enable V3D. Please check your firmware is up to date."|Troubleshooting#unable-to-enable-v3d-please-check-your-firmware-is-up-to-date]]
 - [[Problems on exit|Troubleshooting#problems-on-exit]]
   - [["rtlsdr_demod_write_reg failed with -1"|Troubleshooting#rtlsdr_demod_write_reg-failed-with--1]]
 - [[Problems during program run|Troubleshooting#problems-during-program-run]]
@@ -16,9 +16,15 @@
 
 Errors related to configuration parsing are printed to standard error (so they appear on the terminal when you run the program by hand). After the configuration file has been parsed successfully, all subsequent diagnostic messages are logged to system logger (syslog) by default - both in foreground mode (in order not to clutter the textual waterfalls) and in background mode (because there is no longer a terminal to be written to). So if the program terminates, but no error message appears on the screen, it means that your config has been parsed successfully but there was an error at a later stage (like when the SDR device was about to be initialized). So to put it short: **read the logs** (see [[here|Running the program#logging]] for more info on where they go). Or rerun the program by hand with `-e` option to force logging to standard error.
 
+## "Unable to enable V3D. Please check your firmware is up to date."
+
+Most probably you are trying to run the program compiled with VideoCore IV GPU support on a platform which does not have this GPU chip onboard. VideoCore IV is present on Raspberry Pi v1, v2 and v3 only. Raspberry Pi v4 has VideoCore VI which is completely different and not supported. Only non-accelerated version of RTLSDR-Airband can be used on RPi v4 (ie. built with `PLATFORM=armv8-generic` option). See [here](https://github.com/szpajder/RTLSDR-Airband/wiki/Dependencies#mandatory-dependencies) and [here](https://github.com/szpajder/RTLSDR-Airband/wiki/Compilation#compile-the-program) for more information.
+
+You may also see this error if you have changed the default CPU:GPU memory split by setting `gpu_mem` to something lower than 64 MB. Check your `/boot/config.txt` and remove the `gpu_mem` setting altogether, if it's there. Then save the file and reboot the Pi.
+
 ## "Can't open device file /dev/vcio: No such file or directory"
 
-You need to create `/dev/vcio` device node (it is used to access Broadcom Videocore GPU device). To do that, you need to know the correct major number. Older Raspbian kernels (before 4.0) used 100, newer ones use 249, so first check that:
+You need to create `/dev/vcio` device node (it is used to access Broadcom Videocore IV GPU device). To do that, you need to know the correct major number. Older Raspbian kernels (before 4.0) used 100, newer ones use 249, so first check that:
 
 ```
 pi@mypi:~$ grep vcio /proc/devices
@@ -43,10 +49,6 @@ crw-rw---T 1 root video 100, 0 Jan  1  1970 /dev/vcio
 ```
 
 This one was created with a major number of 100. `grep vcio /proc/devices` shows the correct number - if it's different, then delete it (`sudo rm /dev/vcio`) and create it again (see previous section).
-
-## "Unable to enable V3D. Please check your firmware is up to date."
-
-You are most likely going to see this if you have changed the default CPU:GPU memory split by setting `gpu_mem` to something lower than 64 MB. Check your `/boot/config.txt` and remove the `gpu_mem` setting altogether, if it's there. Then save the file and reboot the Pi.
 
 # Problems on exit
 
