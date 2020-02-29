@@ -1,5 +1,5 @@
 # Mandatory dependencies
-The following third-party software is required to compile RTLSDR-Airband:
+The following third-party software is required to compile RTLSDR-Airband, regardless of used hardware platform:
 
  * GNU C++ compiler
  * GNU make
@@ -7,24 +7,22 @@ The following third-party software is required to compile RTLSDR-Airband:
  * libshout library
  * libconfig library
 
-On a Raspberry Pi:
-
- * Broadcom VideoCore GPU development headers and libraries
-
-On platforms other than Raspberry Pi:
-
- * FFTW library
-
-To install mandatory dependencies under Raspbian, use this command:
+To install these dependencies on an APT-based Linux distribution (Debian, Raspbian, Ubuntu, etc), execute:
 
 ```
-sudo apt-get install build-essential libmp3lame-dev libshout3-dev libconfig++-dev libraspberrypi-dev
+sudo apt-get install build-essential libmp3lame-dev libshout3-dev libconfig++-dev
 ```
 
-Same thing, but on a x86/x86_64 machine with Debian or Ubuntu:
+When using Raspberry Pi v1, v2 or v3, additionally install Broadcom VideoCore GPU development headers and libraries:
 
 ```
-sudo apt-get install build-essential libmp3lame-dev libshout3-dev libconfig++-dev libfftw3-dev
+sudo apt-get install libraspberrypi-dev
+```
+
+On all platforms other than RPi v1, v2 and v3, FFTW library is required:
+
+```
+suto apt-get install libfftw3-dev
 ```
 
 # Optional dependencies
