@@ -37,7 +37,7 @@ to list all available build options. Currently the only mandatory option is `PLA
 which sets the hardware platform you are building for (but there are also a few other
 options which you might want to enable, so read on). `PLATFORM` setting enables
 hardware-specific code optimizations (like offloading FFT calculation to the Broadcom
-VideoCore GPU on a Raspberry Pi).
+VideoCore IV GPU on a Raspberry Pi).
 
 Example: to compile RTLSDR-Airband for Raspberry Pi version 1, type:
 
@@ -45,15 +45,16 @@ Example: to compile RTLSDR-Airband for Raspberry Pi version 1, type:
 make PLATFORM=rpiv1
 ```
 
-This enables VC GPU support together with some code optimized for ARMv6 CPU.
+This enables VideoCore IV GPU support together with some code optimized for ARMv6 CPU.
 
-Other supported `PLATFORM` values:
- 
-* `rpiv2` - for Raspberry Pi version 2 or 3 (ARMv7 CPU, Broadcom VideoCore GPU)
-* `armv7-generic` - for ARMv7-based platforms without VideoCore GPU (like Cubieboard)
-* `armv8-generic` - for 64-bit ARM platforms, eg. Odroid C2
-* `x86` - for x86 or x86_64 PC running Linux
-* `x86-freebsd` - for x86 or x86_64 PC running FreeBSD (probably you need to use `gmake` instead of `make`)
+All supported `PLATFORM` values:
+
+* `rpiv1` - Raspberry Pi version 1 (ARMv6 CPU, Broadcom VideoCore IV GPU)
+* `rpiv2` - Raspberry Pi version 2 or 3 (ARMv7 CPU, Broadcom VideoCore IV GPU)
+* `armv7-generic` - ARMv7-based platforms, no VideoCore IV GPU (eg. Cubieboard)
+* `armv8-generic` - 64-bit ARM platforms, no VideoCore IV GPU (eg. Raspberry Pi version 4, Odroid C2)
+* `x86` - x86 or x86_64 PC, Linux
+* `x86-freebsd` - x86 or x86_64 PC, FreeBSD (probably you need to use `gmake` instead of `make`)
 
 **Note:** every time you decide to recompile RTLSDR-Airband for a different platform or with a different set of optional features, you must clean the previous build first:
 
