@@ -22,7 +22,7 @@ sudo apt-get install libraspberrypi-dev
 On all platforms other than RPi v1, v2 and v3, FFTW library is required:
 
 ```
-suto apt-get install libfftw3-dev
+sudo apt-get install libfftw3-dev
 ```
 
 # Optional dependencies
