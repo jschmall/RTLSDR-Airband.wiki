@@ -4,12 +4,12 @@ RTLSDR-Airband uses LAME library to encode PCM streams into MP3. LAME can option
 channels: (
   {
     freq = 123.00;
-    lowpass = 200;
-    highpass = 3200;
+    lowpass = 3200;
+    highpass = 200;
     outputs: ( ... );
   },
   ...
 );
 ```
 
-By default, filters are enabled and their cuttof frequencies set to 100 and 2500 Hz. To disable any of the two filters, set its cutoff frequency to 0.
+By default, filters are enabled and their cuttof frequencies set to 2500 and 100 Hz. To disable any of the two filters, set its cutoff frequency to 0.
