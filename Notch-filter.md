@@ -19,8 +19,6 @@ This should attenuate CTCSS tone at 103.5 Hz.
 
 The same works in scan mode:
 
-When scanning multiple frequencies in scan mode it may happen that each frequency
-
 ```
 devices: ({
   mode = "scan";
