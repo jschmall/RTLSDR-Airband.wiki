@@ -20,6 +20,9 @@ devices: ({
       freqs = ( 126.3, 121.5, 128.225, 131.375 );
 #     modulation = "am";
 #     afc = 0;
+#     notch = 100.0;
+#     notch_q = 10.0;
+#     bandwidth = 8000;
       outputs: ( ... );
     }
   );
@@ -31,6 +34,9 @@ devices: ({
 * `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]], required) - this is the list of frequencies to be scanned.
 * `modulation` (string, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start. Currently all scanned frequencies on a particular device must have the same modulation.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0 (off). When turned on (by putting a positive number here) it will attempt to switch to adjacent FFT bin in case when the signal power there is higher than in the FFT bin chosen for the configured channel frequency. Most probably you won't need this in practice.
+* `notch` (float or a list of floats, optional) - enables notch filter. This is useful for eliminating narrowband interference, for example CTCSS tones. Default: disabled. See [[Notch filter]] for more details.
+* `notch_q` (float or a list of floats, optional) - configures the selectivity of the notch filter. The default is 10.0. See [[Notch filter]] for more details.
+* `bandwidth` ([[frequency|General configuration file structure#specifying-frequency-values]] or a list of [[frequencies|General configuration file structure#specifying-frequency-values]], optional) - enables lowpass-filtering of the channelized I/Q signal (before demodulation). This might help in situations where neighboring channels are closely spaced and interfere with the channel of interest. See [[Limiting channel bandwidth]] for more details.
 * `outputs` (list, required) - a list of outputs where the produced audio is to be sent. There must be at least one output configured.
 
 Now you may want to read about:

@@ -11,6 +11,7 @@ outputs: (
     directory = "/home/pi";
     filename_template = "TOWER";
 #   continuous = false;
+#   split_on_transmission = false;
 #   append = true;
   }
 );
@@ -37,7 +38,9 @@ Remember, do not put a comma after the closing brace of the last output. This is
 * `type` (string, required) - type of this output. Put "file" here.
 * `directory` (string, required) - the directory path where audio files will be stored. It must be created beforehand.
 * `filename_template` (string, required) - the file name prefix. RTLSDR-Airband appends the current date and UTC time to it and creates a new file on top of every hour. A .mp3 suffix is added automatically.
+* `include_freq` (boolean, optional) - if enabled, it causes the channel frequency to be appended to the filename. This only works for single-frequency channels (ie. not in scan mode). The default is false.
 * `continuous` (boolean, optional) - whether RTLSDR-Airband shall record the audio continuously (true) or skip silence periods when squelch is closed (false). The default is false.
+* `split_on_transmission` (boolean, optional) - if enabled, it caused a new file to be created for every transmission heard on the channel. The default is false. If enabled, then `continuous` option must be disabled.
 * `append` (boolean, optional) - if set to true (the default), RTLSDR-Airband will append the recording to the file, if it already exists. When false, the old file will be overwritten.
 
 ## Marking of recording interruptions

@@ -1,4 +1,4 @@
-# RTLSDR-Airband 3.1.0 - User's Manual
+# RTLSDR-Airband 3.2.0 - User's Manual
 
 *  [[Overview]]
 *  Installation
@@ -25,10 +25,14 @@
    * [[Manual squelch setting]]
    * [[NFM deemphasis]]
    * [[Audio filters in MP3 outputs]]
+   * [[Notch filter]]
+   * [[Limiting channel bandwidth]]
    * [[Icecast metadata updates in scan mode]]
    * [[Logging activity of scanned frequencies]]
+   * [[Statistics|Channel usage statistics]]
    * [[Tweaking sampling rate and FFT size]]
    * [[Mixers|Configuring mixers]]
+   * [[Multithreaded demodulation]]
 *  [[Running|Running the program]]
 *  [[Troubleshooting]]
 *  Configuring auxiliary software to work with RTLSDR-Airband
