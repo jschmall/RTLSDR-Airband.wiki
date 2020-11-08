@@ -28,7 +28,7 @@
    * [[Limiting channel bandwidth]]
    * [[Icecast metadata updates in scan mode]]
    * [[Logging activity of scanned frequencies]]
-   * [[Statistics|Channel usage statistics]]
+   * [[Channel usage statistics]]
    * [[Tweaking sampling rate and FFT size]]
    * [[Mixers|Configuring mixers]]
    * [[Multithreaded demodulation]]
