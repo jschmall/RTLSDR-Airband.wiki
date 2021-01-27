@@ -47,6 +47,16 @@ Remember, do not put a comma after the closing brace of the last output. This is
 
 When `append` option is set to true and RTLSDR-Airband is about to continue writing to an existing file, a series of short beeps will be appended to the file first to indicate the place where discontinuity of the recording has occurred. When `continuous` option is also set to true, RTLSDR-Airband will append a period of silence of appropriate length to preserve the time scale continuity in the file.
 
+## Local timestamps in file names
+
+RTLSDR-Airband puts UTC timestamps in the names of recorded files by default. This can be changed to local time, if desired:
+
+```
+localtime = true;
+```
+
+This is a global option, so put it at the top level of your config (ie. outside of the `devices` section.
+
 Now you may want to read about configuring other output types for your channels:
 
 * [[Icecast|Configuring Icecast outputs]]
