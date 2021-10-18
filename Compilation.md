@@ -1,12 +1,13 @@
 # Get the code
 
-You may either go for a stable release (these are quite well tested) or the latest
-development code from Git repository (which has all the cutting-edge features and
-bugs as well). New code always goes to the unstable branch first before it is
-merged into master branch and a release is made.
+You may either go for a stable release (these are quite well tested) or the
+latest development code from Git repository (which has all the cutting-edge
+features and bugs as well). New code always goes to the unstable branch first
+before it is merged into master branch and a release is made.
 
-To download a release tarball, go to [[https://github.com/szpajder/RTLSDR-Airband/releases]],
-get the latest one and unpack it. Example:
+To download a release tarball, go to
+[[https://github.com/szpajder/RTLSDR-Airband/releases]], get the latest one and
+unpack it. Example:
 
 ```text
 cd
@@ -15,7 +16,8 @@ tar xvfz RTLSDR-Airband-4.0.0.tar.gz
 cd RTLSDR-Airband-4.0.0
 ```
 
-If you otherwise prefer to run the latest development code, then do this instead:
+If you otherwise prefer to run the latest development code, then do this
+instead:
 
 ```text
 cd
@@ -26,8 +28,8 @@ git checkout unstable
 
 # Build and install the program
 
-First create the build directory and configure the build with CMake. The
-basic command sequence is:
+First create the build directory and configure the build with CMake. The basic
+command sequence is:
 
 ```text
 mkdir build
@@ -59,8 +61,8 @@ CMake displays a short configuration summary, like this:
 -- Generating done
 ```
 
-Here you can verify whether all the optional components that you need were properly
-detected and enabled. Then compile and install the program:
+Here you can verify whether all the optional components that you need were
+properly detected and enabled. Then compile and install the program:
 
 ```text
 make
@@ -89,8 +91,8 @@ This option is used to optimize the program for the given hardware platform.
   version 4, Odroid C2)
 * `native` (default) - causes the compiler to figure out the CPU type
   automatically and pick the most appropriate set of optimizations for it. This
-  will **NOT** autodetect the presence of VideoCode GPU! `native` shall be used on
-  all other platforms than the above.
+  will **NOT** autodetect the presence of VideoCode GPU! `native` shall be used
+  on all other platforms than the above.
 
 Other build options can be used to enable or disable optional features, for
 example:

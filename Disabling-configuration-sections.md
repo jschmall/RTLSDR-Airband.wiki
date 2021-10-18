@@ -1,4 +1,7 @@
-If you experiment a lot with your radios and RTLSDR-Airband, you probably have many config files (like me) and you play with settings very often, adding or removing devices, channels or outputs. As an example, let's say you have a config file with two devices:
+If you experiment a lot with your radios and RTLSDR-Airband, you probably have
+many config files (like me) and you play with settings very often, adding or
+removing devices, channels or outputs. As an example, let's say you have a
+config file with two devices:
 
 ```
 devices:
@@ -24,9 +27,17 @@ devices:
 }
 );
 ```
-Now let's assume you want to run the program with this configuration, but you have the second dongle currently connected to another computer and being used for another purpose, so you want RTLSDR-Airband to use the first device only. But if you just start it with the above config file, it will exit with a fatal error, because it won't find the second device.
 
-So you have to get rid of the missing device configuration section - either delete it or comment it out. This is tedious and unnecessary, especially if the modification is temporary. Fortunately there is simpler way - put `disable = true` option inside the second device section:
+Now let's assume you want to run the program with this configuration, but you
+have the second dongle currently connected to another computer and being used
+for another purpose, so you want RTLSDR-Airband to use the first device only.
+But if you just start it with the above config file, it will exit with a fatal
+error, because it won't find the second device.
+
+So you have to get rid of the missing device configuration section - either
+delete it or comment it out. This is tedious and unnecessary, especially if the
+modification is temporary. Fortunately there is simpler way - put `disable =
+true` option inside the second device section:
 
 ```
 devices:
@@ -54,11 +65,16 @@ devices:
 );
 ```
 
-This causes the second device section to be ignored, as if it didn't exist. Simple as that.
+This causes the second device section to be ignored, as if it didn't exist.
+Simple as that.
 
-To bring the section back to use, just switch `disable` to `false` or delete the option altogether.
+To bring the section back to use, just switch `disable` to `false` or delete
+the option altogether.
 
-Channels and outputs can be disabled in the same way. Here is a config with one device having two channels. The second channel with frequency 119.6 MHz is disabled, so only the first one will work. It has two outputs, but the file output  is disabled and only pulse output will be used.
+Channels and outputs can be disabled in the same way. Here is a config with one
+device having two channels. The second channel with frequency 119.6 MHz is
+disabled, so only the first one will work. It has two outputs, but the file
+output  is disabled and only pulse output will be used.
 
 ```
 devices:
@@ -73,14 +89,14 @@ devices:
       modulation = "nfm";
       freqs = ( 152.1, 168.25, 168.375 );
       outputs: (
-        {                                                                                                                                                      
+        {
           disable = true;
-          type = "file";                                                                                                                                       
-          directory = "/home/pi/recordings";                                                                                                                   
-          filename_template = "utility";                                                                                                                       
-        },                                                                                                                                                     
-        {                                                                                                                                                      
-          type = "pulse";                                                                                                                                      
+          type = "file";
+          directory = "/home/pi/recordings";
+          filename_template = "utility"
+        },
+        {
+          type = "pulse";
           server = "192.168.11.10";
           stream_name = "Utility channels";
           continuous = false;

@@ -1,5 +1,7 @@
 # Mandatory dependencies
-The following third-party software is required to compile RTLSDR-Airband, regardless of used hardware platform:
+
+The following third-party software is required to compile RTLSDR-Airband,
+regardless of used hardware platform:
 
  * C++11-capable compiler (GCC, clang, AppleClang...)
  * CMake
@@ -9,13 +11,15 @@ The following third-party software is required to compile RTLSDR-Airband, regard
  * libshout library
  * libconfig library
 
-To install these dependencies on an APT-based Linux distribution (Debian, Raspbian, Ubuntu, etc), execute:
+To install these dependencies on an APT-based Linux distribution (Debian,
+Raspbian, Ubuntu, etc), execute:
 
 ```
 sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev libconfig++-dev
 ```
 
-When using Raspberry Pi v1, v2 or v3, additionally install Broadcom VideoCore GPU development headers and libraries:
+When using Raspberry Pi v1, v2 or v3, additionally install Broadcom VideoCore
+GPU development headers and libraries:
 
 ```
 sudo apt-get install libraspberrypi-dev
@@ -29,13 +33,15 @@ sudo apt-get install libfftw3-dev
 
 # Optional dependencies
 
-You don't need all of these. Install only what's needed for the hardware you have and features you want to use.
+You don't need all of these. Install only what's needed for the hardware you
+have and features you want to use.
 
 ## SDR hardware drivers
 
 ### RTLSDR dongles
 
-These are handled by rtl-sdr library, which is packaged in most Linux distributions. On a Raspbian/Debian/Ubuntu install it with:
+These are handled by rtl-sdr library, which is packaged in most Linux
+distributions. On a Raspbian/Debian/Ubuntu install it with:
 
 ```
 apt-get install librtlsdr-dev
@@ -43,7 +49,8 @@ apt-get install librtlsdr-dev
 
 ### Mirics DVB-T dongles
 
-These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If you have this type of hardware, you need to build it from source, as follows:
+These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If
+you have this type of hardware, you need to build it from source, as follows:
 
 ```
 cd
@@ -57,7 +64,9 @@ sudo ldconfig
 
 ### Other SDRs
 
-You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin (driver) for your SDR. To install these, follow the instructions in [SoapySDR wiki](https://github.com/pothosware/SoapySDR/wiki).
+You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin
+(driver) for your SDR. To install these, follow the instructions in [SoapySDR
+wiki](https://github.com/pothosware/SoapySDR/wiki).
 
 ## Other optional features
 

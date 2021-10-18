@@ -1,4 +1,5 @@
-RTLSDR-Airband's configuration is a bunch of variables and values assigned to them:
+RTLSDR-Airband's configuration is a bunch of variables and values assigned to
+them:
 
 ```
 some_integer_variable = 5;
@@ -7,7 +8,9 @@ string_variable = "this is text";
 boolean_variable = true;
 ```
 
-That's all about scalar variables. But there are also compound variables - lists and groups. List is an ordered sequence of values of any scalar type, enclosed in parentheses:
+That's all about scalar variables. But there are also compound variables -
+lists and groups. List is an ordered sequence of values of any scalar type,
+enclosed in parentheses:
 
 ```
 my_list = ( 5, 10, 15, "text" );
@@ -63,13 +66,19 @@ a_list_of_groups = (
 This is how hierarchical configuration structure is built. A few things to note:
 
 * A colon `:` may be used instead of equal sign `=` basically anywhere,
-* There must be a semicolon `;` at the end of each variable assignment (scalar or compound),
+* There must be a semicolon `;` at the end of each variable assignment (scalar
+  or compound),
 * List elements must be separated with commas,
-* There must be no comma after the last element of the list (ie. before the closing parenthesis),
+* There must be no comma after the last element of the list (ie. before the
+  closing parenthesis),
 * The amount of white spaces and newlines is unimportant.
 * Three types of comments are allowed:
-  * Script-style comments. All text beginning with a ‘#’ character to the end of the line is ignored.
-  * C-style comments. All text, including line breaks, between a starting `/*` sequence and an ending `*/` sequence is ignored.
-  * C++-style comments. All text beginning with a `//` sequence to the end of the line is ignored. 
+  * Script-style comments. All text beginning with a ‘#’ character to the end
+  of the line is ignored.
+  * C-style comments. All text, including line breaks, between a starting `/*`
+  sequence and an ending `*/` sequence is ignored.
+  * C++-style comments. All text beginning with a `//` sequence to the end of
+  the line is ignored.
 
 Now let's head on to [[General configuration file structure]].
+
