@@ -1,11 +1,11 @@
 RTLSDR-Airband can optionally produce channel utilization statistics. The
 following metrics are currently supported:
 
-- activity counter (for each frequency) - indicate the amount of time the
+* activity counter (for each frequency) - indicate the amount of time the
   frequency has been busy. This is measured as the number of loops in the
   output thread during which the frequency was active.
-- noise floor (for each frequency) - as displayed in the textual waterfalls.
-- sample buffer overflow counter (for each device) - incremented every time the
+* noise floor (for each frequency) - as displayed in the textual waterfalls.
+* sample buffer overflow counter (for each device) - incremented every time the
   sample buffer of a particular was not drained quickly enough. Non-zero values
   may indicate insufficient CPU power.
 
