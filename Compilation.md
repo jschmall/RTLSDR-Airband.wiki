@@ -26,7 +26,7 @@ git checkout unstable
 
 # Build and install the program
 
-First create the build directory and configure the build with `cmake`. The
+First create the build directory and configure the build with CMake. The
 basic command sequence is:
 
 ```text
@@ -35,10 +35,10 @@ cd build
 cmake ../
 ```
 
-`cmake` attempts to find all required libraries and SDR drivers. If a mandatory
+CMake attempts to find all required libraries and SDR drivers. If a mandatory
 dependency is not installed, it will throw out an error. Missing optional
 dependencies cause relevant features to be disabled. At the end of the process
-`cmake` displays a short configuration summary, like this:
+CMake displays a short configuration summary, like this:
 
 ```text
 -- RTLSDR-Airband configuration summary:
@@ -72,7 +72,7 @@ directory (on Linux this is usually `/usr/local/bin`).
 
 # Build options
 
-Build options can be given to `cmake` with `-D` command line switch. The most
+Build options can be given to CMake with `-D` command line switch. The most
 important option is `PLATFORM`:
 
 ```text
@@ -89,7 +89,7 @@ This option is used to optimize the program for the given hardware platform.
   version 4, Odroid C2)
 * `native` (default) - causes the compiler to figure out the CPU type
   automatically and pick the most appropriate set of optimizations for it. This
-  will not autodetect the presence of VideoCode GPU! `native` shall be used on
+  will **NOT** autodetect the presence of VideoCode GPU! `native` shall be used on
   all other platforms than the above.
 
 Other build options can be used to enable or disable optional features, for
@@ -105,8 +105,8 @@ compiled in, even if librtlsdr library is installed.
 Here is a full list of options:
 
 * `-DNFM=ON` - enables narrow FM demodulation support (default: off).
-* `-DRTLSDR=OFF -DMIRISDR=OFF -DSOAPYSDR=OFF` - disables respective SDR driver.
-  They are all off by default and will be built if necessary dependencies
+* `-DRTLSDR=OFF -DMIRISDR=OFF -DSOAPYSDR=OFF` - disable respective SDR driver.
+  They are all on by default and will be built if necessary dependencies
   are detected.
 * `-DPULSEAUDIO=OFF` - disables PulseAudio support (default: off)
 * `-DPROFILING=ON` - enable profiling support with Google Perftools (default:
@@ -115,7 +115,7 @@ Here is a full list of options:
 Setting build type:
 
 * `-DCMAKE_BUILD_TYPE=Debug` - builds the program without optimizations and
-  enables `--debug` command line option which enables debug messages (useful for
+  adds `--debug` command line option for enabling debug messages (useful for
   troubleshooting, not recommended for general use)
 * `-DCMAKE_BUILD_TYPE=Release` - debugging output disabled (the default)
 
@@ -125,11 +125,11 @@ Example:
 cmake -DPLATFORM=rpiv2 -DSOAPYSDR=OFF -DNFM=ON ../
 ```
 
-**Note:** Always recompile the program with `make` command after changing cmake
+**Note:** Always recompile the program with `make` command after changing CMake
 build options.
 
-**Note:** `cmake` stores build option values in its cache. Subsequent runs of
-`cmake` will cause values set during previous runs to be preserved, unless they
+**Note:** CMake stores build option values in its cache. Subsequent runs of
+CMake will cause values set during previous runs to be preserved, unless they
 are explicitly overriden with `-D` option. So if you disable a feature with,
 eg.  `-DRTLSDR=OFF` and you want to re-enable it later, you have to explicitly
 use `-DRTLSDR=ON` option. Just omitting `-DRTLSDR=OFF` will not revert the

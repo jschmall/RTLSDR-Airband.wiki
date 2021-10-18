@@ -43,13 +43,7 @@ apt-get install librtlsdr-dev
 
 ### Mirics DVB-T dongles
 
-These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If you have this type of hardware, you need to build it from source. First, you need Git client and cmake:
-
-```
-sudo apt-get install git cmake
-```
-
-Then proceed as follows:
+These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If you have this type of hardware, you need to build it from source, as follows:
 
 ```
 cd

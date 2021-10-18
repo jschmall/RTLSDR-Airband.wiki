@@ -12,6 +12,7 @@ outputs: (
     filename_template = "TOWER";
 #   continuous = false;
 #   split_on_transmission = false;
+#   include_freq = false;
 #   append = true;
   }
 );

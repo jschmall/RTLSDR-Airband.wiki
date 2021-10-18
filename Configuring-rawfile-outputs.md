@@ -12,6 +12,8 @@ outputs: (
     type = "rawfile";
     directory = "/home/pi";
     filename_template = "TOWER";
+#   split_on_transmission = false;
+#   include_freq = false;
 #   continuous = false;
 #   append = true;
   }

@@ -52,7 +52,7 @@ Remember, do not put a comma after the closing brace of the last output. This is
 * `mountpoint` (string, required) - the Icecast mount point. This is the file part of the stream URL, which distinguishes this stream on the server. For example: if mount point is set to "TWR.mp3", then RTLSDR-Airband will feed the stream to the URL of `http://icecast.server.example.org:port_number/TWR.mp3`. Icecast server will allow streaming to a particular mount point from a single source at a time, so if you are going to feed several streams to a common server, each stream must have a unique mount point.
 * `username` (string, required) - the user name (login) which RTLSDR-Airband will send to the server to authenticate itself.
 * `password` (string, required) - the password for the above user.
-* `tls` (string, optional) - whether Transport Layer Security shall be used on the connection to the server. Available options are:
+* `tls` (string, optional) - whether Transport Layer Security shall be used for encryption. Available options are:
   * `transport` - use TLS in transport mode, aka RFC2818 (no HTTP negotiation, just start TLS straight away)
   * `upgrade` - use HTTP/1.1 Upgrade mechanism to initiate TLS, aka RFC2817
   * `auto` - autodetect TLS availability and mode
