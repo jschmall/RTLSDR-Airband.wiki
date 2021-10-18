@@ -16,6 +16,7 @@
    * Configuring outputs
      * [[Icecast|Configuring Icecast outputs]]
      * [[PulseAudio|Configuring PulseAudio outputs]]
+     * [[UDP audio stream|Configuring UDP outputs]]
      * [[Audio file|Configuring file outputs]]
      * [[Raw I/Q file|Configuring rawfile outputs]]
 *  [[Configuring optional features]]
@@ -31,7 +32,7 @@
    * [[Channel usage statistics]]
    * [[Tweaking sampling rate and FFT size]]
    * [[Mixers|Configuring mixers]]
-   * [[Multithreaded demodulation]]
+   * [[Multithreaded operation]]
 *  [[Running|Running the program]]
 *  [[Troubleshooting]]
 *  Configuring auxiliary software to work with RTLSDR-Airband

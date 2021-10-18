@@ -1,3 +1,5 @@
+# Multithreaded demodulation
+
 By default, demodulation work for all devices is done in a single thread, which is fine in most situations. When using multiple devices (especially with high sample rates) this may saturate the CPU core on which the demodulation thread is running. This will show up as choppy audio (dropouts). Multithreaded demodulation might help in this case.
 
 To enable it, toggle the `multiple_demod_threads` global boolean option:
@@ -13,3 +15,14 @@ Using multiple_demod_threads not supported with BCM VideoCore for FFT.
 ```
 
 You have to recompile the program with `PLATFORM=armv7-generic` to make use this feature. See [[Compilation]] section for details.
+
+# Using multiple threads for output
+
+By default, producing output for all channels and all devices is performed in a single thread. This is usually fine for 1 or 2 devices. When using more devices or many outputs it might be beneficial to split the work into multiple threads. To enable this, toggle the `multiple_output_threads` global boolean option:
+
+```
+multiple_output_threads = true`
+```
+
+This will spawn a separate output thread for each configured device.
+

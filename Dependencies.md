@@ -1,16 +1,18 @@
 # Mandatory dependencies
 The following third-party software is required to compile RTLSDR-Airband, regardless of used hardware platform:
 
- * GNU C++ compiler
+ * C++11-capable compiler (GCC, clang, AppleClang...)
+ * CMake
  * GNU make
- * LAME mp3 encoder
+ * pkg-config
+ * LAME MP3 encoding library
  * libshout library
  * libconfig library
 
 To install these dependencies on an APT-based Linux distribution (Debian, Raspbian, Ubuntu, etc), execute:
 
 ```
-sudo apt-get install build-essential libmp3lame-dev libshout3-dev libconfig++-dev
+sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev libconfig++-dev
 ```
 
 When using Raspberry Pi v1, v2 or v3, additionally install Broadcom VideoCore GPU development headers and libraries:
@@ -26,6 +28,7 @@ sudo apt-get install libfftw3-dev
 ```
 
 # Optional dependencies
+
 You don't need all of these. Install only what's needed for the hardware you have and features you want to use.
 
 ## SDR hardware drivers
@@ -60,7 +63,7 @@ sudo ldconfig
 
 ### Other SDRs
 
-You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin (driver) for your SDR. To install these, follow the instructions in [SoapySDR wiki](https://github.com/pothosware/SoapySDR/wiki). 
+You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin (driver) for your SDR. To install these, follow the instructions in [SoapySDR wiki](https://github.com/pothosware/SoapySDR/wiki).
 
 ## Other optional features
 

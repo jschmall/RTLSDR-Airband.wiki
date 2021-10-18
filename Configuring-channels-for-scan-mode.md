@@ -17,8 +17,10 @@ devices: ({
   ...                       # other device settings
   channels: (
     {
-      freqs = ( 126.3, 121.5, 128.225, 131.375 );
+      freqs = ( 126.3, 121.5, 128.225, 161.375 );
 #     modulation = "am";
+# or
+#     modulation = "am", "am", "am", "nfm" );
 #     afc = 0;
 #     notch = 100.0;
 #     notch_q = 10.0;
@@ -32,7 +34,7 @@ devices: ({
 ## Explanation of keywords
 
 * `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]], required) - this is the list of frequencies to be scanned.
-* `modulation` (string, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start. Currently all scanned frequencies on a particular device must have the same modulation.
+* `modulation` (string or a list of strings, optional) - channel modulation, either "am" (the default) or "nfm". The latter is only available if NFM support has been enabled when building the program, otherwise you will get "unknown modulation" error on program start. When the modulation is specified as a string, it applies to all scanned frequencies. When it is a list of strings, it sets the modulation separately for every scanned frequency. In the latter case the order of the `modulation` list entries must be the same as the order of frequencies in the `freqs` list and the length of both lists must be the same.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0 (off). When turned on (by putting a positive number here) it will attempt to switch to adjacent FFT bin in case when the signal power there is higher than in the FFT bin chosen for the configured channel frequency. Most probably you won't need this in practice.
 * `notch` (float or a list of floats, optional) - enables notch filter. This is useful for eliminating narrowband interference, for example CTCSS tones. Default: disabled. See [[Notch filter]] for more details.
 * `notch_q` (float or a list of floats, optional) - configures the selectivity of the notch filter. The default is 10.0. See [[Notch filter]] for more details.

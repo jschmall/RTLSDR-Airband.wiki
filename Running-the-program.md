@@ -43,9 +43,10 @@ If it succeeds, you should see something like this:
 These are simple text waterfalls, one per each configured channel. This is an example for three devices running in multichannel mode. The meaning of the fields is as follows:
 
 * The number at the top of each waterfall is the channel frequency. When running in scan mode, this will be the first one from the list of frequencies to scan.
-* The number before the forward slash is the current signal level
-* The number after the forward slash is the current noise level estimate.
+* The number before the forward slash is the current signal level expressed in dBFS (decibels related to the full scale of the analog-to-digital converter, ie. 0 dBFS is full scale and everything else is lower than that).
+* The number after the forward slash is the current noise level estimate (in dBFS).
 * If there is an asterisk `*` after the second number, it means the squelch is currently open.
+* I there is a tilde `~` after the second number, it means that the channel has a signal that is being suppressed ecause it is outside of the band of the channel filter.
 * If there is a `>` or `<` character after the second number, it means AFC has been configured and is currently
 correcting the frequency in the respective direction.
 

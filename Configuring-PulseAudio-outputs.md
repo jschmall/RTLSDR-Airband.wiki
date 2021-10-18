@@ -64,8 +64,10 @@ Remember, do not put a comma after the closing brace of the last output. This is
 Now you may want to read about configuring other output types for your channels:
 
 * [[Icecast|Configuring Icecast outputs]]
+* [[UDP audio stream|Configuring UDP outputs]]
 * [[Audio file|Configuring file outputs]]
-* [[Raw IQ file|Configuring rawfile outputs]]
+* [[Raw I/Q file|Configuring rawfile outputs]]
+
 
 or jump straight to:
 
