@@ -41,17 +41,16 @@ devices:
   value shall be positive, and negative otherwise. Default is 0.
 * `mode` (string, optional) - takes one of two values: "multichannel" or
   "scan". The default is "multichannel".
-* `sample_rate` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], optional) - the sampling rate to be
-  configured on the device. This is equal to the bandwidth which the device
-  working in multichannel mode will cover. The default is 2.56 Msps. Values up
-  to about 8.96 Msps usually work well, which gives about 9 MHz of bandwidth
-  (ie. plus and minus 4.5 MHz from the center frequency). However the receiver
-  loses sensitivity at the band edges, so in practice maximum usable bandwidth
-  is about 7 MHz. This is the frequency range in which your channels of
-  interest must fit in order to be received in multichannel mode.
-* `centerfreq` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], required in multichannel mode) - the
-  center frequency which the dongle shall be tuned to. Required in multichannel
-  mode, ignored in scan mode.
+* `sample_rate` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  optional) - the sampling rate to be configured on the device. This is equal
+  to the bandwidth which the device working in multichannel mode will cover.
+  The default is 2.56 Msps. Values up to about 8.96 Msps usually work well,
+  which gives about 9 MHz of bandwidth (ie. plus and minus 4.5 MHz from the
+  center frequency). However the receiver loses sensitivity at the band edges,
+  so in practice maximum usable bandwidth is about 7 MHz. This is the frequency
+  range in which your channels of interest must fit in order to be received
+  in multichannel mode.
+* `centerfreq` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  required in multichannel mode) - the center frequency which the dongle shall
+  be tuned to. Required in multichannel mode, ignored in scan mode.
 

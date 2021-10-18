@@ -45,9 +45,8 @@ devices: ({
 
 ## Explanation of keywords
 
-* `freqs` (list of [[frequencies|General configuration file
-  structure#specifying-frequency-values]], required) - this is the list of
-  frequencies to be scanned.
+* `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]],
+  required) - this is the list of frequencies to be scanned.
 * `modulation` (string or a list of strings, optional) - channel modulation,
   either `am` (the default) or `nfm`. The latter is only available if NFM
   support has been enabled when building the program, otherwise you will get
@@ -68,13 +67,12 @@ devices: ({
 * `notch_q` (float or a list of floats, optional) - configures the selectivity
   of the notch filter. The default is 10.0. See [[Notch filter]] for more
   details.
-* `bandwidth` ([[frequency|General configuration file
-  structure#specifying-frequency-values]] or a list of [[frequencies|General
-  configuration file structure#specifying-frequency-values]], optional) -
-  enables lowpass-filtering of the channelized I/Q signal (before
+* `bandwidth` ([[frequency|General configuration file structure#specifying-frequency-values]]
+  or a list of [[frequencies|General configuration file structure#specifying-frequency-values]],
+  optional) - enables lowpass-filtering of the channelized I/Q signal (before
   demodulation). This might help in situations where neighboring channels are
-  closely spaced and interfere with the channel of interest. See [[Limiting
-  channel bandwidth]] for more details.
+  closely spaced and interfere with the channel of interest. See
+  [[Limiting channel bandwidth]] for more details.
 * `outputs` (list, required) - a list of outputs where the produced audio is to
   be sent. There must be at least one output configured.
 

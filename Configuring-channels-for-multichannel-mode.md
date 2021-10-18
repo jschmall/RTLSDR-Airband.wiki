@@ -66,9 +66,8 @@ This is a syntax error.
 
 ## Explanation of keywords
 
-* `freq` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], required) - this is the frequency of
-  your channel of interest.
+* `freq` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  required) - this is the frequency of your channel of interest.
 * `modulation` (string, optional) - channel modulation, either "am" (the
   default) or "nfm". The latter is only available if NFM support has been
   enabled when building the program, otherwise you will get "unknown
@@ -84,13 +83,12 @@ This is a syntax error.
 * `notch_q` (float or a list of floats, optional) - configures the selectivity
   of the notch filter. The higher the value, the more selective (i.e. narrower)
   the filter is. The default is 10.0. See [[Notch filter]] for more details.
-* `bandwidth` ([[frequency|General configuration file
-  structure#specifying-frequency-values]] or a list of [[frequencies|General
-  configuration file structure#specifying-frequency-values]], optional) -
-  enables lowpass-filtering of the channelized I/Q signal (before
+* `bandwidth` ([[frequency|General configuration file structure#specifying-frequency-values]]
+  or a list of [[frequencies|General configuration file structure#specifying-frequency-values]],
+  optional) - enables lowpass-filtering of the channelized I/Q signal (before
   demodulation). This might help in situations where neighboring channels are
-  closely spaced and interfere with the channel of interest. See [[Limiting
-  channel bandwidth]] for more details.
+  closely spaced and interfere with the channel of interest. See
+  [[Limiting channel bandwidth]] for more details.
 * `outputs` (list, required) - a list of outputs where the produced audio is to
   be sent. Each channel must have at least one output configured.
 

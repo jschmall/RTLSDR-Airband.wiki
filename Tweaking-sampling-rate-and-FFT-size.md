@@ -38,8 +38,8 @@ devices:
 ```
 
 `sample_rate` expresses a frequency, so it may be specified in multiple
-formats. See [[here|General configuration file
-structure#specifying-frequency-values]] for details.
+formats. See [[here|General configuration file structure#specifying-frequency-values]]
+for details.
 
 ## Configuring FFT size
 

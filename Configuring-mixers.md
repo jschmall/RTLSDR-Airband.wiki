@@ -58,8 +58,8 @@ mixers: {
 };
 ```
 You can disable unneeded mixers just like any other configuration section - by
-putting a `disable = true` keyword inside the mixer. See [[Disabling
-configuration sections]] for more information on this topic.
+putting a `disable = true` keyword inside the mixer. See
+[[Disabling configuration sections]] for more information on this topic.
 
 ## Configuring component channels
 

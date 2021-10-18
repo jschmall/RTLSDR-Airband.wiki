@@ -66,16 +66,15 @@ devices:
   can select the desired one with this setting.
 * `mode` (string, optional) - takes one of two values: "multichannel" or
   "scan". The default is "multichannel".
-* `sample_rate` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], optional) - the sampling rate to be
-  configured on the device. This is equal to the bandwidth which the device
-  working in multichannel mode will cover. If this setting is absent,
-  RTLSDR-Airband checks for sample rates supported by the device and chooses
-  the closest value to 2.56 Msps.
-* `centerfreq` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], required in multichannel mode) - the
-  center frequency which the dongle shall be tuned to. Required in multichannel
-  mode, ignored in scan mode.
+* `sample_rate` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  optional) - the sampling rate to be configured on the device. This is equal
+  to the bandwidth which the device working in multichannel mode will cover. If
+  this setting is absent, RTLSDR-Airband checks for sample rates supported by
+  the device and chooses the closest value to 2.56 Msps.
+
+* `centerfreq` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  required in multichannel mode) - the center frequency which the dongle shall
+  be tuned to. Required in multichannel mode, ignored in scan mode.
 
 **Note:** RTLSDR-Airband does not check if configured values are actually
 supported by the hardware, assuming that you know what you are doing. This

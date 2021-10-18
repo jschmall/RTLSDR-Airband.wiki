@@ -46,8 +46,8 @@ devices: ({
 });
 ```
 
-`bandwidth` value adheres to the syntax of a [[frequency|General configuration
-file structure#specifying-frequency-values]].
+`bandwidth` value adheres to the syntax of a
+[[frequency|General configuration file structure#specifying-frequency-values]].
 
 **Note:** the filter is centered at 0 Hz and spans from -(f/2) to f/2. So if
 you want the audio to be lowpass-filtered up to 4 kHz, you have to specify
@@ -57,6 +57,6 @@ bandwidth of 8 kHz.
 filters which are enabled by default and perform audio filtering at the MP3
 compression stage. If `bandwidth` is enabled, the signal is effectively
 filtered twice, which might cause overly high attenuation of higher tones.
-Consider disabling output filters in this case. See [[Audio filters in MP3
-outputs]] for details.
+Consider disabling output filters in this case. See [[Audio filters in MP3 outputs]]
+for details.
 

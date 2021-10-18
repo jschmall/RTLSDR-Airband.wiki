@@ -44,19 +44,18 @@ devices:
   negative otherwise. Default is 0.
 * `mode` (string, optional) - takes one of two values: "multichannel" or
   "scan". The default is "multichannel".
-* `sample_rate` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], optional) - the sampling rate to be
-  configured on the device. This is equal to the bandwidth which the device
-  working in multichannel mode will cover. The default for RTLSDR is 2.56 Msps.
-  It gives about 2.56 MHz of bandwidth (ie. plus and minus 1.28 MHz from the
-  center frequency). This is the frequency range in which your channels of
-  interest must fit in order to be received in multichannel mode.
+* `sample_rate` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  optional) - the sampling rate to be configured on the device. This is equal
+  to the bandwidth which the device working in multichannel mode will cover.
+  The default for RTLSDR is 2.56 Msps.  It gives about 2.56 MHz of bandwidth
+  (ie.  plus and minus 1.28 MHz from the center frequency). This is the
+  frequency range in which your channels of interest must fit in order to be
+  received in multichannel mode.
 * `buffers` (integer, optional) - number of memory buffers to allocate for USB
   transfers. The default is 10. If you use more than three dongles
   simultaneously or you get error messages like "Failed to submit transfer 12!"
   you may need to lower this value.
-* `centerfreq` ([[frequency|General configuration file
-  structure#specifying-frequency-values]], required in multichannel mode) - the
-  center frequency which the dongle shall be tuned to. Required in multichannel
-  mode, ignored in scan mode.
+* `centerfreq` ([[frequency|General configuration file structure#specifying-frequency-values]],
+  required in multichannel mode) - the center frequency which the dongle shall
+  be tuned to. Required in multichannel mode, ignored in scan mode.
 

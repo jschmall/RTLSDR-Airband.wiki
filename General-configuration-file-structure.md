@@ -156,5 +156,4 @@ Now head on to the details:
 * Configuring channels
   * [[Configuring channels for multichannel mode]]
   * [[Configuring channels for scan mode]]
-* [[Configuring outputs]]
 

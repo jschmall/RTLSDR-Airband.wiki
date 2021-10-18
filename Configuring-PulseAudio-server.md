@@ -88,6 +88,6 @@ from other machines to this port.
 Right now your PA server should be ready to accept audio streams from
 RTLSDR-Airband. Run the program and it should start playing right away (at
 least you should get per-stream sliders in your desktop mixer app). If it
-doesn't, check out the log files for possible clues - see [[Logging|Running the
-program#logging]] section to find out where they are.
+doesn't, check out the log files for possible clues - see
+[[Logging|Running the program#logging]] section to find out where they are.
 
