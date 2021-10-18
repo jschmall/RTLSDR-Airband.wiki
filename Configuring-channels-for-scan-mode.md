@@ -1,4 +1,4 @@
-# Scan mode explained
+## Scan mode explained
 
 Scan mode in RTLSDR-Airband resembles an analog scanner. It repeatedly cycles
 through a set of programmed channel frequencies and pauses when a signal is
@@ -12,7 +12,7 @@ Scanning speed in RTLSDR-Airband is currently hardcoded to 5 frequencies per
 second, which is a limitation induced by the current implementation of the
 demodulator. This may be improved in a future release.
 
-# Channel configuration
+## Channel configuration
 
 First you have to set the device mode to `"scan"`, as shown below.
 
@@ -21,7 +21,7 @@ settings enclosed in braces `{ }`. When the device is working in scan mode,
 only one channel section is allowed in its config. If you configure more, you
 will get an error on startup.
 
-## Syntax
+### Syntax
 
 ```
 devices: ({
@@ -43,7 +43,7 @@ devices: ({
 });
 ```
 
-## Explanation of keywords
+### Explanation of keywords
 
 * `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]],
   required) - this is the list of frequencies to be scanned.

@@ -1,4 +1,4 @@
-# Multichannel mode explained
+## Multichannel mode explained
 
 If you have ever used any graphical SDR console (like SDRSharp or GQRX) you
 already have an idea of how multichannel mode works. You tune the receiver to a
@@ -10,13 +10,13 @@ the spectrum chunk that you see. RTLSDR-Airband does the same thing - except
 that it can simultaneously demodulate multiple narrowband channels and produce
 a separate audio stream for each one.
 
-# Channel configuration
+## Channel configuration
 
 `channels` is a list of channels to be received. Each channel is a separate
 group of settings enclosed in braces `{ }`. As we are working in multichannel
 mode, you may define any number of channels you want.
 
-## Syntax
+### Syntax
 
 ```
 devices: ({
@@ -64,7 +64,7 @@ devices: ({
 Remember, **do not** put a comma after the closing brace of the last channel.
 This is a syntax error.
 
-## Explanation of keywords
+### Explanation of keywords
 
 * `freq` ([[frequency|General configuration file structure#specifying-frequency-values]],
   required) - this is the frequency of your channel of interest.

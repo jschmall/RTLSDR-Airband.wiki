@@ -1,4 +1,4 @@
-# Syntax
+## Syntax
 
 Configuration of RTLSDR dongle looks as follows. Settings which are commented
 out with `#` are optional and their default values are shown.
@@ -19,7 +19,7 @@ devices:
 });
 ```
 
-# Explanation of keywords
+## Explanation of keywords
 
 * `type` (string, required) - indicates the receiver type
 * `index` (integer) - indicates which RTL device this section applies to. This

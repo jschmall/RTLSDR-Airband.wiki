@@ -14,7 +14,7 @@ log_scan_activity = true;
 
 # here goes devices configuration
 devices: ({
-( ... ) 
+( ... )
 });
 ```
 

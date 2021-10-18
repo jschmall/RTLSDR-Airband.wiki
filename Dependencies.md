@@ -1,4 +1,4 @@
-# Mandatory dependencies
+## Mandatory dependencies
 
 The following third-party software is required to compile RTLSDR-Airband,
 regardless of used hardware platform:
@@ -31,14 +31,14 @@ On all platforms other than RPi v1, v2 and v3, FFTW library is required:
 sudo apt-get install libfftw3-dev
 ```
 
-# Optional dependencies
+## Optional dependencies
 
 You don't need all of these. Install only what's needed for the hardware you
 have and features you want to use.
 
-## SDR hardware drivers
+### SDR hardware drivers
 
-### RTLSDR dongles
+#### RTLSDR dongles
 
 These are handled by rtl-sdr library, which is packaged in most Linux
 distributions. On a Raspbian/Debian/Ubuntu install it with:
@@ -47,7 +47,7 @@ distributions. On a Raspbian/Debian/Ubuntu install it with:
 apt-get install librtlsdr-dev
 ```
 
-### Mirics DVB-T dongles
+#### Mirics DVB-T dongles
 
 These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If
 you have this type of hardware, you need to build it from source, as follows:
@@ -62,15 +62,15 @@ sudo make install
 sudo ldconfig
 ```
 
-### Other SDRs
+#### Other SDRs
 
 You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin
 (driver) for your SDR. To install these, follow the instructions in [SoapySDR
 wiki](https://github.com/pothosware/SoapySDR/wiki).
 
-## Other optional features
+### Other optional features
 
-### PulseAudio output support
+#### PulseAudio output support
 
 You need PulseAudio (of course):
 

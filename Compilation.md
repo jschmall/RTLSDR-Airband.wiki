@@ -1,4 +1,4 @@
-# Get the code
+## Get the code
 
 You may either go for a stable release (these are quite well tested) or the
 latest development code from Git repository (which has all the cutting-edge
@@ -26,7 +26,7 @@ cd RTLSDR-Airband
 git checkout unstable
 ```
 
-# Build and install the program
+## Build and install the program
 
 First create the build directory and configure the build with CMake. The basic
 command sequence is:
@@ -72,7 +72,7 @@ sudo make install
 This will install the compiled binary named `rtl_airband` to the default binary
 directory (on Linux this is usually `/usr/local/bin`).
 
-# Build options
+## Build options
 
 Build options can be given to CMake with `-D` command line switch. The most
 important option is `PLATFORM`:

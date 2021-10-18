@@ -10,9 +10,9 @@
   * [[Audio speed is wrong|Troubleshooting#audio-speed-is-wrong]]
   * [[Can't use four RTL dongles simultaneously (aka "Failed to submit transfer 12!")|Troubleshooting#cant-use-four-rtl-dongles-simultaneously-aka-failed-to-submit-transfer-12]]
 
-# Problems on startup
+## Problems on startup
 
-## Program terminates without printing any errors
+### Program terminates without printing any errors
 
 Errors related to configuration parsing are printed to standard error (so they
 appear on the terminal when you run the program by hand). After the
@@ -27,7 +27,7 @@ config has been parsed successfully but there was an error at a later stage
 where they go). Or rerun the program by hand with `-e` option to force logging
 to standard error.
 
-## "Unable to enable V3D. Please check your firmware is up to date."
+### "Unable to enable V3D. Please check your firmware is up to date."
 
 Most probably you are trying to run the program compiled with VideoCore IV GPU
 support on a platform which does not have this GPU chip onboard. VideoCore IV
@@ -45,7 +45,7 @@ split by setting `gpu_mem` to something lower than 64 MB. Check your
 `/boot/config.txt` and remove the `gpu_mem` setting altogether, if it's there.
 Then save the file and reboot the Pi.
 
-## "Can't open device file /dev/vcio: No such file or directory"
+### "Can't open device file /dev/vcio: No such file or directory"
 
 You need to create `/dev/vcio` device node (it is used to access Broadcom
 Videocore IV GPU device). To do that, you need to know the correct major
@@ -78,9 +78,9 @@ This one was created with a major number of 100. `grep vcio /proc/devices`
 shows the correct number - if it's different, then delete it (`sudo rm
 /dev/vcio`) and create it again (see previous section).
 
-# Problems on exit
+## Problems on exit
 
-## "rtlsdr_demod_write_reg failed with -1"
+### "rtlsdr_demod_write_reg failed with -1"
 
 When terminating the program (eg. with ctrl+c) the program crashes with
 Segmentation fault or errors like these:
@@ -94,15 +94,15 @@ rtlsdr_demod_read_reg failed with -7
 
 This is a bug in libusb versions older than 1.0.17. Upgrade to a newer version.
 
-# Problems during program run
+## Problems during program run
 
-## Audio bleeding between channels
+### Audio bleeding between channels
 
 Sometimes you may experience channel crosstalk, ie. a situation where an
 unwanted signal interferes with your channel of interest. There may be several
 causes of this problem.
 
-### Strong signals present nearby or gain set too high
+#### Strong signals present nearby or gain set too high
 
 When the gain is set too high, a wideband receiver can get saturated by
 unwanted strong signals. You can observe this with any SDR console (like
@@ -118,7 +118,7 @@ possible to receive your desired channel. In this case it might be necessary to
 add an appropriate notch or band-pass filter to get rid of the interference
 before it reaches the receiver.
 
-### Aliasing artifacts at high sampling rates
+#### Aliasing artifacts at high sampling rates
 
 Some SDRs do not perform well when working at the extremes of their supported
 sampling rate ranges. RTLSDR-Airband uses 2.56 Msps as the default sampling
@@ -139,7 +139,7 @@ more artifacts!
 
 ![RTL dongle with 2.4 Msps sampling rate - screenshot with no artifacts](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/rtl_24M.png)
 
-### Crosstalk between two very close channels
+#### Crosstalk between two very close channels
 
 Channel resolution is mostly determined by the FFT size, which is 512 by
 default. If it's set too low, then two close channels will blend into one. If
@@ -159,7 +159,7 @@ To fix the problem, try the following:
   it's enough to cure the problem, because squelch will no longer open on a
   (weak) crosstalk signal.
 
-## Audio speed is wrong
+### Audio speed is wrong
 
 Most probably the sampling rate configured on the SDR device is different than
 the program thinks it is. It may happen with devices which do not support
@@ -172,7 +172,7 @@ supported by the device, which should make the problem go away. If you want to
 run the device at a non-default sampling rate, make sure it's actually
 supported by the hardware (RTLSDR-Airband does not verify this).
 
-## Can't use four RTL dongles simultaneously (aka "Failed to submit transfer 12!")
+### Can't use four RTL dongles simultaneously (aka "Failed to submit transfer 12!")
 
 When running four or more RTL dongles, it may happen that three dongles work
 fine but the forth (and fifth, and sixth...?) one doesn't - waterfalls for it
