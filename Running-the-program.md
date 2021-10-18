@@ -17,14 +17,14 @@ foreground first, to find out if all the configured items have been properly
 recognized and the noise levels and signal levels are good. To do this, use the
 `-f` command line option:
 
-```
+```text
 /usr/local/bin/rtl_airband -f
 ```
 
 As mentioned above, on a Raspberry Pi this command needs to be run as root or
 via sudo:
 
-```
+```text
 sudo /usr/local/bin/rtl_airband -f
 ```
 
@@ -32,7 +32,7 @@ RTLSDR-Airband attempts to read the configuration from the default path, which
 is `/usr/local/etc/rtl_airband.conf`.  If your configuration file is located
 elsewhere, add the `-c` option and its path:
 
-```
+```text
 /usr/local/bin/rtl_airband -f -c /home/pi/new_config.conf
 ```
 
@@ -90,7 +90,7 @@ process ID into `/run/rtl_airband.pid` file (provided that it has write
 privileges to this directory). To stop the program when running in background,
 do:
 
-```
+```text
 killall rtl_airband
 ```
 
@@ -109,7 +109,7 @@ available and you will have to reboot the Pi to cure this.
 **Note:** The PID file path can be modified by `pidfile` global config option.
 Example:
 
-```
+```text
 pidfile = "/tmp/rtl_airband.pid";
 ```
 
@@ -126,7 +126,7 @@ contents of `/var/log` directory for recently modified files. Once you find the
 correct file, you can, for example, follow it for any new messages with this
 command:
 
-```
+```text
 tail -f /var/log/daemon.log
 ```
 
@@ -137,7 +137,7 @@ is your primary source of information during troubleshooting.
 Here is an example of how a successful run of RTLSDR-Airband might look like in
 the logfile:
 
-```
+```text
 Jan 18 17:48:41 mypi rtl_airband[12407]: RTLSDR-Airband version v2.4.0-58-g3b716b0-dirty starting
 Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: connecting...
 Jan 18 17:48:41 mypi rtl_airband[12407]: pulse: <default_server>: connecting...
@@ -179,7 +179,7 @@ assume default installation paths (ie. the program in
 
 **(or any other distribution based on systemd):**
 
-```
+```text
 sudo cp init.d/rtl_airband.service /etc/systemd/system
 sudo chown root.root /etc/systemd/system/rtl_airband.service
 sudo systemctl daemon-reload
@@ -189,7 +189,7 @@ sudo systemctl enable rtl_airband
 You can then start, stop and restart RTLSDR-Airband manually, using systemctl
 commands:
 
-```
+```text
 sudo systemctl start rtl_airband
 sudo systemctl stop rtl_airband
 sudo systemctl restart rtl_airband
@@ -198,7 +198,7 @@ sudo systemctl restart rtl_airband
 Logs are written to the system journal then, meaning you can browse them using
 `journalctl` command:
 
-```
+```text
 journalctl -u rtl_airband
 ```
 
@@ -215,7 +215,7 @@ logs to the system journal. This is how the example unit file is set up.
 
 ### Debian / Raspbian Wheezy or older (sysvinit-based)
 
-```
+```text
 sudo cp init.d/rtl_airband-debian.sh /etc/init.d/rtl_airband
 sudo chown root.root /etc/init.d/rtl_airband
 sudo chmod 755 /etc/init.d/rtl_airband
@@ -224,7 +224,7 @@ sudo update-rc.d rtl_airband defaults
 
 You can then start RTLSDR-Airband manually, using the startup script:
 
-```
+```text
 /etc/init.d/rtl_airband start       # or "stop" or "restart"
 ```
 

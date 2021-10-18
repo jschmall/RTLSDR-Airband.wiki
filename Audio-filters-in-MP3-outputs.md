@@ -3,7 +3,7 @@ optionally apply lowpass and/or highpass filtering to the encoded audio stream.
 Cutoff frequencies can be specified per channel, using `lowpass` and `highpass`
 parameters:
 
-```
+```text
 channels: (
   {
     freq = 123.00;

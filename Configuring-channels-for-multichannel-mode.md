@@ -18,7 +18,7 @@ mode, you may define any number of channels you want.
 
 ### Syntax
 
-```
+```text
 devices: ({
   mode = "multichannel";    # this can be omitted as it's the default setting
   ...                       # other device settings
@@ -36,7 +36,7 @@ devices: ({
 Want more channels? Just repeat the braced section several times and separate
 individual sections with a comma, like this:
 
-```
+```text
 devices: ({
   mode = "multichannel";    # this can be omitted as it's the default setting
   ...                       # other device settings

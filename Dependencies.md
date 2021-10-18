@@ -3,31 +3,31 @@
 The following third-party software is required to compile RTLSDR-Airband,
 regardless of used hardware platform:
 
- * C++11-capable compiler (GCC, clang, AppleClang...)
- * CMake
- * GNU make
- * pkg-config
- * LAME MP3 encoding library
- * libshout library
- * libconfig library
+* C++11-capable compiler (GCC, clang, AppleClang...)
+* CMake
+* GNU make
+* pkg-config
+* LAME MP3 encoding library
+* libshout library
+* libconfig library
 
 To install these dependencies on an APT-based Linux distribution (Debian,
 Raspbian, Ubuntu, etc), execute:
 
-```
+```text
 sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev libconfig++-dev
 ```
 
 When using Raspberry Pi v1, v2 or v3, additionally install Broadcom VideoCore
 GPU development headers and libraries:
 
-```
+```text
 sudo apt-get install libraspberrypi-dev
 ```
 
 On all platforms other than RPi v1, v2 and v3, FFTW library is required:
 
-```
+```text
 sudo apt-get install libfftw3-dev
 ```
 
@@ -43,7 +43,7 @@ have and features you want to use.
 These are handled by rtl-sdr library, which is packaged in most Linux
 distributions. On a Raspbian/Debian/Ubuntu install it with:
 
-```
+```text
 apt-get install librtlsdr-dev
 ```
 
@@ -52,7 +52,7 @@ apt-get install librtlsdr-dev
 These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If
 you have this type of hardware, you need to build it from source, as follows:
 
-```
+```text
 cd
 git clone https://github.com/f4exb/libmirisdr-4
 cd libmirisdr-4
@@ -74,7 +74,7 @@ wiki](https://github.com/pothosware/SoapySDR/wiki).
 
 You need PulseAudio (of course):
 
-```
+```text
 sudo apt-get install libpulse-dev
 ```
 

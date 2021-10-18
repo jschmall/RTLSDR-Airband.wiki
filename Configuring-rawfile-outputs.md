@@ -10,7 +10,7 @@ processing software, like GNURadio or csdr.
 is to be routed. An output is a group of settings enclosed in braces `{ }`. The
 number of outputs per channel is unlimited.
 
-```
+```text
 outputs: (
   {
     type = "rawfile";
@@ -27,7 +27,7 @@ outputs: (
 Want more outputs? Just repeat the braced section several times and separate
 individual sections with a comma, like this:
 
-```
+```text
 outputs: (
   {
     # ... settings for output 1
@@ -84,7 +84,7 @@ Sampling rate of the recording is:
 Demodulating AM from I/Q file using [csdr](https://github.com/simonyiszk/csdr)
 and playing it with mplayer:
 
-```
+```text
 cat filename.cf32 | csdr amdemod_cf | csdr fastdcblock_ff  | csdr agc_ff 200 0.2 0.05 0.000001 | csdr limit_ff | csdr convert_f_s16 | mplayer -cache 1024 -quiet -rawaudio samplesize=2:channels=1:rate=16000 -demuxer rawaudio -
 ```
 
@@ -93,7 +93,7 @@ RTLSDR-Airband with NFM disabled.
 
 Demodulating NFM from I/Q file:
 
-```
+```text
 cat filename.cf32 | csdr fmdemod_quadri_cf | csdr limit_ff | csdr deemphasis_wfm_ff 16000 100e-6 | csdr convert_f_s16 | mplayer -cache 1024 -quiet -rawaudio samplesize=2:channels=1:rate=16000 -demuxer rawaudio -
 ```
 

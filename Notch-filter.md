@@ -9,7 +9,7 @@ audio.
 To enable notch filter, set `notch` channel option to the frequency of the
 interfering tone that you want to cancel out:
 
-```
+```text
 devices: ({
   (...)
   channels: (
@@ -26,7 +26,7 @@ This should attenuate CTCSS tone at 103.5 Hz.
 
 The same works in scan mode:
 
-```
+```text
 devices: ({
   mode = "scan";
   (...)
@@ -45,7 +45,7 @@ option.
 In case you need a different notch frequency for each individual scanned
 frequency, you may set `notch` option to a list of frequencies, like this:
 
-```
+```text
 devices: ({
   mode = "scan";
   (...)
@@ -66,13 +66,13 @@ must be equal to the number of scanned frequencies.
 higher the value, the more selective (i.e. narrower) the filter is. `notch_q`
 has the same syntax as `notch`, that is, either:
 
-```
+```text
 notch = 15.0;
 ```
 
 or (in scan mode):
 
-```
+```text
 notch = ( 10.0, 10.0, 15.5 );
 ```
 

@@ -8,7 +8,7 @@ demodulation might help in this case.
 
 To enable it, toggle the `multiple_demod_threads` global boolean option:
 
-```
+```text
 multiple_demod_threads = true;
 ```
 
@@ -16,7 +16,7 @@ multiple_demod_threads = true;
 Pi with GPU support enabled (ie. with `PLATFORM=rpiv1` or `rpiv2`) - the
 program will refuse to start and throw an error:
 
-```
+```text
 Using multiple_demod_threads not supported with BCM VideoCore for FFT.
 ```
 
@@ -30,7 +30,7 @@ single thread. This is usually fine for 1 or 2 devices. When using more devices
 or many outputs it might be beneficial to split the work into multiple threads.
 To enable this, toggle the `multiple_output_threads` global boolean option:
 
-```
+```text
 multiple_output_threads = true`
 ```
 

@@ -11,7 +11,7 @@ detected as RSP1 device.
 Configuration of MiriSDR device looks as follows. Settings which are commented
 out with `#` are optional and their default values are shown.
 
-```
+```text
 devices:
 ({
   type = "mirisdr";

@@ -23,7 +23,7 @@ will get an error on startup.
 
 ### Syntax
 
-```
+```text
 devices: ({
   mode = "scan";            # switches the device into scanning mode
   ...                       # other device settings

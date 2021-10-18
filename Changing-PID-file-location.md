@@ -4,7 +4,7 @@ for non-root users, so if you prefer to run RTLSDR-Airband on a non-privileged
 user account, you may need to choose a different PID path. To do this, use
 `pidfile` configuration option in the global section. Example:
 
-```
+```text
 pidfile = "/var/tmp/rtl_airband.pid";
 ```
 

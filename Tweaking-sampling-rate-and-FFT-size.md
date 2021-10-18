@@ -26,7 +26,7 @@ beneficial to set it manually though:
 To set the sampling rate, add `sample_rate` option to the relevant device
 section:
 
-```
+```text
 devices:
 ({
   type = "rtlsdr";
@@ -67,7 +67,7 @@ set it manually though:
 To set FFT size manually, use `fft_size` global option. Accepted values are
 powers of two in the range of 256-8192, inclusive.
 
-```
+```text
 fft_size = 1024;
 devices: (
 ...

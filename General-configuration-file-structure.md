@@ -2,7 +2,7 @@ Here is a RTLSDR-Airband's config file structure shown on a real example, taken
 from `config/basic_multichannel.conf` file, which is also installed as a
 default configuration file.
 
-```
+```text
 fft_size = 512;
 devices: (
   {
@@ -75,7 +75,7 @@ A few things to note:
 
 Putting it all together in a more general form:
 
-```
+```text
 # global settings
 ...
 # device list
@@ -122,13 +122,13 @@ second). There are two such parameters in the above example - `centerfreq` and
 
 * As an integer number, which assumes the value is in Hertz:
 
-```
+```text
 freq = 121500000;
 ```
 
 * As a floating point number, which means the value is in Megahertz:
 
-```
+```text
 freq = 121.5;
 ```
 
@@ -137,7 +137,7 @@ freq = 121.5;
   g/G = 1000000000. If the letter is ommitted, the multiplier is 0, ie. the
   value is assumed to be in Hertz:
 
-```
+```text
 freq = "121.5M";
 freq = "121500k";
 freq = "0.1215G";

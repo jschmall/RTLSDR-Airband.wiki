@@ -18,7 +18,7 @@ by modifying the `tau` configuration option.
 
 Example:
 
-```
+```text
 # this is the global tau setting
 tau = 100;
 devices: ({

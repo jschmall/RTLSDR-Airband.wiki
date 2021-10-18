@@ -7,7 +7,7 @@ purposes.
 is to be routed. An output is a group of settings enclosed in braces `{ }`. The
 number of outputs per channel is unlimited.
 
-```
+```text
 outputs: (
   {
     type = "file";
@@ -24,7 +24,7 @@ outputs: (
 Want more outputs? Just repeat the braced section several times and separate
 individual sections with a comma, like this:
 
-```
+```text
 outputs: (
   {
     # ... settings for output 1
@@ -76,7 +76,7 @@ continuity in the file.
 RTLSDR-Airband puts UTC timestamps in the names of recorded files by default.
 This can be changed to local time, if desired:
 
-```
+```text
 localtime = true;
 ```
 

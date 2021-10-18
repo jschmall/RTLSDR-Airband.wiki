@@ -20,7 +20,7 @@ Here is an example of two mixer definitions - `mixer1` and `mixer2`. The first
 one has two outputs - Icecast and a file. The second one has one output -
 Icecast.
 
-```
+```text
 mixers: {
   mixer1: {
     outputs: (
@@ -67,7 +67,7 @@ Component channel is configured just like any other channel. It may have any
 number of outputs. In order to connect a channel to a mixer as an input stream,
 you define an output of type `mixer`, like this:
 
-```
+```text
 devices: ({
   ...
   channels: ({

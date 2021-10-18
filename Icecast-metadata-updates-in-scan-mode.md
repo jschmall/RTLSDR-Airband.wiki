@@ -14,8 +14,8 @@ RTLSDR-Airband's window to check the frequency of an interesting chatter, it
 may already have ended and the scanner continues running. Of course other
 listeners of your streams won't be able to make use of this method at all.
 
-Fortunately, Icecast streams can carry textual metadata together with the audio
-- things like: stream title, stream description, genre, or song title. Metadata
+Fortunately, Icecast streams can carry textual metadata together with the audio -
+things like: stream title, stream description, genre, or song title. Metadata
 can be updated when the stream is running and the media player should display
 it in its GUI. RTLSDR-Airband can leverage stream metadata to convey frequency
 information. Whenever the scanner stops, song title is set to the current
@@ -26,7 +26,7 @@ frequency (or to a textual label assigned to it).
 Metadata updates are enabled per output with a `send_scan_freq_tags` boolean
 option, like this:
 
-```
+```text
 outputs: (
 {
    type = "icecast";
@@ -45,7 +45,7 @@ This option has no effect for multichannel mode.
 
 Let's say your list of scanned frequencies looks like this:
 
-```
+```text
 channels: (
 {
    freqs = ( 126300000, 121500000, 128225000, 131375000 );
@@ -59,7 +59,7 @@ frequency, the song title will be set to "128.225 MHz". If you remember your
 frequency assignments by heart, that's probably enough. But how about making
 this look a little nicer?
 
-```
+```text
 channels: (
 {
    freqs = ( 126300000, 121500000, 128225000, 131375000 );
@@ -80,7 +80,7 @@ consistent amount of time, you may tweak `shout_metadata_delay` global option
 to correct it. The default delay value is 3 seconds. You may set this to any
 other positive integer number:
 
-```
+```text
 shout_metadata_delay = 5;
 ```
 

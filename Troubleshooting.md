@@ -52,14 +52,14 @@ Videocore IV GPU device). To do that, you need to know the correct major
 number. Older Raspbian kernels (before 4.0) used 100, newer ones use 249, so
 first check that:
 
-```
+```text
 pi@mypi:~$ grep vcio /proc/devices
 249 vcio
 ```
 
 This means `/dev/vcio` must be created with a major number of 249:
 
-```
+```text
 sudo mknod /dev/vcio c 249 0
 ```
 
@@ -69,7 +69,7 @@ In other case, substitute 249 with the number taken from `grep` output above.
 
 This means you have `/dev/vcio`, but its major number is probably wrong:
 
-```
+```text
 pi@mypi:~$ ls -l /dev/vcio
 crw-rw---T 1 root video 100, 0 Jan  1  1970 /dev/vcio
 ```
@@ -85,7 +85,7 @@ shows the correct number - if it's different, then delete it (`sudo rm
 When terminating the program (eg. with ctrl+c) the program crashes with
 Segmentation fault or errors like these:
 
-```
+```text
 r82xx_write: i2c wr failed=-1 reg=1a len=1
 r82xx_set_freq: failed=-1
 rtlsdr_demod_write_reg failed with -1

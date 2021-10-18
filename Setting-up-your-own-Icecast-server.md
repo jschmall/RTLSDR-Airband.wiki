@@ -6,7 +6,7 @@ server on a machine running systemd-based Debian-like distribution of Linux
 
 Just run:
 
-```
+```text
 sudo apt-get update
 sudo apt-get install icecast2
 ```
@@ -28,7 +28,7 @@ to work.
 Then the installer will complete the installation and the Icecast server should
 be up and running. Verify this with:
 
-```
+```text
 sudo systemctl status icecast2
 ```
 
@@ -68,7 +68,7 @@ knobs you may find necessary to tweak:
 If you did any modifications to the Icecast configuration, save the file and
 then do:
 
-```
+```text
 sudo systemctl restart icecast2
 ```
 

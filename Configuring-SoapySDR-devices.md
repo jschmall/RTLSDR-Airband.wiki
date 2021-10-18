@@ -15,7 +15,7 @@ Configuration of any device supported by SoapySDR looks as follows. Settings
 which are commented out with `#` are optional and their default values are
 shown.
 
-```
+```text
 devices:
 ({
   type = "soapysdr";
@@ -95,38 +95,38 @@ values from its output.
 
 Here is how to use RTLSDR dongle via SoapySDR library with SoapyRTLSDR plugin:
 
-```
+```text
 device_string = "driver=rtlsdr,rtl=0";
 ```
 
 Same thing, but identifying the device with its serial number:
 
-```
+```text
 device_string = "driver=rtlsdr,serial=00000349";
 ```
 
 Using non-default number of RTLSDR buffers:
 
-```
+```text
 device_string = "driver=rtlsdr,serial=00000349,buffers=10";
 ```
 
 Using SDRPlay RSP1 identified by serial number, with RF Gain Select knob set to
 3:
 
-```
+```text
 device_string = "driver=sdrplay,hardware=46493836302,rfgain_sel=3";
 ```
 
 Using Airspy:
 
-```
+```text
 device_string = "driver=airspy,device_id=0";
 ```
 
 Using RTLSDR dongle connected to another machine (needs SoapyRemote installed and running):
 
-```
+```text
 device_string = "remote=10.0.0.5,driver=remote,remote:timeout=100000,remote:driver=rtlsdr,rtl=0";
 ```
 

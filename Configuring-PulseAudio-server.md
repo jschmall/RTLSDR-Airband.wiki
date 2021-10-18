@@ -21,7 +21,7 @@ then:
 
 First, check if network access is already enabled:
 
-```
+```text
 user@localhost:~ $ pacmd list-modules|grep protocol-tcp
 user@localhost:~ $
 ```
@@ -29,7 +29,7 @@ user@localhost:~ $
 If nothing shows up, then it's disabled. In this case you need to edit the PA
 startup script `/etc/pulse/default.pa`:
 
-```
+```text
 sudo nano /etc/pulse/default.pa
 ```
 
@@ -38,7 +38,7 @@ probably you won't find any or there will be one, but commented out with a `#`
 at the beginning. If this is the case, add this line (eg. at the end of the
 file):
 
-```
+```text
 load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1;10.1.1.0/24
 ```
 
@@ -51,20 +51,20 @@ address of the machine where RTLSDR-Airband will be running (you may specify
 individual hosts and network prefixes here). Save the file, exit the editor and
 kill the PA server:
 
-```
+```text
 pulseaudio -k
 ```
 
 It will restart automatically on a first attempt to play any sound. Verify this
 with:
 
-```
+```text
 ps xa|grep pulseaudio
 ```
 
 and check once again if the `module-native-protocol-tcp` is loaded now:
 
-```
+```text
 user@localhost:~ $ pacmd list-modules|grep protocol-tcp
         name: <module-native-protocol-tcp>
 user@localhost:~ $
@@ -73,7 +73,7 @@ user@localhost:~ $
 Now the PA server shall listen on its default TCP port of 4713. Verify if it
 indeed does:
 
-```
+```text
 user@localhost:~ $ netstat -anp|grep 4713
 (Not all processes could be identified, non-owned process info
  will not be shown, you would have to be root to see it all.)

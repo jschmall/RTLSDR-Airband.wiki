@@ -24,7 +24,7 @@ Only one of them should be specified for the given channel.
 
 ## Multichannel mode
 
-```
+```text
 channels: (
   {
     freq = 123.00;
@@ -57,7 +57,7 @@ There are two channels in the above example:
 
 ## Scan mode
 
-```
+```text
 channels: (
   {
     freqs = ( 126.3, 121.5, 128.225, 131.375 );

@@ -21,7 +21,7 @@ need either:
 is to be routed. An output is a group of settings enclosed in braces `{ }`. The
 number of outputs per channel is unlimited.
 
-```
+```text
 outputs: (
   {
     type = "icecast";
@@ -41,7 +41,7 @@ outputs: (
 Want more outputs? Just repeat the braced section several times and separate
 individual sections with a comma, like this:
 
-```
+```text
 outputs: (
   {
     # ... settings for output 1

@@ -3,7 +3,7 @@
 Configuration of RTLSDR dongle looks as follows. Settings which are commented
 out with `#` are optional and their default values are shown.
 
-```
+```text
 devices:
 ({
   type = "rtlsdr";

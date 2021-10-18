@@ -3,7 +3,7 @@ many config files (like me) and you play with settings very often, adding or
 removing devices, channels or outputs. As an example, let's say you have a
 config file with two devices:
 
-```
+```text
 devices:
 ({
   type = "rtlsdr";
@@ -39,7 +39,7 @@ delete it or comment it out. This is tedious and unnecessary, especially if the
 modification is temporary. Fortunately there is simpler way - put `disable =
 true` option inside the second device section:
 
-```
+```text
 devices:
 ({
   type = "rtlsdr";
@@ -76,7 +76,7 @@ device having two channels. The second channel with frequency 119.6 MHz is
 disabled, so only the first one will work. It has two outputs, but the file
 output  is disabled and only pulse output will be used.
 
-```
+```text
 devices:
 ({
   type = "rtlsdr";

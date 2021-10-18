@@ -20,7 +20,7 @@ channelized I/Q signal (before demodulation). The result is twofold:
 
 The syntax for multichannel and for scan mode is:
 
-```
+```text
 devices: ({
   channels: (
     {
@@ -34,7 +34,7 @@ devices: ({
 
 In scan mode there is also second variant:
 
-```
+```text
 devices: ({
   channels: (
     {

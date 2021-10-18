@@ -11,7 +11,7 @@ following metrics are currently supported:
 
 Use `stats_filepath` global option to enable this feature:
 
-```
+```text
 stats_filepath = "/var/tmp/rtl_airband_stats.txt";
 ```
 
