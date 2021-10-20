@@ -32,7 +32,7 @@ devices: ({
       freqs = ( 126.3, 121.5, 128.225, 161.375 );
 #     modulation = "am";
 # or
-#     modulation = ( "am", "am", "am", "nfm" );
+#     modulations = ( "am", "am", "am", "nfm" );
 #     afc = 0;
 #     notch = 100.0;
 #     notch_q = 10.0;
@@ -47,14 +47,14 @@ devices: ({
 
 * `freqs` (list of [[frequencies|General configuration file structure#specifying-frequency-values]],
   required) - this is the list of frequencies to be scanned.
-* `modulation` (string or a list of strings, optional) - channel modulation,
+* `modulation` (string, optional) - channel modulation,
   either `am` (the default) or `nfm`. The latter is only available if NFM
   support has been enabled when building the program, otherwise you will get
-  "unknown modulation" error on program start. When the modulation is specified
-  as a string, it applies to all scanned frequencies. When it is a list of
-  strings, it sets the modulation separately for every scanned frequency. In
-  the latter case the order of the `modulation` list entries must be the same
-  as the order of frequencies in the `freqs` list and both lists must be of the
+  "unknown modulation" error on program start.
+* `modulations` (list of strings, optional) - works the same way as
+  `modulation`, but it sets the modulation separately for every scanned
+  frequency. The order of the `modulations` list entries must correspond to
+  the order of frequencies in the `freqs` list and both lists must be of the
   same length.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0
   (off). When turned on (by putting a positive number here) it will attempt to
