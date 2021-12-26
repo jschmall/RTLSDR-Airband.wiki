@@ -1,4 +1,4 @@
-# RTLSDR-Airband 4.0.0 - User's Manual
+# RTLSDR-Airband 4.0.2 - User's Manual
 
 * [[Overview]]
 * Installation
