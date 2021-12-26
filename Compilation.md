@@ -89,10 +89,12 @@ This option is used to optimize the program for the given hardware platform.
 * `armv7-generic` - ARMv7-based platforms, no VideoCore IV GPU (eg. Cubieboard)
 * `armv8-generic` - 64-bit ARM platforms, no VideoCore IV GPU (eg. Raspberry Pi
   version 4, Odroid C2)
-* `native` (default) - causes the compiler to figure out the CPU type
-  automatically and pick the most appropriate set of optimizations for it. This
-  will **NOT** autodetect the presence of VideoCode GPU! `native` shall be used
-  on all other platforms than the above.
+* `native` - causes the compiler to figure out the CPU type automatically and
+  pick the most appropriate set of optimizations for it. This will **NOT**
+  autodetect the presence of VideoCode GPU!
+* `default` - generic build with no platform-specific optimizations. Use this
+  in case when you want a portable binary or if your compiler does not support
+  `-march=native` option. This is the default setting.
 
 Other build options can be used to enable or disable optional features, for
 example:
