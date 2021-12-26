@@ -7,13 +7,13 @@ before it is merged into master branch and a release is made.
 
 To download a release tarball, go to
 [[https://github.com/szpajder/RTLSDR-Airband/releases]], get the latest one and
-unpack it. Example:
+unpack it. Example (note: replace X.Y.Z with the actual version number):
 
 ```text
 cd
-wget -O RTLSDR-Airband-4.0.0.tar.gz https://github.com/szpajder/RTLSDR-Airband/archive/v4.0.0.tar.gz
-tar xvfz RTLSDR-Airband-4.0.0.tar.gz
-cd RTLSDR-Airband-4.0.0
+wget -O RTLSDR-Airband-X.Y.Z.tar.gz https://github.com/szpajder/RTLSDR-Airband/archive/vX.Y.Z.tar.gz
+tar xvfz RTLSDR-Airband-X.Y.Z.tar.gz
+cd RTLSDR-Airband-X.Y.Z
 ```
 
 If you otherwise prefer to run the latest development code, then do this
