@@ -43,6 +43,7 @@ devices: ({
 #     squelch_snr_threshold = 20;
 #
 #     bandwidth = 8000;
+#     tau = 200;
       outputs: ( ... );
     }
   );
@@ -88,6 +89,8 @@ devices: ({
   demodulation). This might help in situations where neighboring channels are
   closely spaced and interfere with the channel of interest. See
   [[Limiting channel bandwidth]] for more details.
+* `tau` (int, optional) - sets the NFM deemphasis constant for the channel.
+  See [[NFM deemphasis]] for more details.
 * `outputs` (list, required) - a list of outputs where the produced audio is to
   be sent. There must be at least one output configured.
 
