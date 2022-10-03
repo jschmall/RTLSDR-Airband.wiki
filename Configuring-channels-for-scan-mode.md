@@ -33,6 +33,7 @@ devices: ({
 #     modulation = "am";
 # or
 #     modulations = ( "am", "am", "am", "nfm" );
+#     labels = ( "Radar", "Tower", "Ground", "Emergency services" );
 #     afc = 0;
 #     notch = 100.0;
 #     notch_q = 10.0;
@@ -61,6 +62,9 @@ devices: ({
   frequency. The order of the `modulations` list entries must correspond to
   the order of frequencies in the `freqs` list and both lists must be of the
   same length.
+* `labels` (list of strings, optional) - assigns textual labels to scanned frequencies.
+  Labels are sent as metadata in Icecast outputs. See [[Icecast metadata updates in scan mode]]
+  for more details.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0
   (off). When turned on (by putting a positive number here) it will attempt to
   switch to adjacent FFT bin in case when the signal power there is higher than
