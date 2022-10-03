@@ -73,8 +73,8 @@ devices: ({
   of the notch filter. The default is 10.0. See [[Notch filter]] for more
   details.
 * `squelch_threshold` (float or int or a list of floats or ints, optional) -
-  sets the signal level threshold at which the squelch shall open. See [[Manual
-  squelch setting]] for more details.
+  sets the signal level threshold at which the squelch shall open. See
+  [[Manual squelch setting]] for more details.
 * `squelch_snr_threshold` (float or int or a list of floats or ints, optional) -
   sets the signal-to-noise ratio threshold at which the squelch shall open.
   See [[Manual squelch setting]] for more details.
