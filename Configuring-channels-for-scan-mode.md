@@ -36,6 +36,11 @@ devices: ({
 #     afc = 0;
 #     notch = 100.0;
 #     notch_q = 10.0;
+#
+#     squelch_threshold = -35.5;
+# or
+#     squelch_snr_threshold = 20;
+#
 #     bandwidth = 8000;
       outputs: ( ... );
     }
@@ -67,6 +72,12 @@ devices: ({
 * `notch_q` (float or a list of floats, optional) - configures the selectivity
   of the notch filter. The default is 10.0. See [[Notch filter]] for more
   details.
+* `squelch_threshold` (float or int or a list of floats or ints, optional) -
+  sets the signal level threshold at which the squelch shall open. See [[Manual
+  squelch setting]] for more details.
+* `squelch_snr_threshold` (float or int or a list of floats or ints, optional) -
+  sets the signal-to-noise ratio threshold at which the squelch shall open.
+  See [[Manual squelch setting]] for more details.
 * `bandwidth` ([[frequency|General configuration file structure#specifying-frequency-values]]
   or a list of [[frequencies|General configuration file structure#specifying-frequency-values]],
   optional) - enables lowpass-filtering of the channelized I/Q signal (before
