@@ -48,6 +48,7 @@ devices: ({
 
 `bandwidth` value adheres to the syntax of a
 [[frequency|General configuration file structure#specifying-frequency-values]].
+Setting the value to 0 disables the filter for a particular frequency.
 
 **Note:** the filter is centered at 0 Hz and spans from -(f/2) to f/2. So if
 you want the audio to be lowpass-filtered up to 4 kHz, you have to specify

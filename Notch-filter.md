@@ -52,27 +52,29 @@ devices: ({
   channels: (
     {
       freqs = ( 145.35, 145.65, 145.85 );
-      notch = ( 103.5, 67.0, 82.5 );
+      notch = ( 103.5, 67.0, 0.0 );
     }
   )
 });
 ```
 
 This applies a notch filter of 103.5 Hz to the scanned frequency of 145.35 MHz,
-67.0 Hz to 145.65 MHz and so on. The number of frequencies in the notch list
-must be equal to the number of scanned frequencies.
+67.0 Hz to 145.65 MHz and disables the notch filter for 145.85 MHz. The number
+of frequencies in the notch list must be equal to the number of scanned
+frequencies.
 
 `notch_q` sets the selectivity of the notch filter. The default is 10.0. The
 higher the value, the more selective (i.e. narrower) the filter is. `notch_q`
 has the same syntax as `notch`, that is, either:
 
 ```text
-notch = 15.0;
+notch_q = 15.0;
 ```
 
 or (in scan mode):
 
 ```text
-notch = ( 10.0, 10.0, 15.5 );
+notch_q = ( 10.0, 10.0, 15.5 );
 ```
-
+A value of 0.0 keeps the selectivity for a particular frequency at the default
+value.

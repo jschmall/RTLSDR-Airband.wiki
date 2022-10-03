@@ -43,7 +43,7 @@ channels: (
 There are two channels in the above example:
 
 * The first channel is configured such that the squelch opens whenever the
-  signal level exceed -30 dBFS (decibels related to the full scale of the
+  signal level exceeds -30 dBFS (decibels related to the full scale of the
   analog-to-digital converter, where 0 dBFS is maximum value possible and
   everything below it is negative). In order to keep the squelch open all the
   time, just set this value sufficiently low, so that it is always below the
@@ -52,8 +52,8 @@ There are two channels in the above example:
   signal level is 20.5 dB higher than the noise floor (which is computed
   dynamically). As the default value for this option is 9.54 dB, setting it to
   20.5 dB causes the squelch to be less sensitive than normal (ie. it will open
-  only on strong transmissions). Setting `squelch_snr_threshold` to 0 works has
-  the same effect as leaving this option out.
+  only on strong transmissions). Setting `squelch_snr_threshold` causes the
+  squelch to be open all the time.
 
 ## Scan mode
 
@@ -70,7 +70,7 @@ channels: (
 );
 ```
 
-In scan mode, squelch can be configured in two ways:
+In scan mode, squelch can be configured in four ways:
 
 * `squelch_threshold = -30;` - this sets the squelch threshold to -30 dBFS for
   all scanned frequencies.
@@ -79,9 +79,13 @@ In scan mode, squelch can be configured in two ways:
   values is the same as the order of frequencies on the `freqs` list (of course
   the length of squelch list shall be no less than the length of freqs). A
   value of 0 means that auto squelch shall be used for this frequency.
-
-Alternatively, `squelch_snr_threshold` might be used in place of
-`squelch_threshold`, in the same way as in multichannel mode (see above).
+* `squelch_snr_threshold = 20.5;` - sets the squelch SNR threshold to 20.5 dB for
+  all scanned frequencies.
+* `squelch_snr_threshold = ( 30, 5, 0, -1.0 );` - this sets the squelch
+  SNR threshold separately for each scanned frequency. A value of zero sets
+  the squelch to be open all the time. A value of -1.0 (the only negative value
+  allowed) skips the squelch SNR threshold configuration for a particular
+  channel (ie. keeps the SNR threshold at the default value).
 
 ## How to find the proper squelch value
 
