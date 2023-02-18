@@ -31,6 +31,12 @@ On all platforms other than RPi v1, v2 and v3, FFTW library is required:
 sudo apt-get install libfftw3-dev
 ```
 
+To install these dependencies on a Mac running homebrew, execute:
+
+```text
+brew install pkg-config lame libshout libconfig fftw
+```
+
 ## Optional dependencies
 
 You don't need all of these. Install only what's needed for the hardware you
@@ -46,6 +52,13 @@ distributions. On a Raspbian/Debian/Ubuntu install it with:
 ```text
 apt-get install librtlsdr-dev
 ```
+
+or
+
+```text
+brew install librtlsdr
+```
+
 
 #### Mirics DVB-T dongles
 
@@ -77,6 +90,13 @@ You need PulseAudio (of course):
 ```text
 sudo apt-get install libpulse-dev
 ```
+
+or
+
+```text
+brew install pulseaudio
+```
+
 
 ***
 
