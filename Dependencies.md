@@ -12,10 +12,10 @@ regardless of used hardware platform:
 * libconfig library
 
 To install these dependencies on an APT-based Linux distribution (Debian,
-Raspbian, Ubuntu, etc), execute:
+Raspbian, Ubuntu, etc), execute (NOTE: single quotes around libconfig++-dev so it isn't treated as a regular expression:
 
 ```text
-sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev libconfig++-dev
+sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev 'libconfig++-dev'
 ```
 
 When using Raspberry Pi v1, v2 or v3, additionally install Broadcom VideoCore
