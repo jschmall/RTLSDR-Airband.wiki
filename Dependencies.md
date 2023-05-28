@@ -12,7 +12,7 @@ regardless of used hardware platform:
 * libconfig library
 
 To install these dependencies on an APT-based Linux distribution (Debian,
-Raspbian, Ubuntu, etc), execute (NOTE: single quotes around libconfig++-dev so it isn't treated as a regular expression:
+Raspbian, Ubuntu, etc), execute _**(NOTE: single quotes around libconfig++-dev so it isn't treated as a regular expression)**_:
 
 ```text
 sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev 'libconfig++-dev'
