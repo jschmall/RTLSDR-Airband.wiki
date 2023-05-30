@@ -40,14 +40,15 @@ and
 [here](https://github.com/szpajder/RTLSDR-Airband/wiki/Compilation#compile-the-program)
 for more information.
 
-You may also see this error if you have changed the default CPU:GPU memory
-split by setting `gpu_mem` to something lower than 64 MB. Check your
-`/boot/config.txt` and remove the `gpu_mem` setting altogether, if it's there.
-Then save the file and reboot the Pi.
+Other causes of this include:
 
-`hello_fft` is not supported with either `dtoverlay=vc4-kms-v3d` or `dtoverlay=vc4-fkms-v3d`
+* 64-bit OS (the GLES driver is not supported on 64bit OSes see [here](https://github.com/raspberrypi/linux/issues/4030#issuecomment-751721244)
+
+* `hello_fft` (the GPU based FFT) is not supported with either `dtoverlay=vc4-kms-v3d` or `dtoverlay=vc4-fkms-v3d`
 set in `/boot/config.txt`, if either is set, comment it out and reboot see
 [here](https://github.com/raspberrypi/linux/issues/4030#issuecomment-751719013)
+
+* The default CPU:GPU memory split is lower than 64 MB. Check your `/boot/config.txt` and remove the `gpu_mem` setting altogether, if it's there. Then save the file and reboot the Pi.
 
 ### "Can't open device file /dev/vcio: No such file or directory"
 
