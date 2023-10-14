@@ -17,6 +17,7 @@ outputs: (
 #   split_on_transmission = false;
 #   include_freq = false;
 #   append = true;
+#   dated_subdirectories = true;
   }
 );
 ```
@@ -61,6 +62,9 @@ is a syntax error.
 * `append` (boolean, optional) - if set to true (the default), RTLSDR-Airband
   will append the recording to the file, if it already exists. When false, the
   old file will be overwritten.
+* `dated_subdirectories` (boolean, optional) - if set to true (default is false),
+  output files will be placed in dated subdirectories with the format 
+  `<directory>/YYYY/MM/DD`
 
 ## Marking of recording interruptions
 

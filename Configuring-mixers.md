@@ -102,8 +102,6 @@ devices: ({
 ***
 **Note:** Defining mixer outputs for mixers is not allowed.
 ***
-**Note:** The maximum number of input streams connected to a single mixer is 32.
-***
 **Note:** It is OK to have a mixer defined in the config, but not used. If a
 mixers does not have any inputs connected, its outputs won't be initialized
 either.
