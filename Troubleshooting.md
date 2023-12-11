@@ -1,3 +1,4 @@
+* [[Visualizing RF spectrum|Troubleshooting#visualizing-rf-spectrum]]
 * [[Problems on startup|Troubleshooting#problems-on-startup]]
   * [[Program terminates without printing any errors|Troubleshooting#program-terminates-without-printing-any-errors]]
   * [["Unable to enable V3D. Please check your firmware is up to date."|Troubleshooting#unable-to-enable-v3d-please-check-your-firmware-is-up-to-date]]
@@ -9,6 +10,17 @@
   * [[Audio bleeding between channels|Troubleshooting#audio-bleeding-between-channels]]
   * [[Audio speed is wrong|Troubleshooting#audio-speed-is-wrong]]
   * [[Can't use four RTL dongles simultaneously (aka "Failed to submit transfer 12!")|Troubleshooting#cant-use-four-rtl-dongles-simultaneously-aka-failed-to-submit-transfer-12]]
+
+## Visualizing RF spectrum
+
+There are several programs that will display a waterfall of the RF spectrum
+and can be used to verify settings and troubleshoot issues.
+
+[SDR++](https://www.sdrpp.org) is one example that runs on multiple platforms
+and supports most SDRs.  Either running directly on the machine with the SDRs or
+using `rtl_tcp` (or equivalent) will assist in setting the gain, PPM offset, and
+looking for imaging / aliasing issues.  NOTE - Streaming raw SDR data requires
+a lot of network bandwidth, so a local wired connection is preferred. 
 
 ## Problems on startup
 
