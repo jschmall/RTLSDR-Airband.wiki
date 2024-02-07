@@ -1,15 +1,17 @@
+# Running
+
 ## Privileges
 
-On a Raspberry Pi you need to run RTLSDR-Airband as root, otherwise it won't be
-able to access the GPU hardware.
+If using the Broadcom VideoCore GPU on a Raspberry Pi you need to run RTLSDR-Airband
+as root, otherwise it won't be able to access the GPU hardware.
 
-On other platforms you can run the program with user privileges. The only
+Otherwise you can run the program with user privileges. The only
 prerequisite is to have access rights to USB devices. Check `/dev/bus/usb`
 directory for permissions of device nodes - most probably they are writable by
 a group `usb` or `plugdev` or similar.  Just add yourself to that group and
 RTLSDR-Airband should run fine.
 
-## Running in foreground
+## Running in Foreground
 
 By default RTLSDR-Airband runs as a daemon (background process). If you have
 just finished preparing a new config file, it is a good idea to launch it in
@@ -21,7 +23,7 @@ recognized and the noise levels and signal levels are good. To do this, use the
 /usr/local/bin/rtl_airband -f
 ```
 
-As mentioned above, on a Raspberry Pi this command needs to be run as root or
+As mentioned above, if using the GPU this command needs to be run as root or
 via sudo:
 
 ```text
@@ -82,7 +84,7 @@ channels if you want local playback.
 
 To stop the program, just press Ctrl+c.
 
-## Running in background
+## Running in Background
 
 If you omit the `-f` option, RTLSDR-Airband will put itself into background
 after the configuration file has been successfully read. It will write its
@@ -167,7 +169,7 @@ running in foreground, they will be printed to the terminal screen. In
 background mode there is no terminal available, so the logs will be lost and in
 case of any problem you will have no way of figuring out what's wrong.
 
-## Starting RTLSDR-Airband on system boot
+## Starting at Boot
 
 If you wish to start the program automatically at boot, you can use example
 startup scripts from `init.d` subdirectory in the source tree. These scripts
@@ -231,3 +233,22 @@ You can then start RTLSDR-Airband manually, using the startup script:
 There are example startup scripts for Gentoo Linux and FreeBSD as well. If you
 are using one of these, I'm sure you know what to do :-)
 
+
+## Docker
+
+The docker container is setup to run the following command:
+
+```text
+/app/rtl_airband -F -e -c /app/rtl_airband.conf
+```
+
+The docker container will need access to the USB bus, a config file mounted to `/app/rtl_airband.conf`,
+and optionally network access (for outgoing audio streams) and/or cross mounted directories for
+recordings.  The following example command if run from the repo's root directly will run a
+rtl_airband with a sample config that will use the first rtl-sdr device to record the seven
+(NOAA Weather Radio Stations)[https://www.weather.gov/nwr/] to directory new local directory
+`recordings/`.
+
+```text
+docker run -it --rm --device=/dev/bus/usb --network=host -v ./config/noaa.conf:/app/rtl_airband.conf -v ./recordings/:/recordings/ ghcr.io/charlie-foxtrot/rtlsdr-airband:latest
+```
