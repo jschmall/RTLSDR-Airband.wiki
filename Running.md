@@ -1,5 +1,3 @@
-# Running
-
 ## Privileges
 
 If using the Broadcom VideoCore GPU on a Raspberry Pi you need to run RTLSDR-Airband

@@ -1,5 +1,3 @@
-# Installation
-
 RTLSDR-Airband can be built locally or run from a pre-built Docker container
 
 ## Local Build
