@@ -18,6 +18,9 @@ mode, you may define any number of channels you want.
 
 ### Syntax
 
+Settings which are commented out with `#` are optional and their default
+values are shown.
+
 ```text
 devices: ({
   mode = "multichannel";    # this can be omitted as it's the default setting
@@ -26,7 +29,18 @@ devices: ({
     {
       freq = 123.45;
 #     modulation = "am";
+#     label = "";
+#     ampfactor = 1.0;
 #     afc = 0;
+#     ctcss = N/A;          # default is disabled (no value)
+#     notch = N/A;          # default is disabled (no value)
+#     notch_q = 10.0;
+#     bandwidth = N/A;          # default is disabled (no value)
+#     highpass = 100;
+#     lowpass = 2500;
+#     squelch_threshold = -35;
+#     squelch_snr_threshold = 20;
+#     tau = 200;
       outputs: ( ... );
     }
   );
@@ -43,19 +57,16 @@ devices: ({
   channels: (
     {
       freq = 123.45;
-#     modulation = "am";
-#     afc = 0;
       outputs: ( ... );
     },
     {
       freq = 123.6;
-#     modulation = "am";
-#     ampfactor = 1.0;
-#     afc = 0;
-#     ctcss = 110.9;
-#     notch = 110.9;
-#     notch_q = 10.0;
-#     bandwidth = 8000;
+      modulation = "nfm";
+      ampfactor = 1.0;
+      afc = 0;
+      ctcss = 110.9;
+      notch = 110.9;
+      bandwidth = 8000;
       outputs: ( ... );
     }
 #   , .... more channels here
@@ -70,36 +81,34 @@ This is a syntax error.
 
 * `freq` ([[frequency|General configuration file structure#specifying-frequency-values]],
   required) - this is the frequency of your channel of interest.
-* `modulation` (string, optional) - channel modulation, either "am" (the
-  default) or "nfm". The latter is only available if NFM support has been
+* `modulation` (string, optional) - channel modulation, either `am` (the
+  default) or `nfm`. The latter is only available if NFM support has been
   enabled when building the program, otherwise you will get "unknown
   modulation" error on program start.
+* `label` (string, optional) - name / description of the channel, used for
+  logging, icecast metadata, and others.  
 * `ampfactor` (float, optional) - amplification factor, ie. the the volume knob
-  for this stream. The default is 1.0, which means default volume (unchanged).
-  Any positive value is allowed. Values between 0.0 and 1.0 cause the stream to
-  be attenuated, while values above 1.0 cause it to be amplified. You can use
-  this feature to change the volume of all outputs from this channel.  NOTE:
-  `ampfactor` can be set on a mixer output as well and will be applied afterward.
+  for this stream. Any positive value is allowed, values between 0.0 and 1.0
+  cause the stream to be attenuated (quieter), while values above 1.0 cause it
+  to be amplified (louder). You can use this feature to change the volume of 
+  all outputs from this channel.  NOTE: `ampfactor` can be set on a mixer
+  output as well and will be applied afterward.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0
   (off). When turned on (by putting a positive number here) it will attempt to
   switch to adjacent FFT bin in case when the signal power there is higher than
   in the FFT bin chosen for the configured channel frequency. Most probably you
   won't need this in practice.
-* `ctcss` (float, optional) - enables Continuous Tone-Coded Squelch System (CTCSS)
-  support with a tone at the given frequency (in Hertz). Default: disabled. See
-  [[CTCSS]] for more details.
-* `notch` (float, optional) - enables notch filter and sets it to the given
-  frequency (in Hertz). Default: disabled. See [[Notch filter]] for more
-  details.
-* `notch_q` (float or a list of floats, optional) - configures the selectivity
-  of the notch filter. The higher the value, the more selective (i.e. narrower)
-  the filter is. The default is 10.0. See [[Notch filter]] for more details.
-* `bandwidth` ([[frequency|General configuration file structure#specifying-frequency-values]]
-  or a list of [[frequencies|General configuration file structure#specifying-frequency-values]],
-  optional) - enables lowpass-filtering of the channelized I/Q signal (before
-  demodulation). This might help in situations where neighboring channels are
-  closely spaced and interfere with the channel of interest. See
-  [[Limiting channel bandwidth]] for more details.
+* `ctcss` (float, optional) - See [[CTCSS]].
+* `notch` (float, optional) - See [[Notch filter]].
+* `notch_q` (float, optional) - See [[Notch filter]].
+* `bandwidth` ([[frequency|General configuration file structure#specifying-frequency-values]], optional) - See [[Limiting channel bandwidth]].
+* `highpass` (int, optional) - See [[Audio filters in MP3 outputs]]
+* `lowpass` (int, optional) - See [[Audio filters in MP3 outputs]]
+* `squelch_threshold` (integer, optional) - see [Manual squelch setting].
+* `squelch_snr_threshold` (integer or float, optional) - see [Manual squelch setting].
+* `tau` (int, optional) - Channel value, overrides global and per-device
+values if set, see [NFM deemphasis](NFM-deemphasis)
+  
 * `outputs` (list, required) - a list of outputs where the produced audio is to
   be sent. Each channel must have at least one output configured.
 

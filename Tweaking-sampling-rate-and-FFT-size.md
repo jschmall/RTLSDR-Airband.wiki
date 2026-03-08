@@ -52,6 +52,11 @@ by the sampling rate of the device, the FFT size and the audio output rate
 (which is 16 kHz or 8 kHz, depending on whether NFM support is compiled in or
 not).
 
+The number of FFT bins will be 1/2 the FFT size.  A larger FFT size means more,
+narrower, bins and gives better channel selectivity at the expense of increased
+CPU (or GPU) usage. Too large of an FFT size can make the FFT bin smaller than
+the target signals.
+
 The default value of FFT size is 512. In some cases it might be beneficial to
 set it manually though:
 

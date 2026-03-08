@@ -58,4 +58,5 @@ devices:
 * `centerfreq` ([[frequency|General configuration file structure#specifying-frequency-values]],
   required in multichannel mode) - the center frequency which the dongle shall
   be tuned to. Required in multichannel mode, ignored in scan mode.
-
+* `tau` (int, optional) - Device value, overrides global value if set, can be
+  overridden at per-channel level, see [NFM deemphasis](NFM-deemphasis)

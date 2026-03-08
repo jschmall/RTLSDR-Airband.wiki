@@ -47,10 +47,7 @@ is present on Raspberry Pi v1, v2 and v3 only. Raspberry Pi v4 has VideoCore VI
 which is completely different and not supported. Only non-accelerated version
 of RTLSDR-Airband can be used on RPi v4 (ie. built with
 `PLATFORM=armv8-generic` option). See
-[here](https://github.com/szpajder/RTLSDR-Airband/wiki/Dependencies#mandatory-dependencies)
-and
-[here](https://github.com/szpajder/RTLSDR-Airband/wiki/Compilation#compile-the-program)
-for more information.
+[here](Installation#local-build) for more information.
 
 Other causes of this include:
 
@@ -143,7 +140,7 @@ rate on RTL devices, which usually works fine in most cases. However, if there
 are strong signals present in the dongle bandwidth, you may see things like
 this:
 
-![RTL dongle with 2.56 Msps sampling rate - screenshot with artifacts](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/rtl_256M_artifacts.png)
+![RTL dongle with 2.56 Msps sampling rate - screenshot with artifacts](https://raw.githubusercontent.com/wiki/rtl-airband/RTLSDR-Airband/images/rtl_256M_artifacts.png)
 
 Here there are two strong digital transmissions just above 170.2 MHz and a
 couple of their copies on both sides. These are unfiltered aliasing products.
@@ -154,7 +151,7 @@ If you don't need full 2.5 MHz of bandwidth, try reducing sample rate a bit.
 Here is the same chunk of spectrum, but with a rate reduced to 2.4 Msps. No
 more artifacts!
 
-![RTL dongle with 2.4 Msps sampling rate - screenshot with no artifacts](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/rtl_24M.png)
+![RTL dongle with 2.4 Msps sampling rate - screenshot with no artifacts](https://raw.githubusercontent.com/wiki/rtl-airband/RTLSDR-Airband/images/rtl_24M.png)
 
 #### Crosstalk between two very close channels
 

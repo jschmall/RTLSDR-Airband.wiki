@@ -16,11 +16,14 @@ devices:
 ({
   type = "mirisdr";
   index = 0;
-  gain = 6.5;
+# serial = "00000384";
+  gain = 6;
 # correction = 0;
 # mode = "multichannel";
 # sample_rate = 2.56;
+# num_buffers = 10;
   centerfreq = 120.0;
+# tau = 200;
   channels: ( ... );
 });
 ```
@@ -28,12 +31,13 @@ devices:
 ## Explanation of keywords
 
 * `type` (string, required) - indicates the receiver type
-* `index` (integer) - indicates which MiriSDR device this section applies to.
-  This is important when you have more than one MiriSDR device connected at the
-  same time.
-* `gain` (floating point number, required) - the gain value to be set on the
-  device. Use `miri_sdr` tool supplied with libmirisdr-4 to find out the range
-  for your device.
+* One of the following is required, if both are given, `serial` takes priority:
+  * `serial` (string) - serial number of the MiriSDR device. The advantage over
+    `index` is that this number does not change across reboots or when
+    reconnecting dongles in different order.
+  * `index` (integer) - index number of the MiriSDR device.
+* `gain` (int, required) - the gain value to be set on the device. Use `miri_sdr`
+  tool supplied with libmirisdr-4 to find out the range for your device.
 * `correction` (integer, optional) - use this if your dongle has a non-zero
   frequency tuning error, which requires correcting. libmirisdr-4 library
   currently lacks support for configuring correction in ppm. You can pass the
@@ -50,7 +54,12 @@ devices:
   so in practice maximum usable bandwidth is about 7 MHz. This is the frequency
   range in which your channels of interest must fit in order to be received
   in multichannel mode.
+* `num_buffers` (integer, optional) - number of memory buffers to allocate for 
+  USB transfers. The default is 10. If you use more than three dongles
+  simultaneously or you get error messages like "Failed to submit transfer 12!"
+  you may need to lower this value.
 * `centerfreq` ([[frequency|General configuration file structure#specifying-frequency-values]],
   required in multichannel mode) - the center frequency which the dongle shall
   be tuned to. Required in multichannel mode, ignored in scan mode.
-
+* `tau` (int, optional) - Device value, overrides global value if set, can be
+  overridden at per-channel level, see [NFM deemphasis](NFM-deemphasis)

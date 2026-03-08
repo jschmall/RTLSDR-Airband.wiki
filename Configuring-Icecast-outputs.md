@@ -34,6 +34,7 @@ outputs: (
 #   name = "Tower";
 #   description = "This is a Tower feed from my local airport";
 #   genre = "ATC";
+#   send_scan_freq_tags = false;
   }
 );
 ```
@@ -74,7 +75,8 @@ is a syntax error.
   will send to the server to authenticate itself.
 * `password` (string, required) - the password for the above user.
 * `tls` (string, optional) - whether Transport Layer Security shall be used for
-  encryption. Available options are:
+  encryption. NOTE: only supported when supported by version of libshould used
+  at compile time, available options are:
   * `transport` - use TLS in transport mode, aka RFC2818 (no HTTP negotiation,
   just start TLS straight away)
   * `upgrade` - use HTTP/1.1 Upgrade mechanism to initiate TLS, aka RFC2817
@@ -87,6 +89,8 @@ is a syntax error.
 * `description` (string, optional) - the description of the stream. Most
   players don't show this.
 * `genre` (string, optional) - rock, pop, jazz, you know.
+* `send_scan_freq_tags` (bool, optional) - if current channel should be sent in
+  a metadata tag when in scan mode.
 
 Now you may want to read about configuring other output types for your channels:
 

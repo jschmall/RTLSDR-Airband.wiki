@@ -71,10 +71,10 @@ Simple as that.
 To bring the section back to use, just switch `disable` to `false` or delete
 the option altogether.
 
-Channels and outputs can be disabled in the same way. Here is a config with one
-device having two channels. The second channel with frequency 119.6 MHz is
-disabled, so only the first one will work. It has two outputs, but the file
-output  is disabled and only pulse output will be used.
+Channels, outputs, and mixers can be disabled in the same way. Here is a 
+config with one device having two channels. The second channel with frequency 
+119.6 MHz isdisabled, so only the first one will work. It has two outputs, but 
+the file output is disabled and only pulse output will be used.
 
 ```text
 devices:

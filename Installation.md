@@ -114,13 +114,13 @@ brew install pulseaudio
 The recommendation is to checkout the latest version of source on the `main` branch.
 
 ```text
-git clone https://github.com/szpajder/RTLSDR-Airband.git
+git clone https://github.com/rtl-airband/RTLSDR-Airband.git
 cd RTLSDR-Airband
 git checkout main && git pull
 ```
 
 A release artifact is created for each major or minor (not patch) version.  These artifacts
-will not be as up to date as `main` but and can be found here [[https://github.com/szpajder/RTLSDR-Airband/releases]]
+will not be as up to date as `main` but and can be found here [[https://github.com/rtl-airband/RTLSDR-Airband/releases]]
 
 ### Build and install the program
 

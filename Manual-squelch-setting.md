@@ -63,7 +63,7 @@ channels: (
     freqs = ( 126.3, 121.5, 128.225, 131.375 );
     squelch_threshold = -30;
 # or...
-    squelch_threshold = ( -30, -25, 0, -35.5 );
+    squelch_threshold = ( -30, -25, 0, -35 );
     outputs: ( ... );
   },
   ...
@@ -74,7 +74,7 @@ In scan mode, squelch can be configured in four ways:
 
 * `squelch_threshold = -30;` - this sets the squelch threshold to -30 dBFS for
   all scanned frequencies.
-* `squelch_threshold = ( -30, -25, 0, -35.5 );` - this sets the squelch
+* `squelch_threshold = ( -30, -25, 0, -35 );` - this sets the squelch
   threshold separately for each scanned frequency. The order of threshold
   values is the same as the order of frequencies on the `freqs` list (of course
   the length of squelch list shall be no less than the length of freqs). A

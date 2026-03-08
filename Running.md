@@ -43,7 +43,7 @@ describing the problem. Read it, fix the config and try again.
 RTLSDR-Airband will then attempt to open and configure all devices specified in
 the configuration.  If it succeeds, you should see something like this:
 
-![User interface screenshot](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/tui_screenshot.png)
+![User interface screenshot](https://raw.githubusercontent.com/wiki/rtl-airband/RTLSDR-Airband/images/tui_screenshot.png)
 
 These are simple text waterfalls, one per each configured channel. This is an
 example for three devices running in multichannel mode. The meaning of the

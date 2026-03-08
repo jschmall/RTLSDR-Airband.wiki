@@ -4,6 +4,7 @@ least one of the following sample formats:
 * CU8 (complex unsigned 8-bit)
 * CS8 (complex signed 8-bit)
 * CS16 (complex signed 16-bit)
+* CF32 (complex float 32-bit)
 
 RTLSDR-Airband chooses the appropriate format automatically, preferring the
 native format (to avoid costly reconversion) and then 8-bit formats (for lower
@@ -21,7 +22,7 @@ devices:
   type = "soapysdr";
   device_string = "driver=airspy,device_id=0";
 # channel = 0;
-  gain = 25.0;
+# gain = 25.0;
 # gain = "LNA=15,MIX=15,VGA=5";
 # correction = 0.0;
 # antenna = "";
@@ -47,8 +48,9 @@ devices:
 * `channel` (integer, optional) - identifies the physical channel on the device
   which is to be used for reception. Most devices only support channel number
   0, which is the default.
-* `gain` (required) - the gain value to be set on the device. This setting
-  comes in two variants (both shown in the above example):
+* `gain` (optional) - the gain value to be set on the device. If this setting
+  is omitted, automatic gain control (AGC) is enabled on the device. This
+  setting comes in two variants (both shown in the above example):
   * `gain = 25.0` - just do whatever is necessary to set the device gain to the
   given value. Many SDR devices have individual components with separate gain
   knobs. If this is the case, SoapySDR will attempt to distribute the given
@@ -71,10 +73,11 @@ devices:
   to the bandwidth which the device working in multichannel mode will cover. If
   this setting is absent, RTLSDR-Airband checks for sample rates supported by
   the device and chooses the closest value to 2.56 Msps.
-
 * `centerfreq` ([[frequency|General configuration file structure#specifying-frequency-values]],
   required in multichannel mode) - the center frequency which the dongle shall
   be tuned to. Required in multichannel mode, ignored in scan mode.
+* `tau` (int, optional) - Device value, overrides global value if set, can be
+  overridden at per-channel level, see [NFM deemphasis](NFM-deemphasis)
 
 **Note:** RTLSDR-Airband does not check if configured values are actually
 supported by the hardware, assuming that you know what you are doing. This

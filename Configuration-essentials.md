@@ -5,10 +5,11 @@ want - just use `-c <config_path>` command line option to point at it.
 This chapter covers only essential settings to quickly get you to a working
 config. As a starting point, you may use any example config files stored in the
 `config` subdirectory of RTLSDR-Airband's source tree or
-[here](https://github.com/szpajder/RTLSDR-Airband/tree/master/config).
+[here](https://github.com/rtl-airband/RTLSDR-Airband/tree/main/config).
 
 * [[Grammar basics]]
 * [[General configuration file structure]]
+* [[Global Settings]]
 * Configuring devices
   * [[RTLSDR|Configuring RTLSDR devices]]
   * [[MiriSDR|Configuring MiriSDR devices]]

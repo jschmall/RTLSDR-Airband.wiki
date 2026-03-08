@@ -34,7 +34,7 @@ outputs: (
 * `type` (string, required) - type of this output. Put "udp_stream" here.
 * `dest_address` (string, required) - the host name or IP address of the
   destination where RTLSDR-Airband should send the stream.
-* `dest_port` (integer, required) - the UDP destination port.
+* `dest_port` (string or integer, required) - the UDP destination port.
 * `continuous` (boolean, optional) - whether RTLSDR-Airband shall stream the
   audio to the server continuously (true) or pause when the squelch is closed
   (false). The default is false, to make things in line with the defaults for

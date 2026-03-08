@@ -36,6 +36,7 @@ outputs: (
     type = "pulse";
 #   server = "192.168.11.10";
 #   sink = ... /* default sink */
+#   name = "rtl_airband";
 #   stream_name = "Utility channels";
 #   continuous = false;
   }
@@ -70,6 +71,7 @@ is a syntax error.
   PulseAudio library configuration). Refer to [PulseAudio
   documentation](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/ServerStrings/)
   for a full description of server string syntax.
+* `name` (string, optional) - application name for PulseAudio context
 * `sink` (string, optional) - the name of the sink where PulseAudio server
   should route the audio to. If omitted, the server is free to choose the sink
   automatically. This is useful if you have more than one sound card and want

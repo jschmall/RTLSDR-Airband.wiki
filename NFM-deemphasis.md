@@ -16,6 +16,8 @@ by modifying the `tau` configuration option.
 * per device,
 * per channel.
 
+If not set, the default value of `200` microseconds will be used.
+
 Example:
 
 ```text

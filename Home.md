@@ -156,4 +156,4 @@ is designed to run unattended as a background daemon, possibly on a headless
 machine. It can also run in foreground displaying simple textual waterfalls to
 aid in troubleshooting or tuning the configuration.
 
-![User interface screenshot](https://raw.githubusercontent.com/wiki/szpajder/RTLSDR-Airband/images/tui_screenshot.png)
+![User interface screenshot](https://raw.githubusercontent.com/wiki/rtl-airband/RTLSDR-Airband/images/tui_screenshot.png)

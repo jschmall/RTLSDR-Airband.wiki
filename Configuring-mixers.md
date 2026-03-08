@@ -13,7 +13,7 @@ Configuration consists of two steps:
 ## Defining mixers
 
 Mixers are defined in a top-level list named `mixers`. Each mixer is a group of
-settings - just like a device, however  devices are unnamed groups, while
+settings - just like a device, however devices are unnamed groups, while
 mixers are named.
 
 Here is an example of two mixer definitions - `mixer1` and `mixer2`. The first
@@ -22,7 +22,10 @@ Icecast.
 
 ```text
 mixers: {
-  mixer1: {
+  mixer1: { # NOTE: this is the `name` of the mixer
+#   highpass = 100;
+#   lowpass = 2500;
+
     outputs: (
         {
           type = "icecast";
@@ -76,8 +79,8 @@ devices: ({
       {
         type = "mixer";
         name = "mixer1";
-#       balance = 0.0;
-#       ampfactor = 1.0;
+        balance = 0.0;
+        ampfactor = 1.0;
       }
     });
   });
@@ -86,18 +89,23 @@ devices: ({
 
 ## Explanation of keywords
 
-* `name` (string, mandatory) - the name of the mixer to attach the stream to.
-* `balance` (float, optional) - the number in the range between -1.0 and 1.0
-  indicating where the stream is to be put on a stereo plane. -1.0 means full
-  left, 0.0 means centered, 1.0 means full right, 0.5 means halfway between the
-  center and full right.
-* `ampfactor` (float, optional) - amplification factor, ie. the the volume knob
-  for this stream. The default is 1.0, which means default volume (unchanged).
-  Any positive value is allowed. Values between 0.0 and 1.0 cause the stream to
-  be attenuated, while values above 1.0 cause it to be amplified. You can use
-  this feature to equalize the volume of component streams, so that the mixed
-  stream is more balanced and pleasing to the ear. Or you can reduce the volume
-  of a less interesting stream.
+* The following are set in the mixer definition:
+  * `name` (string, mandatory) - the name of the mixer
+  * `highpass` (int, optional) - See [[Audio filters in MP3 outputs]]
+  * `lowpass` (int, optional) - See [[Audio filters in MP3 outputs]]
+  * 
+
+* The following are set in the output of type `mixer`:
+  * `name` (string, mandatory) - the name of the mixer to attach the stream to.
+  * `balance` (float, optional) - the number in the range between -1.0 and 1.0
+    indicating where the stream is to be put on a stereo plane. -1.0 means full
+    left, 0.0 means centered, 1.0 means full right, 0.5 means halfway between the
+    center and full right.
+  * `ampfactor` (float, optional) - amplification factor, ie. the the volume knob
+    for this stream. Any positive value is allowed, values between 0.0 and 1.0
+    cause the stream to be attenuated (quieter), while values above 1.0 cause it
+    to be amplified (louder). You can use this feature to change the volume of 
+    all outputs from this channel.
 
 ***
 **Note:** Defining mixer outputs for mixers is not allowed.
