@@ -101,4 +101,4 @@ Now you may want to read about configuring other output types for your channels:
 
 or jump straight to:
 
-* [[Running|Running the program]]
+* [[Running]]

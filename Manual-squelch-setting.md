@@ -91,7 +91,7 @@ In scan mode, squelch can be configured in four ways:
 
 When working in multichannel mode, first set the `squelch_threshold` to some
 low value, for example -80. This should cause the squelch to be always open.
-[[Run the program in the foreground|Running the program#running-in-foreground]]
+[[Run the program in the foreground|Running#running-in-foreground]]
 and observe signal level in the textual waterfall of that channel. Then guess
 the value which will work for your case (of course it should be lower than the
 typical signal level in the channel) and put it in the config file.

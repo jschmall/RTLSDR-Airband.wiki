@@ -35,7 +35,7 @@ mode (in order not to clutter the textual waterfalls) and in background mode
 terminates, but no error message appears on the screen, it means that your
 config has been parsed successfully but there was an error at a later stage
 (like when the SDR device was about to be initialized). So to put it short:
-**read the logs** (see [[here|Running the program#logging]] for more info on
+**read the logs** (see [[here|Running#logging]] for more info on
 where they go). Or rerun the program by hand with `-e` option to force logging
 to standard error.
 

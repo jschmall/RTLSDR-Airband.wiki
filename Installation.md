@@ -245,7 +245,7 @@ so head on to [[Configuration essentials]].
 ## Docker
 
 As of v5.0.x docker containers are built for every Pull Request and merge to `main`.  Pre-built
-containers are published to GitHub Packages [here](https://github.com/charlie-foxtrot/RTLSDR-Airband/pkgs/container/rtlsdr-airband) and are available for the following architectures:
+containers are published to GitHub Packages [here](https://github.com/rtl-airband/RTLSDR-Airband/pkgs/container/rtlsdr-airband) and are available for the following architectures:
 
 * linux/386
 * linux/amd64

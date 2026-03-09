@@ -17,4 +17,4 @@ stats_filepath = "/var/tmp/rtl_airband_stats.txt";
 
 The file is updated (rewritten) every 15 seconds. The format is meant to be
 ingested by Prometheus and is described
-[here](https://github.com/prometheus/docs/blob/master/content/docs/instrumenting/exposition_formats.md).
+[here](https://github.com/prometheus/docs/blob/main/docs/instrumenting/exposition_formats.md).

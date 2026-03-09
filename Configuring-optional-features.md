@@ -1,7 +1,7 @@
 This chapter covers non-essential features of the RTLSDR-Airband. If you are
 just starting with your first configuration file, you may skip this chapter for
 now - just read [[Configuration essentials]] and then jump straight to
-[[Running the program]]. Once you'll get a grip on how the program works, come
+[[Running]]. Once you'll get a grip on how the program works, come
 back here to read about some nice features you may find useful.
   
 * [[Disabling configuration sections]]
