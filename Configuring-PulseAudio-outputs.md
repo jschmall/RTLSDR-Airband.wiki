@@ -19,7 +19,7 @@ after RTLSDR-Airband connects to the server and starts streaming.
 ## Prerequisities
 
 * You need to enable PulseAudio output support when building RTLSDR-Airband.
-  Refer to [[PulseAudio output support|Compilation#pulseaudio-output-support]]
+  Refer to [[PulseAudio output support|Installation#pulseaudio-output-support]]
   for instructions.
 * You need a PulseAudio server running on a machine which will play the sound.
   Refer to [[Configuring PulseAudio server]] for more information.
@@ -95,4 +95,4 @@ Now you may want to read about configuring other output types for your channels:
 
 or jump straight to:
 
-* [[Running|Running the program]]
+* [[Running]]

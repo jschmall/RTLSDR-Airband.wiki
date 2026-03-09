@@ -7,6 +7,7 @@
 * [[Configuration essentials]]
   * [[Grammar basics]]
   * [[General configuration file structure]]
+  * [[Global Settings|Configuring-Global-settings]]
   * Configuring devices
     * [[RTLSDR|Configuring RTLSDR devices]]
     * [[MiriSDR|Configuring MiriSDR devices]]

@@ -97,4 +97,4 @@ channels:
 
 or jump straight to:
 
-* [[Running|Running the program]]
+* [[Running]]

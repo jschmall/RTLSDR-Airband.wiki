@@ -9,7 +9,7 @@ config. As a starting point, you may use any example config files stored in the
 
 * [[Grammar basics]]
 * [[General configuration file structure]]
-* [[Global Settings]]
+* [[Global Settings|Configuring-Global-settings]]
 * Configuring devices
   * [[RTLSDR|Configuring RTLSDR devices]]
   * [[MiriSDR|Configuring MiriSDR devices]]
