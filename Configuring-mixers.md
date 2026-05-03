@@ -23,6 +23,7 @@ Icecast.
 ```text
 mixers: {
   mixer1: { # NOTE: this is the `name` of the mixer
+#   disabled = false;
 #   highpass = 100;
 #   lowpass = 2500;
 
@@ -91,9 +92,9 @@ devices: ({
 
 * The following are set in the mixer definition:
   * `name` (string, mandatory) - the name of the mixer
+  * `disable` (bool, optional) - See [[Disabling configuration sections]]
   * `highpass` (int, optional) - See [[Audio filters in MP3 outputs]]
   * `lowpass` (int, optional) - See [[Audio filters in MP3 outputs]]
-  * 
 
 * The following are set in the output of type `mixer`:
   * `name` (string, mandatory) - the name of the mixer to attach the stream to.

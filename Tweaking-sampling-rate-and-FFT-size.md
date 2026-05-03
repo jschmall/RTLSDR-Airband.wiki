@@ -43,7 +43,7 @@ for details.
 
 ## Configuring FFT size
 
-As mentioned in the [[Overview|Overview#optimized for high performance]],
+As mentioned in the [[Overview|Home#optimized-for-high-performance]],
 RTLSDR-Airband uses Fast Fourier Transform to split the wideband input signal
 into multiple narrowband channels of equal bandwidth. As the program picks a
 single FFT bin for each channel, FFT size equals the number of narrowband

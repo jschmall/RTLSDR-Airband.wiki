@@ -21,7 +21,7 @@ Using multiple_demod_threads not supported with BCM VideoCore for FFT.
 ```
 
 You have to recompile the program with `PLATFORM=armv7-generic` to make use
-this feature. See [[Compilation]] section for details.
+this feature. See [[Installation]] for details.
 
 ## Using multiple threads for output
 

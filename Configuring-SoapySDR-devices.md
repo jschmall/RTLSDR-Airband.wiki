@@ -29,6 +29,7 @@ devices:
 # mode = "multichannel";
 # sample_rate = 2.56;
   centerfreq = 120.0;
+# tau = 200;
   channels: ( ... );
 });
 ```

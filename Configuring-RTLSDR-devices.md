@@ -15,6 +15,7 @@ devices:
 # sample_rate = 2.56;
 # buffers = 10;
   centerfreq = 120.0;
+# tau = 200;
   channels: ( ... );
 });
 ```

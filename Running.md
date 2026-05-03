@@ -244,7 +244,7 @@ The docker container will need access to the USB bus, a config file mounted to `
 and optionally network access (for outgoing audio streams) and/or cross mounted directories for
 recordings.  The following example command if run from the repo's root directly will run a
 rtl_airband with a sample config that will use the first rtl-sdr device to record the seven
-(NOAA Weather Radio Stations)[https://www.weather.gov/nwr/] to directory new local directory
+[NOAA Weather Radio Stations](https://www.weather.gov/nwr/) to directory new local directory
 `recordings/`.
 
 ```text
