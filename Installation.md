@@ -109,6 +109,14 @@ or
 brew install pulseaudio
 ```
 
+##### Profiling support
+
+When compiling with `-DPROFILING=ON`:
+
+```text
+sudo apt-get install google-perftools libgoogle-perftools-dev
+```
+
 ### Get the code
 
 The recommendation is to checkout the latest version of source on the `main` branch.
@@ -210,7 +218,8 @@ Here is a full list of options:
   are detected (default: on).
 * `-DPULSEAUDIO=OFF` - disables PulseAudio support (default: on)
 * `-DPROFILING=ON` - enable profiling support with Google Perftools (default:
-  off)
+  off). Requires `google-perftools` and `libgoogle-perftools-dev` to be
+  installed.
 * `-DBUILD_UNITTESTS` - build unit tests
 * `-DDEBUG_SQUELCH` - generate output files with squelch debugging info
 
