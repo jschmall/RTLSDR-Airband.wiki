@@ -14,9 +14,7 @@ regardless of used hardware platform:
 * LAME MP3 encoding library
 * libshout library
 * libconfig library
-* One of:
-  * Broadcom VideoCore GPU development headers
-  * FFTW library
+* FFTW library (not required when building with Broadcom VideoCore GPU support, which uses a bundled in-tree FFT library)
 
 #### `apt` Commands
 
@@ -24,20 +22,10 @@ To install these dependencies on an `apt`-based Linux distribution (Debian,
 Raspbian, Ubuntu, etc), execute the following _**(NOTE: single quotes around libconfig++-dev so it isn't treated as a regular expression)**_:
 
 ```text
-sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev 'libconfig++-dev'
+sudo apt-get install build-essential cmake pkg-config libmp3lame-dev libshout3-dev 'libconfig++-dev' libfftw3-dev
 ```
 
-When compiling support for the Broadcom VideoCore GPU the following development headers and libraries:
-
-```text
-sudo apt-get install libraspberrypi-dev
-```
-
-Otherwise the FFTW library is required:
-
-```text
-sudo apt-get install libfftw3-dev
-```
+When building with Broadcom VideoCore GPU support (`-DBCM_VC=ON`) the FFTW library is not required and no additional packages need to be installed (board revision is queried via the kernel mailbox interface; the previously required `libraspberrypi-dev` is no longer needed).
 
 #### Mac with Homebrew
 
