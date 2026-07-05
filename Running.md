@@ -248,5 +248,5 @@ rtl_airband with a sample config that will use the first rtl-sdr device to recor
 `recordings/`.
 
 ```text
-docker run -it --rm --device=/dev/bus/usb --network=host -v ./config/noaa.conf:/app/rtl_airband.conf -v ./recordings/:/recordings/ ghcr.io/charlie-foxtrot/rtlsdr-airband:latest
+docker run -it --rm --device=/dev/bus/usb --network=host -v ./config/noaa.conf:/app/rtl_airband.conf -v ./recordings/:/recordings/ ghcr.io/rtl-airband/rtlsdr-airband:latest
 ```

@@ -257,5 +257,5 @@ not be as performant as a `native` build.
 To pull the latest docker container run:
 
 ```text
-docker pull ghcr.io/charlie-foxtrot/rtlsdr-airband:latest
+docker pull ghcr.io/rtl-airband/rtlsdr-airband:latest
 ```
