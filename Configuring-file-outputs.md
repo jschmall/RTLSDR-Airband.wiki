@@ -66,6 +66,24 @@ is a syntax error.
   output files will be placed in dated subdirectories with the format 
   `<directory>/YYYY/MM/DD`
 
+## Fork-only options (require `split_on_transmission = true`)
+
+**Note:** the options below are not present in upstream RTLSDR-Airband. They are
+carried on top of upstream in this fork.
+
+* `min_rx_seconds` (float, optional) - if set, a completed transmission shorter
+  than this many seconds is discarded (the temp file is deleted, not renamed
+  into place) instead of being kept. Neither `post_write_script` nor
+  `rdio_scanner` (below) runs for a discarded transmission. The default is 0,
+  which keeps every transmission regardless of length.
+* `post_write_script` (string, optional) - path to a script to run after each
+  completed transmission file is written. It is invoked as
+  `sh <post_write_script> <file_path>`, forked off so it does not block the
+  output thread.
+* `rdio_scanner` (group, optional) - uploads each completed transmission file
+  to a [rdio-scanner](https://github.com/chuot/rdio-scanner) instance over its
+  HTTP API. See [[Configuring rdio-scanner uploads]] for the full option list.
+
 ## Marking of recording interruptions
 
 When `append` option is set to true and RTLSDR-Airband is about to continue
@@ -94,6 +112,7 @@ channels:
 * [[PulseAudio|Configuring PulseAudio outputs]]
 * [[UDP audio stream|Configuring UDP outputs]]
 * [[Raw I/Q file|Configuring rawfile outputs]]
+* [[rdio-scanner uploads (fork)|Configuring rdio-scanner uploads]]
 
 or jump straight to:
 
