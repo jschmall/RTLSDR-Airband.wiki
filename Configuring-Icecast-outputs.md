@@ -35,6 +35,7 @@ outputs: (
 #   description = "This is a Tower feed from my local airport";
 #   genre = "ATC";
 #   send_scan_freq_tags = false;
+#   send_tx_tags = false;
   }
 );
 ```
@@ -91,6 +92,11 @@ is a syntax error.
 * `genre` (string, optional) - rock, pop, jazz, you know.
 * `send_scan_freq_tags` (bool, optional) - if current channel should be sent in
   a metadata tag when in scan mode.
+* `send_tx_tags` (bool, optional, **fork-only**) - if the channel's (or, for a
+  mixer, whichever source channel is currently transmitting) label should be sent
+  as a metadata tag when a transmission starts, cleared when it ends. Has no
+  effect in scan mode - use `send_scan_freq_tags` there instead. See
+  [[Icecast metadata updates for multichannel mode and mixers]].
 
 Now you may want to read about configuring other output types for your channels:
 

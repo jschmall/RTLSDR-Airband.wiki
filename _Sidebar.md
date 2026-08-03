@@ -32,6 +32,7 @@
   * [[Notch filter]]
   * [[Limiting channel bandwidth]]
   * [[Icecast metadata updates in scan mode]]
+  * [[Icecast tx tags (fork)|Icecast metadata updates for multichannel mode and mixers]]
   * [[Logging activity of scanned frequencies]]
   * [[Channel usage statistics]]
   * [[Tweaking sampling rate and FFT size]]
