@@ -25,6 +25,8 @@ outputs: (
     dest_address = "udp-server.example.com";
     dest_port = 1234;
 #   continuous = false;
+#   bit_depth = 32;
+#   sample_rate = 16000;
   }
 );
 ```
@@ -42,6 +44,21 @@ outputs: (
   that the stream stops and restarts frequently (for example, audio players
   might get stuck at buffering state pretty often). In most cases it is
   therefore desirable to flip this setting to `true`.
+* `bit_depth` (integer, optional, **fork-only**) - overrides the sample
+  format described above. `32` (the default) is unchanged 32-bit float;
+  `16` sends signed 16-bit little-endian PCM; `8` sends signed 8-bit PCM.
+  Each sample is clamped to `[-1.0, 1.0]` before conversion, so an AGC
+  overshoot clips cleanly instead of wrapping to a wrong value. Useful for
+  matching what a downstream consumer like
+  [trunk-recorder](https://github.com/robotastic/trunk-recorder)'s UDP
+  audio plugin expects.
+* `sample_rate` (integer, optional, **fork-only**) - resamples the stream
+  to this rate (in Hz) before sending, instead of the build's internal
+  rate described above. Plain linear interpolation - correct and adequate
+  for narrowband voice, not broadcast-quality resampling. For a stereo
+  stream, left and right are resampled independently before interleaving.
+  Leaving this unset (or setting it equal to the build's own rate) sends
+  the stream unresampled, same as without this option.
 
 ## How to receive
 
@@ -60,6 +77,12 @@ to `rate=8000`.
 
 If the UDP output has been applied to a stereo mixer (ie. when `balance` option
 is in use), change `channels=1` to `channels=2`.
+
+If you've set `bit_depth`/`sample_rate` (fork-only, see above), adjust the
+receiving pipeline to match - eg. drop `csdr convert_f_s16` entirely and set
+`samplesize=2` if `bit_depth = 16;`, since the stream is already 16-bit
+integers by the time it arrives; set `rate=` to whatever `sample_rate` you
+configured instead of 8000/16000.
 
 Now you may want to read about configuring other output types for your
 channels:

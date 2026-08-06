@@ -167,6 +167,49 @@ running in foreground, they will be printed to the terminal screen. In
 background mode there is no terminal available, so the logs will be lost and in
 case of any problem you will have no way of figuring out what's wrong.
 
+**Fork-only:** add `-j` to switch every log line to a single-line JSON object
+instead of the plain text shown above, regardless of whether it's going to
+syslog or standard error - useful when you're feeding several instances' logs
+into a central pipeline (Loki, ELK, journald with structured queries, and
+similar). Each line looks like:
+
+```json
+{"timestamp":"2026-01-18T17:48:41.123Z","level":"info","pid":12407,"message":"RTLSDR-Airband version v5.3.0 starting"}
+```
+
+`timestamp` is UTC with millisecond precision; `level` is the log priority as
+a lowercase word (`emerg`, `alert`, `crit`, `error`, `warning`, `notice`,
+`info`, `debug`); `message` is the same content the plain-text format would
+have shown, properly escaped. Plain text remains the default - `-j` is
+opt-in. Not present in upstream RTLSDR-Airband.
+
+## Reloading Configuration with SIGHUP
+
+**This is a fork-only feature** (merged to this fork's `main`, not present
+in upstream RTLSDR-Airband). Sending `SIGHUP` runs RTLSDR-Airband through
+the exact same clean shutdown sequence a normal exit (`SIGTERM`/`SIGINT`)
+would use - every device, channel, and thread is torn down identically -
+but instead of the process exiting for good, it replaces itself with a
+fresh copy under the *same PID*, which re-reads the same config file from
+disk:
+
+```text
+kill -HUP $(pidof rtl_airband)
+```
+
+This is a re-exec, not a true in-process hot reload - audio outputs still
+drop momentarily during the swap, same as a normal restart would cause. If
+you want to change config values on a running instance *without* dropping
+the feed, see [[Live reconfiguration via control socket]] instead - SIGHUP
+is the blunter, always-works fallback for changes live reconfiguration
+can't apply.
+
+This only works cleanly for a foreground invocation (`-F` - see the
+"Expert note" under [[Starting at Boot|Running#starting-at-boot]] for why
+that's the recommended way to run this under systemd anyway). A
+self-daemonizing invocation (no `-F`) would double-fork on every `SIGHUP`,
+which breaks PID-file-based process tracking.
+
 ## Starting at Boot
 
 If you wish to start the program automatically at boot, you can use example

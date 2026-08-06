@@ -1,9 +1,9 @@
-**This is a fork-only feature** (branch `rdio_api`, not yet merged to this fork's
-`main` and not present in upstream RTLSDR-Airband). It automatically uploads
-each completed transmission recording to a
-[rdio-scanner](https://github.com/chuot/rdio-scanner) instance via its
-`/api/call-upload` HTTP endpoint — no external script or CSV lookup required.
-System and talkgroup metadata are declared directly in the channel config.
+**This is a fork-only feature** (merged to this fork's `main`, not present in
+upstream RTLSDR-Airband). It automatically uploads each completed transmission
+recording to a [rdio-scanner](https://github.com/chuot/rdio-scanner) instance
+via its `/api/call-upload` HTTP endpoint — no external script or CSV lookup
+required. System and talkgroup metadata are declared directly in the channel
+config.
 
 It replaces an earlier version of this fork that used [[post_write_script|Configuring file outputs]]
 plus an external CSV mapping `(agency, channel)` directory names to rdio-scanner
@@ -73,10 +73,12 @@ All of these live inside the `rdio_scanner` group, nested inside a `file` output
   been uploaded successfully. Default false. **A failed upload never deletes
   the file**, even with this set to true — it stays on disk for a manual retry.
 * `timeout_ms` (integer, optional) - per-attempt connect + transfer timeout in
-  milliseconds. Default 5000.
+  milliseconds. Default 5000. Must be greater than 0 - libcurl treats 0 as "no
+  timeout", which risks an upload hanging indefinitely, so this is rejected at
+  config parse time.
 * `max_retries` (integer, optional) - number of retries after the first failed
   attempt, with linear backoff between attempts (1s, 2s, ...). Default 2 (3
-  attempts total).
+  attempts total). Must not be negative.
 
 If `server`, `port`, `api_key`, or `talkgroup_id` is missing, RTLSDR-Airband
 refuses to start and reports the error at startup, the same as other required
@@ -85,12 +87,24 @@ output fields.
 ## How uploads are sent
 
 Every channel with an `rdio_scanner` block shares a single background worker
-thread and a bounded upload queue (64 entries), started once for the whole
-process. This keeps a slow or unreachable rdio-scanner instance from blocking
-the output thread that's writing MP3s: if the queue fills up, the oldest
-queued upload is dropped (and logged) rather than the pipeline stalling. If no
-channel in the whole config uses `rdio_scanner`, the worker thread is never
-started.
+thread and a bounded upload queue, started once for the whole process. This
+keeps a slow or unreachable rdio-scanner instance from blocking the output
+thread that's writing MP3s: if the queue fills up, the oldest queued upload
+is dropped (and logged) rather than the pipeline stalling. If no channel in
+the whole config uses `rdio_scanner`, the worker thread is never started.
+
+The queue holds 64 entries by default. Override it with the global
+`rdio_scanner_queue_depth` option if your deployment needs more headroom (a
+large fleet uploading to a temporarily slow rdio-scanner instance, for
+example):
+
+```text
+rdio_scanner_queue_depth = 128;
+```
+
+Dropped uploads and uploads that exhausted their retries are counted by the
+`rdio_scanner_queue_drop_count` / `rdio_scanner_upload_failure_count`
+metrics - see [[Channel usage statistics]].
 
 `min_rx_seconds` ([[Configuring file outputs]]) is evaluated before either
 `post_write_script` or `rdio_scanner` — a transmission shorter than that
@@ -100,9 +114,10 @@ rdio-scanner.
 
 ## Status and known gaps
 
-* This has been validated manually end-to-end against a mock HTTP server.
-  There is no automated system test with a fake `/api/call-upload` fixture
-  yet — that's a documented follow-up.
+* Covered end-to-end by an automated system test
+  (`system_tests/tests/test_rdio_scanner_output.py`) against a fake
+  `/api/call-upload` HTTP fixture, in addition to manual validation against a
+  real rdio-scanner instance.
 * `mode = "scan"` channels are not supported (see Requirements above).
 * Field-mapping logic (`rdio_scanner_build_fields()` in `src/rdio_scanner.cpp`)
   is covered by unit tests in `src/test_rdio_scanner.cpp`.
@@ -111,6 +126,7 @@ Now you may want to read about:
 
 * [[Audio file|Configuring file outputs]]
 * [[Multichannel mode|Configuring channels for multichannel mode]]
+* [[Live reconfiguration via control socket]]
 
 or jump straight to:
 

@@ -38,6 +38,7 @@
   * [[Tweaking sampling rate and FFT size]]
   * [[Mixers|Configuring mixers]]
   * [[Multithreaded operation]]
+* [[Live reconfiguration (fork)|Live reconfiguration via control socket]]
 * [[Running]]
   * [[Privileges|Running#privileges]]
   * [[Running in Foreground|Running#running-in-foreground]]
