@@ -75,8 +75,8 @@ is a syntax error.
   will send to the server to authenticate itself.
 * `password` (string, required) - the password for the above user.
 * `tls` (string, optional) - whether Transport Layer Security shall be used for
-  encryption. NOTE: only supported when supported by version of libshould used
-  at compile time, available options are:
+  encryption. NOTE: requires RTLSDR-Airband to be built against a version of
+  libshout with TLS support.  Available options are:
   * `transport` - use TLS in transport mode, aka RFC2818 (no HTTP negotiation,
   just start TLS straight away)
   * `upgrade` - use HTTP/1.1 Upgrade mechanism to initiate TLS, aka RFC2817

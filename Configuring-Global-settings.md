@@ -15,6 +15,9 @@ their default values shown:
 # log_scan_activity = false;
 # shout_metadata_delay = 3;
 # tau = 200;
+# split_min_file_time = 1.0;
+# split_max_file_time = 3600;
+# split_max_idle_time = 0.5;
 
 devices: ( ... );
 mixers: { ... };    # optional
@@ -31,6 +34,11 @@ mixers: { ... };    # optional
 * `log_scan_activity` (boolean, optional) - See [Logging activity of scanned frequencies](Logging-activity-of-scanned-frequencies).
 * `shout_metadata_delay` (int, optional) - Number of seconds before first metadata tag, valid range 0-32 inclusive.
 * `tau` (int, optional) - Global value, can be overridden at a per-device and per-channel level, see [NFM deemphasis](NFM-deemphasis)
+* `split_min_file_time` (number, optional) - Global default for `file` and `rawfile` outputs using `split_on_transmission`. Can be overridden per output. See [Tuning split_on_transmission](Configuring-file-outputs#tuning-split_on_transmission).
+* `split_max_file_time` (number, optional) - As above.
+* `split_max_idle_time` (number, optional) - As above.
+
+The three global split file times are checked when the config is loaded, even if no output uses `split_on_transmission`: `split_min_file_time` must be at least 1.0, `split_max_file_time` must be greater than `split_min_file_time`, and `split_max_idle_time` must be greater than 0.
 
 
 For configuring `devices` see:

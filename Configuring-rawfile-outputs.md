@@ -21,6 +21,9 @@ outputs: (
 #   continuous = false;
 #   append = true;
 #   dated_subdirectories = true;
+#   split_min_file_time = 1.0;
+#   split_max_file_time = 3600;
+#   split_max_idle_time = 0.5;
   }
 );
 ```
@@ -68,6 +71,26 @@ is a syntax error.
 * `dated_subdirectories` (boolean, optional) - if set to true (default is false),
   output files will be placed in dated subdirectories with the format 
   `<directory>/YYYY/MM/DD`
+* `split_min_file_time` (number, optional) - with `split_on_transmission`
+  enabled, the minimum time in seconds a file stays open before it can be
+  closed on idle. Must be at least 1.0, since file names carry a timestamp with
+  1-second resolution. Overrides the global setting of the same name. The
+  default is 1.0. See [Tuning split_on_transmission](Configuring-file-outputs#tuning-split_on_transmission).
+* `split_max_file_time` (number, optional) - with `split_on_transmission`
+  enabled, the maximum time in seconds a file stays open. A file is closed when
+  it reaches this length, even if the transmission is still going. Must be
+  greater than `split_min_file_time`. Overrides the global setting of the same
+  name. The default is 3600 (one hour).
+* `split_max_idle_time` (number, optional) - with `split_on_transmission`
+  enabled, how long in seconds no audio may be written before the file is
+  closed and the next transmission goes into a new file. Must be greater
+  than 0. Overrides the global setting of the same name. The default is 0.5.
+
+## Tuning split_on_transmission
+
+`split_min_file_time`, `split_max_file_time` and `split_max_idle_time` work the
+same way as for audio file outputs. See
+[Tuning split_on_transmission](Configuring-file-outputs#tuning-split_on_transmission).
 
 ## Format of recorded data
 
