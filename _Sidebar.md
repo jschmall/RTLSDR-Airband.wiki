@@ -21,6 +21,7 @@
     * [[UDP audio stream|Configuring UDP outputs]]
     * [[Audio file|Configuring file outputs]]
     * [[Raw I/Q file|Configuring rawfile outputs]]
+    * [[Splitting by transmission|Splitting recordings by transmission]]
 * [[Configuring optional features]]
   * [[Disabling configuration sections]]
   * [[Changing PID file location]]
