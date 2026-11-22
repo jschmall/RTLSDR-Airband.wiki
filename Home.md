@@ -10,6 +10,40 @@ thanks to [SoapySDR vendor-neutral SDR
 library](https://github.com/pothosware/SoapySDR), other radios are now
 supported as well.
 
+## This fork
+
+This is the wiki of [jschmall/RTLSDR-Airband](https://github.com/jschmall/RTLSDR-Airband),
+a fork of [rtl-airband/RTLSDR-Airband](https://github.com/rtl-airband/RTLSDR-Airband)
+that tracks upstream and adds the features below. Pages and options marked
+"fork" or "fork-only" don't exist in upstream builds.
+
+* [[Live reconfiguration via control socket]] - change tuning, gain and
+  channels on a running instance without a restart.
+* [[Device health status]] - clipping headroom and per-channel frequency
+  error, from the control socket's `status` command and the stats file.
+* [[Automatic PPM correction]] - keeps an RTL-SDR dongle's `correction` tuned
+  as it drifts.
+* [[Cross-instance mixer input]] - a mixer that takes audio from a channel in
+  another instance on the same machine.
+* [[rdio-scanner uploads|Configuring rdio-scanner uploads]] - send recorded
+  transmissions straight to an rdio-scanner server.
+* [[Icecast tx tags|Icecast metadata updates for multichannel mode and mixers]]
+  (`send_tx_tags`) - an on-air label on Icecast streams for ordinary channels
+  and mixers.
+* `post_write_script` and `min_rx_seconds` on
+  [[file outputs|Configuring file outputs]].
+* [[UDP outputs|Configuring UDP outputs]] with a chosen bit depth and sample
+  rate.
+* [[Channel usage statistics]] with many more counters, served over HTTP if
+  you want.
+* RTL-SDR USB transfers sized to the sample rate (`buffer_size`), and the
+  tuner's `bandwidth`. See [[Configuring RTLSDR devices]].
+* JSON log lines (`-j`) and reloading with SIGHUP. See [[Running]].
+
+Fork and upstream releases use the same version numbers, and some tags name
+different code in each. `rtl_airband -v` tells them apart: see
+[[Running#checking-which-build-you-are-running]].
+
 ## Supported Platforms
 
 * GNU/Linux
