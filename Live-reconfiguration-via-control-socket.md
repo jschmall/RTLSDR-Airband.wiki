@@ -67,8 +67,7 @@ through.
 Editing the config file and running `reload_diff` picks up:
 
 * **Center frequency** - only for a device tuned to a fixed frequency with
-  several channels riding on it (see [[Multichannel mode|Configuring
-  channels for multichannel mode]]). Scan-mode devices retune themselves
+  several channels riding on it (see [[Multichannel mode|Configuring channels for multichannel mode]]). Scan-mode devices retune themselves
   constantly as part of normal operation and don't participate in this.
 * **Gain**
 * **Tuner bandwidth** (RTL-SDR devices only - the driver has no such

@@ -4,8 +4,7 @@ not present in upstream RTLSDR-Airband).
 To set up an SDR well you need to know two things: how close its input is to
 clipping (is the gain too high?), and how far off-frequency its oscillator is
 (is `correction` right?). This fork measures both while the program runs and
-reports them through the [[control socket|Live reconfiguration via control
-socket]] and the [[stats file|Channel usage statistics]].
+reports them through the [[control socket|Live reconfiguration via control socket]] and the [[stats file|Channel usage statistics]].
 
 ## The `status` command
 
