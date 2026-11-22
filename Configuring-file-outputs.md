@@ -18,6 +18,11 @@ outputs: (
 #   include_freq = false;
 #   append = true;
 #   dated_subdirectories = true;
+#   split_min_file_time = 1.0;
+#   split_max_file_time = 3600;
+#   split_max_idle_time = 0.5;
+#   split_include_transmission_start = false;
+#   split_tx_drop_shorter_than = 0;
   }
 );
 ```
@@ -51,9 +56,10 @@ is a syntax error.
 * `continuous` (boolean, optional) - whether RTLSDR-Airband shall record the
   audio continuously (true) or skip silence periods when squelch is closed
   (false). The default is false.
-* `split_on_transmission` (boolean, optional) - if enabled, it caused a new
+* `split_on_transmission` (boolean, optional) - if enabled, it causes a new
   file to be created for every transmission heard on the channel. The default
-  is false. If enabled, then `continuous` option must be disabled.
+  is false. If enabled, then `continuous` option must be disabled. See
+  [Splitting recordings by transmission](Splitting-recordings-by-transmission).
 * `include_freq` (boolean, optional) - if enabled, it causes the current
   channel frequency to be appended to the filename. This is especially useful
   when operating in scan mode with `split_on_transmission` feature enabled, as
@@ -65,6 +71,11 @@ is a syntax error.
 * `dated_subdirectories` (boolean, optional) - if set to true (default is false),
   output files will be placed in dated subdirectories with the format 
   `<directory>/YYYY/MM/DD`
+* `split_min_file_time` (number, optional) - with `split_on_transmission` enabled, the minimum time in seconds a file stays open before it can be closed on idle. At least 1.0. Default 1.0. Overrides the global setting of the same name. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#when-files-are-closed).
+* `split_max_file_time` (number, optional) - with `split_on_transmission` enabled, the maximum time in seconds a file stays open, even if the transmission is still going. Greater than `split_min_file_time`. Default 3600. Overrides the global setting of the same name. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#when-files-are-closed).
+* `split_max_idle_time` (number, optional) - with `split_on_transmission` enabled, how long in seconds no audio may be written before the file is closed. Greater than 0. Default 0.5. Overrides the global setting of the same name. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#when-files-are-closed).
+* `split_include_transmission_start` (boolean, optional) - with `split_on_transmission` enabled, every file of a transmission cut by `split_max_file_time` also carries the transmission start time in its name. Default false. Overrides the global setting of the same name. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#naming-the-parts-of-a-split-transmission).
+* `split_tx_drop_shorter_than` (number, optional) - with `split_on_transmission` enabled, a transmission shorter than this many seconds is deleted instead of saved. At least 0 and less than `split_max_file_time`. Default 0 (disabled). Overrides the global setting of the same name. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#dropping-short-transmissions).
 
 ## Fork-only options (require `split_on_transmission = true`)
 

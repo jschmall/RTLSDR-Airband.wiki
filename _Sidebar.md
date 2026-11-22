@@ -21,6 +21,7 @@
     * [[UDP audio stream|Configuring UDP outputs]]
     * [[Audio file|Configuring file outputs]]
     * [[Raw I/Q file|Configuring rawfile outputs]]
+    * [[Splitting by transmission|Splitting recordings by transmission]]
     * [[rdio-scanner uploads (fork)|Configuring rdio-scanner uploads]]
 * [[Configuring optional features]]
   * [[Disabling configuration sections]]

@@ -35,6 +35,14 @@ To install these dependencies on a Mac running homebrew, execute:
 brew install pkg-config lame libshout libconfig fftw
 ```
 
+#### Alpine (apk)
+
+To install the mandatory dependencies on Alpine Linux (`build-base` provides GCC and make):
+
+```text
+apk add build-base cmake pkgconf lame-dev libshout-dev libconfig-dev fftw-dev
+```
+
 ### Optional dependencies
 
 You don't need all of these. Install only what's needed for the hardware you
@@ -60,6 +68,12 @@ or on a Mac running homebrew:
 brew install librtlsdr
 ```
 
+or on Alpine:
+
+```text
+apk add librtlsdr-dev libusb-dev
+```
+
 ##### Mirics DVB-T dongles
 
 These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If
@@ -81,6 +95,15 @@ You need [SoapySDR](https://github.com/pothosware/SoapySDR) and a Soapy plugin
 (driver) for your SDR. To install these, follow the instructions in [SoapySDR
 wiki](https://github.com/pothosware/SoapySDR/wiki).
 
+On Alpine, install SoapySDR with:
+
+```text
+apk add soapy-sdr-dev
+```
+
+The per-device Soapy driver modules (e.g. airspy) are not packaged on Alpine and must be
+built from source against SoapySDR.
+
 #### Other optional features
 
 ##### PulseAudio output support
@@ -95,6 +118,12 @@ or
 
 ```text
 brew install pulseaudio
+```
+
+or on Alpine:
+
+```text
+apk add pulseaudio-dev
 ```
 
 ##### Profiling support
@@ -128,6 +157,11 @@ mkdir build
 cd build
 cmake ../
 ```
+
+**Note (CMake 4+):** CMake 4.0 removed support for projects that declare a
+`cmake_minimum_required` below 3.5, add `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`
+to the `cmake` command or `export CMAKE_POLICY_VERSION_MINIMUM=3.5` before
+building to workaround as needed.
 
 CMake attempts to find all required libraries and SDR drivers. If a mandatory
 dependency is not installed, it will throw out an error. Missing optional
@@ -253,6 +287,10 @@ containers are published to GitHub Packages [here](https://github.com/rtl-airban
 NOTE: Container builds use the `generic` build platform to avoid hardware-specific optimizations,
 meaning they should be compatible with any host with the corresponding architecture, but may
 not be as performant as a `native` build.
+
+The image is built on Alpine Linux (musl libc), so it is small and minimal. To get a
+shell inside a running container use `sh` (there is no `bash`), e.g.
+`docker exec -it <container> sh`.
 
 To pull the latest docker container run:
 
