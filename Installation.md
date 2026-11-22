@@ -201,17 +201,17 @@ building to workaround as needed.
 CMake attempts to find all required libraries and SDR drivers. If a mandatory
 dependency is not installed, it will throw out an error. Missing optional
 dependencies cause relevant features to be disabled. At the end of the process
-CMake displays a short configuration summary, like this:
+CMake displays a short configuration summary. For this fork at `v7.4.1` with
+default options it looks like this:
 
 ```text
 -- RTLSDR-Airband configuration summary:
 
--- - Version string:            5.0.6
+-- - Version string:            v7.4.1
 -- - Build type:                Release
 -- - Operating system:          Linux
 -- - SDR drivers:
 --   - librtlsdr:               requested: ON, enabled: TRUE
---   - mirisdr:                 requested: ON, enabled: FALSE
 --   - soapysdr:                requested: ON, enabled: TRUE
 -- - Other options:
 --   - Platform:                native
@@ -219,11 +219,19 @@ CMake displays a short configuration summary, like this:
 --   - Broadcom VideoCore GPU:  FALSE
 --   - NFM support:             OFF
 --   - PulseAudio:              requested: ON, enabled: TRUE
+--   - rdio-scanner upload:     requested: ON, enabled: TRUE
 --   - Profiling:               requested: OFF, enabled: FALSE
 --   - Icecast TLS support:     TRUE
 -- Configuring done
 -- Generating done
 ```
+
+The `rdio-scanner upload` line is **fork-only**. If it says `enabled: FALSE`,
+libcurl wasn't found and the build will have no rdio-scanner support (see
+[[rdio-scanner uploads (fork-only)|Installation#rdio-scanner-uploads-fork-only]]).
+There is no `mirisdr` line: the driver was removed in upstream v7.0.0 and fork
+v7.1.0. The version string is `git describe` output, so an untagged checkout
+shows a commit hash, or the nearest tag plus a commit count.
 
 Here you can verify whether all the optional components that you need were
 properly detected and enabled. Then compile and install the program:
@@ -270,12 +278,15 @@ Here is a full list of options:
 
 * `-DNFM=ON` - enables narrow FM demodulation support (default: off).
 * `-DPLATFORM=generic` - compiler optimization (default: native).
-* `-DRTLSDR=OFF -DMIRISDR=OFF -DSOAPYSDR=OFF` - disable respective SDR driver.
-  They are all on by default and will be built if necessary dependencies
-  are detected (default: on).
+* `-DRTLSDR=OFF -DSOAPYSDR=OFF` - disable respective SDR driver (default: on).
 * `-DPULSEAUDIO=OFF` - disables PulseAudio support (default: on)
 * `-DRDIO_SCANNER=OFF` (**fork-only**) - disables
   [[rdio-scanner uploads|Configuring rdio-scanner uploads]] (default: on).
+* `-DPROFILING=ON` - enable profiling support with Google Perftools (default:
+  off). Requires `google-perftools` and `libgoogle-perftools-dev` to be
+  installed.
+* `-DBUILD_UNITTESTS` - build unit tests
+* `-DDEBUG_SQUELCH` - generate output files with squelch debugging info
 
 **Fork note:** in this fork, `RTLSDR`, `SOAPYSDR`, `PULSEAUDIO` and
 `PROFILING` are hard requirements when on: if the library isn't found, CMake
@@ -288,11 +299,6 @@ left out. After building, check `rtl_airband -v`'s `Features:` line (see
 The option names are `NFM` and `PULSEAUDIO`, not `WITH_NFM` or
 `WITH_PULSEAUDIO`. CMake accepts a misspelled option without complaint and
 leaves the feature at its default.
-* `-DPROFILING=ON` - enable profiling support with Google Perftools (default:
-  off). Requires `google-perftools` and `libgoogle-perftools-dev` to be
-  installed.
-* `-DBUILD_UNITTESTS` - build unit tests
-* `-DDEBUG_SQUELCH` - generate output files with squelch debugging info
 
 Setting build type:
 
