@@ -1,3 +1,12 @@
+***
+
+**Note:** upstream RTLSDR-Airband v7.0.0 removed the MiriSDR driver, so it is
+not in this fork from v7.1.0 on either. To use a Mirics device, run a build
+older than that, or use SoapySDR with a suitable plugin. `rtl_airband -v`
+lists `mirisdr` on its `Features:` line when the driver is compiled in.
+
+***
+
 libmirisdr-4 is an open-source alternative to SDRPlay binary driver (Mirics is
 the chipset brand which SDRPlay RSPs are based on). However, as of December
 2017, it works properly with RSP1 only. For other RSP types (RSP2, RSP/1A) gain

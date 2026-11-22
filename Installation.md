@@ -1,5 +1,14 @@
 RTLSDR-Airband can be built locally or run from a pre-built Docker container
 
+**Prebuilt binaries of this fork** come with
+[rtl-airband-panel](https://github.com/jschmall/rtl-airband-panel), a web
+control panel for rtl_airband instances. Each panel release includes a
+statically linked `rtl_airband` (amd64 and arm64) built from a fork release,
+with RTL-SDR, NFM and rdio-scanner support but no SoapySDR or PulseAudio.
+Its `install.sh` can instead build the fork on your machine with the features
+you choose (`--build-rtl-airband --with-soapysdr`, for example), installing
+the build dependencies with apt or dnf.
+
 ## Local Build
 
 ### Mandatory dependencies
@@ -76,6 +85,9 @@ apk add librtlsdr-dev libusb-dev
 
 ##### Mirics DVB-T dongles
 
+**Note:** the MiriSDR driver was removed in upstream v7.0.0 and fork v7.1.0.
+These instructions apply only to older versions.
+
 These are handled by [libmirisdr-4](https://github.com/f4exb/libmirisdr-4). If
 you have this type of hardware, you need to build it from source, as follows:
 
@@ -126,6 +138,20 @@ or on Alpine:
 apk add pulseaudio-dev
 ```
 
+##### rdio-scanner uploads (fork-only)
+
+[[rdio-scanner uploads|Configuring rdio-scanner uploads]] need libcurl:
+
+```text
+sudo apt-get install libcurl4-openssl-dev
+```
+
+or on Alpine:
+
+```text
+apk add curl-dev
+```
+
 ##### Profiling support
 
 When compiling with `-DPROFILING=ON`:
@@ -146,6 +172,15 @@ git checkout main && git pull
 
 A release artifact is created for each major or minor (not patch) version.  These artifacts
 will not be as up to date as `main` but and can be found here [[https://github.com/rtl-airband/RTLSDR-Airband/releases]]
+
+**To build this fork** instead, clone it and check out a release tag (the
+newest is shown on the [tags page](https://github.com/jschmall/RTLSDR-Airband/tags)):
+
+```text
+git clone https://github.com/jschmall/RTLSDR-Airband.git
+cd RTLSDR-Airband
+git checkout v7.4.1
+```
 
 ### Build and install the program
 
@@ -239,6 +274,20 @@ Here is a full list of options:
   They are all on by default and will be built if necessary dependencies
   are detected (default: on).
 * `-DPULSEAUDIO=OFF` - disables PulseAudio support (default: on)
+* `-DRDIO_SCANNER=OFF` (**fork-only**) - disables
+  [[rdio-scanner uploads|Configuring rdio-scanner uploads]] (default: on).
+
+**Fork note:** in this fork, `RTLSDR`, `SOAPYSDR`, `PULSEAUDIO` and
+`PROFILING` are hard requirements when on: if the library isn't found, CMake
+stops with an error instead of quietly leaving the feature out. Pass
+`-D<OPTION>=OFF` to build without it. `MIRISDR` no longer exists (fork v7.1.0
+and later). `RDIO_SCANNER` is the exception: without libcurl it is quietly
+left out. After building, check `rtl_airband -v`'s `Features:` line (see
+[[Running#checking-which-build-you-are-running]]) to confirm what's in.
+
+The option names are `NFM` and `PULSEAUDIO`, not `WITH_NFM` or
+`WITH_PULSEAUDIO`. CMake accepts a misspelled option without complaint and
+leaves the feature at its default.
 * `-DPROFILING=ON` - enable profiling support with Google Perftools (default:
   off). Requires `google-perftools` and `libgoogle-perftools-dev` to be
   installed.
@@ -291,6 +340,10 @@ not be as performant as a `native` build.
 The image is built on Alpine Linux (musl libc), so it is small and minimal. To get a
 shell inside a running container use `sh` (there is no `bash`), e.g.
 `docker exec -it <container> sh`.
+
+**Fork note:** these images are built from upstream RTLSDR-Airband and
+don't include this fork's features. For the fork, build it yourself or use
+the binaries from rtl-airband-panel (above).
 
 To pull the latest docker container run:
 

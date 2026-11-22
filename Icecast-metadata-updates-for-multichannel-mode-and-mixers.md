@@ -57,6 +57,18 @@ If more than one source channel transmits into the mixer at the same time, the t
 shows whichever one was configured first (lowest input index) until it stops; the
 others aren't reflected while it's still active.
 
+## Metadata is sent in the background
+
+Since fork v7.4.1, tag updates (from `send_tx_tags` and `send_scan_freq_tags`)
+are sent to the Icecast server from a separate thread. Before that, each
+update was sent from the thread producing the audio, and a slow or
+unreachable server could make the stream drop audio for a moment at the
+start and end of every transmission. If updates arrive faster than the
+server accepts them, only the newest one is sent. Updates the server refused
+or never received are counted in `icecast_metadata_failure_count`, and
+replaced ones in `icecast_metadata_superseded_count` (see
+[[Channel usage statistics]]). Audio is never affected.
+
 ## Interaction with shout_metadata_delay
 
 Like `send_scan_freq_tags`, tag changes are delayed by the global

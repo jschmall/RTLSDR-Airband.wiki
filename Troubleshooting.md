@@ -199,8 +199,62 @@ allocated for each dongle. There is a `buffers` option for that, which sets the
 number of buffers for respective device. See [[Configuring RTLSDR devices]] for
 description and syntax.
 
+**Fork note:** since fork v7.2.0, the default number of buffers depends on the
+sample rate (25 at 1.024 Msps, 10 at 2.56 Msps and above), with the same
+total memory as before. If you hit this problem, set `buffers` explicitly.
+
 Note that running four RTL dongles on a Raspberry Pi puts it close to its
 performance limits. This platform has only one USB controller to handle all USB
 ports and its bandwidth is shared with Ethernet controller. If you don't need
 full 2.5 MHz of bandwidth on all dongles, try reducing their sampling rates.
+
+## Problems with fork features
+
+### Output overruns (`output_overrun_count` keeps climbing)
+
+An output overrun means the thread sending audio fell behind, and a piece of
+audio was dropped. Known causes, all fixed in this fork:
+
+* RTL-SDR at a low sample rate (below 2.56 Msps) on fork releases before
+  v7.2.0, or with `buffer_size = 320000` set: each USB transfer held more
+  than one audio batch, so batches arrived two at a time. See `buffer_size`
+  in [[Configuring RTLSDR devices]].
+* Icecast metadata updates (`send_tx_tags`, `send_scan_freq_tags`) before
+  v7.4.1: each update to a slow server stalled the audio. See
+  [[Icecast metadata updates for multichannel mode and mixers]].
+* A stats file on a filesystem that blocks (for example while a VM backup
+  freezes it) before v7.4.1. See [[Channel usage statistics]].
+
+If overruns continue on a current build, compare `buffer_underrun_count`
+and `process_cpu_seconds_total` (see [[Channel usage statistics]]) to tell a
+busy CPU apart from slow outputs.
+
+### "RTLSDR device with serial number N not found"
+
+If the dongle is plugged in and `rtl_test` sees it, the account running
+RTLSDR-Airband probably can't open USB devices. Add it to the `plugdev`
+group (see [[Running#privileges]]) and restart.
+
+### The control socket refuses connections, or nothing answers
+
+The control socket only answers a client running as the same user account as
+RTLSDR-Airband. If the service runs as root (no `User=` in its systemd unit),
+only root can use it. See
+[[Live reconfiguration via control socket]]. Also check that the socket's
+directory exists and is writable by that account.
+
+### Automatic PPM correction stopped adjusting
+
+Send the `status` command (see [[Device health status]]) and look at the
+device's `auto_ppm` object:
+
+* `disabled_reason` is set: the error grew after two adjustments in the same
+  direction, so auto_ppm put the configured `correction` back and stopped.
+  Check the channels' `freq_offset_hz` for a transmitter that's off its own
+  frequency, then run `reload_diff` or restart to turn it back on.
+* `reason` says it's waiting for measurements or voters: squelch may never be
+  opening on a continuous carrier (set `squelch_threshold`), or
+  `auto_ppm_min_voters` is more than the channels that hear traffic.
+
+See [[Automatic PPM correction]].
 

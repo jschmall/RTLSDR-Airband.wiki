@@ -21,6 +21,9 @@ their default values shown:
 # split_max_idle_time = 0.5;
 # split_include_transmission_start = false;
 # split_tx_drop_shorter_than = 0;
+# control_socket_path = "";     # fork-only
+# stats_http_address = "";      # fork-only
+# stats_http_port = 0;          # fork-only
 
 devices: ( ... );
 mixers: { ... };    # optional
@@ -43,6 +46,20 @@ mixers: { ... };    # optional
 * `split_max_idle_time` (number, optional) - Global default for `file` and `rawfile` outputs using `split_on_transmission`; can be overridden per output. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#when-files-are-closed).
 * `split_include_transmission_start` (boolean, optional) - Global default for `file` and `rawfile` outputs using `split_on_transmission`; can be overridden per output. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#naming-the-parts-of-a-split-transmission).
 * `split_tx_drop_shorter_than` (number, optional) - Global default for `file` and `rawfile` outputs using `split_on_transmission`; can be overridden per output. See [Splitting recordings by transmission](Splitting-recordings-by-transmission#dropping-short-transmissions).
+
+The following global settings are **fork-only** (not present in upstream
+RTLSDR-Airband):
+
+* `control_socket_path` (string, optional) - path of the local control socket
+  used for live changes and the `status` command. See
+  [[Live reconfiguration via control socket]] and [[Device health status]].
+* `stats_http_address`, `stats_http_port` (string and integer, optional) -
+  serve the stats file over HTTP. Must be set together, and need
+  `stats_filepath`. See [Channel usage statistics](Channel-usage-statistics#serving-stats-over-http).
+
+Global settings are read once, at startup. `reload_diff` (see
+[[Live reconfiguration via control socket]]) never re-reads them, and doesn't
+report that it skipped them either: restart the instance after changing one.
 
 For configuring `devices` see:
 * [Configuring RTLSDR devices](Configuring-RTLSDR-devices)

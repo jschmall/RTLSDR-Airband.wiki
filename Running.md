@@ -9,6 +9,12 @@ directory for permissions of device nodes - most probably they are writable by
 a group `usb` or `plugdev` or similar.  Just add yourself to that group and
 RTLSDR-Airband should run fine.
 
+**Fork note:** if you run it as a dedicated service account (needed for the
+[[control socket|Live reconfiguration via control socket]]), add that account
+to the group too: `sudo usermod -aG plugdev <account>`. Without it, a dongle
+selected by `serial` fails with a misleading `RTLSDR device with serial number
+N not found`.
+
 ## Running in Foreground
 
 By default RTLSDR-Airband runs as a daemon (background process). If you have
@@ -182,6 +188,26 @@ a lowercase word (`emerg`, `alert`, `crit`, `error`, `warning`, `notice`,
 `info`, `debug`); `message` is the same content the plain-text format would
 have shown, properly escaped. Plain text remains the default - `-j` is
 opt-in. Not present in upstream RTLSDR-Airband.
+
+## Checking which build you are running
+
+`rtl_airband -v` prints the version. A build of this fork prints a second
+line listing its features:
+
+```text
+$ rtl_airband -v
+RTLSDR-Airband version 7.4.1
+Features: fork control_socket device_status reserve mixer_remote send_tx_tags stats_http json_log post_write_script auto_ppm usb_chunk_sizing auto_ppm_voting rdio_scanner nfm
+```
+
+The line always starts with `fork`, followed by this fork's capabilities and
+then the optional parts compiled in (`rdio_scanner`, `soapysdr`,
+`pulseaudio`, `nfm`; `mirisdr` before v7.1.0). Use it to check a build,
+since a version number alone can't tell you: upstream and this fork use the
+same `vN.x` numbers, and some tags (`v5.3.0`, `v6.3.0`, `v6.3.1`) name
+different code in each. An upstream build prints no `Features:` line.
+Feature names are only ever added, never renamed or removed, so scripts can
+rely on them.
 
 ## Reloading Configuration with SIGHUP
 

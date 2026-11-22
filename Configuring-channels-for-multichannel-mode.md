@@ -109,6 +109,10 @@ This is a syntax error.
 * `tau` (int, optional) - Channel value, overrides global and per-device
 values if set, see [NFM deemphasis](NFM-deemphasis)
   
+* `enabled` (bool, optional, **fork-only**) - `false` sets the channel up but
+  starts it switched off, so it can be turned on live without a restart.
+  Different from `disable`, which skips the channel entirely. See
+  [[Live reconfiguration via control socket]].
 * `outputs` (list, required) - a list of outputs where the produced audio is to
   be sent. Each channel must have at least one output configured.
 

@@ -95,6 +95,15 @@ devices: ({
   * `disable` (bool, optional) - See [[Disabling configuration sections]]
   * `highpass` (int, optional) - See [[Audio filters in MP3 outputs]]
   * `lowpass` (int, optional) - See [[Audio filters in MP3 outputs]]
+  * `enabled` (bool, optional, **fork-only**) - `false` sets the mixer up but
+    starts it switched off, so it can be turned on live. See
+    [[Live reconfiguration via control socket]].
+  * `reserve_inputs` (int, optional, **fork-only**) - room for this many extra
+    inputs to be connected later without a restart. See
+    [[Live reconfiguration via control socket]].
+  * `remote_inputs` (list, optional, **fork-only**) - inputs streamed from a
+    channel in another RTLSDR-Airband instance on the same machine. See
+    [[Cross-instance mixer input]].
 
 * The following are set in the output of type `mixer`:
   * `name` (string, mandatory) - the name of the mixer to attach the stream to.

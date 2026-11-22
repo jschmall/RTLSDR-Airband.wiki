@@ -91,6 +91,9 @@ Editing the config file and running `reload_diff` picks up:
   it happens - every other channel keeps running the whole time.
 * **Connecting a channel's output into a mixer** - again, only if the
   mixer has room reserved for it.
+* **Turning [[Automatic PPM correction]] on or off**, on a device that
+  started with an `auto_ppm` key. While it's on, an unchanged `correction`
+  in the file is left to auto_ppm instead of being reset.
 
 ## What still needs a restart
 
@@ -106,7 +109,17 @@ Editing the config file and running `reload_diff` picks up:
   (`serial` or `index`).
 * Anything outside `devices`/`channels`/`mixers` - the control socket path
   itself, and other top-level/global settings, are only read once at
-  startup.
+  startup. `reload_diff` doesn't mention them at all, so restart after
+  changing one.
+* A device's `buffer_size`, and adding `auto_ppm` to a device that didn't
+  have the key or changing the other `auto_ppm_*` settings.
+* A mixer's `remote_inputs` (see [[Cross-instance mixer input]]). These are
+  reported under `skipped_requires_restart`.
+
+Some entries under `skipped_requires_restart` end in "no restart needed,
+retry reload_diff". Those are a tuning command (center frequency, sample
+rate, gain, bandwidth or correction) that the hardware rejected this time.
+Nothing needs a restart; run `reload_diff` again.
 
 ## The `enabled` keyword
 
@@ -206,19 +219,21 @@ quick one-off tweaks without touching the config file at all:
 | `retune` | `device`, `freq` (Hz) | Change a multichannel device's center frequency |
 | `set_gain` | `device`, `gain` (dB) | Change a device's gain |
 | `set_bandwidth` | `device`, `bandwidth` (Hz) | Change an RTL-SDR device's tuner bandwidth |
-| `set_correction` | `device`, `correction` (PPM) | Change an RTL-SDR device's frequency correction |
+| `set_correction` | `device`, `correction` (PPM) | Change an RTL-SDR device's frequency correction (refused outside `auto_ppm_max_ppm` while auto_ppm is on) |
 | `set_sample_rate` | `device`, `sample_rate` (Hz) | Change a device's sample rate |
 | `channel_enable` | `device`, `channel` | Turn on an `enabled = false` channel |
 | `channel_disable` | `device`, `channel` | Turn off a channel |
 | `mixer_enable` | `mixer` (name) | Turn on a mixer |
 | `mixer_disable` | `mixer` (name) | Turn off a mixer |
 | `reload_diff` | (none) | Re-read the config file and apply whatever's safe |
+| `status` | (none) | Report every device's tuning, health and channel levels, changing nothing. See [[Device health status]] |
 
 `device` is the zero-based position of the device in the config file's
 `devices` list; `channel` is likewise the position within that device's
 `channels` list. Every command is sent as a single line of JSON and
 answered with a single line of JSON back - either `{"ok":true}` or
-`{"ok":false,"error":"..."}` explaining what went wrong. A stalled or
+`{"ok":false,"error":"..."}` explaining what went wrong (`status` and
+`reload_diff` return more fields). A stalled or
 misbehaving client is automatically disconnected after a short timeout, so
 it can't block other commands from being processed.
 
@@ -250,6 +265,8 @@ meant to be exposed over the network.
 Now you may want to read about:
 
 * [[Disabling configuration sections]]
+* [[Device health status]]
+* [[Automatic PPM correction]]
 * [[Configuring rdio-scanner uploads]]
 
 or jump straight to:

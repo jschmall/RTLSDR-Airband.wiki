@@ -79,6 +79,14 @@ devices:
   be tuned to. Required in multichannel mode, ignored in scan mode.
 * `tau` (int, optional) - Device value, overrides global value if set, can be
   overridden at per-channel level, see [NFM deemphasis](NFM-deemphasis)
+* `reserve_channels` (integer, optional, **fork-only**) - room for this many
+  extra channels to be added later without a restart. See
+  [[Live reconfiguration via control socket]]. Not allowed in scan mode.
+
+**Fork note:** [[Automatic PPM correction]] supports RTL-SDR devices only; a
+SoapySDR device with `auto_ppm` is rejected at startup. SoapySDR support has
+to be compiled in: check that `rtl_airband -v` lists `soapysdr` on its
+`Features:` line (see [[Running#checking-which-build-you-are-running]]).
 
 **Note:** RTLSDR-Airband does not check if configured values are actually
 supported by the hardware, assuming that you know what you are doing. This
@@ -133,4 +141,3 @@ Using RTLSDR dongle connected to another machine (needs SoapyRemote installed an
 ```text
 device_string = "remote=10.0.0.5,driver=remote,remote:timeout=100000,remote:driver=rtlsdr,rtl=0";
 ```
-

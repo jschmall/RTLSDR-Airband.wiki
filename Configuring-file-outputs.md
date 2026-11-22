@@ -86,7 +86,12 @@ carried on top of upstream in this fork.
   than this many seconds is discarded (the temp file is deleted, not renamed
   into place) instead of being kept. Neither `post_write_script` nor
   `rdio_scanner` (below) runs for a discarded transmission. The default is 0,
-  which keeps every transmission regardless of length.
+  which keeps every transmission regardless of length. It measures from when
+  the file was opened to its last write, and applies to every closed file.
+  `split_tx_drop_shorter_than` is a separate rule (see [Splitting recordings
+  by transmission](Splitting-recordings-by-transmission#dropping-short-transmissions)):
+  a file is deleted if either rule says so. Lowering `split_max_idle_time`
+  below `min_rx_seconds` discards transmissions that used to be kept.
 * `post_write_script` (string, optional) - path to a script to run after each
   completed transmission file is written. It is invoked as
   `sh <post_write_script> <file_path>`, forked off so it does not block the
