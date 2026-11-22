@@ -42,7 +42,7 @@ that tracks upstream and adds the features below. Pages and options marked
 
 Fork and upstream releases use the same version numbers, and some tags name
 different code in each. `rtl_airband -v` tells them apart: see
-[[Running#checking-which-build-you-are-running]].
+[[Checking which build you are running|Running#checking-which-build-you-are-running]].
 
 ## Supported Platforms
 

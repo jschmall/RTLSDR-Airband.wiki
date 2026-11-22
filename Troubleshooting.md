@@ -233,7 +233,7 @@ busy CPU apart from slow outputs.
 
 If the dongle is plugged in and `rtl_test` sees it, the account running
 RTLSDR-Airband probably can't open USB devices. Add it to the `plugdev`
-group (see [[Running#privileges]]) and restart.
+group (see [[Privileges|Running#privileges]]) and restart.
 
 ### The control socket refuses connections, or nothing answers
 

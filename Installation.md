@@ -283,7 +283,7 @@ stops with an error instead of quietly leaving the feature out. Pass
 `-D<OPTION>=OFF` to build without it. `MIRISDR` no longer exists (fork v7.1.0
 and later). `RDIO_SCANNER` is the exception: without libcurl it is quietly
 left out. After building, check `rtl_airband -v`'s `Features:` line (see
-[[Running#checking-which-build-you-are-running]]) to confirm what's in.
+[[Checking which build you are running|Running#checking-which-build-you-are-running]]) to confirm what's in.
 
 The option names are `NFM` and `PULSEAUDIO`, not `WITH_NFM` or
 `WITH_PULSEAUDIO`. CMake accepts a misspelled option without complaint and

@@ -98,7 +98,7 @@ is.
 |---|---|
 | `channel_freq_offset_hz` | How far the received carrier sits from the configured frequency. See [[Device health status]]. |
 
-**Cross-instance mixer input, receiving side**: `mixer_remote_last_packet_time_seconds`, `mixer_remote_route_failure_count` and `mixer_remote_listener_failure_count`. See [[Cross-instance mixer input#metrics]].
+**Cross-instance mixer input, receiving side**: `mixer_remote_last_packet_time_seconds`, `mixer_remote_route_failure_count` and `mixer_remote_listener_failure_count`. See [[Cross-instance mixer input|Cross-instance mixer input#metrics]].
 
 **Process-wide**:
 

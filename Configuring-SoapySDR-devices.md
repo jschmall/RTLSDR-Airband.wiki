@@ -86,7 +86,7 @@ devices:
 **Fork note:** [[Automatic PPM correction]] supports RTL-SDR devices only; a
 SoapySDR device with `auto_ppm` is rejected at startup. SoapySDR support has
 to be compiled in: check that `rtl_airband -v` lists `soapysdr` on its
-`Features:` line (see [[Running#checking-which-build-you-are-running]]).
+`Features:` line (see [[Checking which build you are running|Running#checking-which-build-you-are-running]]).
 
 **Note:** RTLSDR-Airband does not check if configured values are actually
 supported by the hardware, assuming that you know what you are doing. This
